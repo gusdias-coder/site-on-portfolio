@@ -1353,8 +1353,11 @@ form p {
   ol:after {
     left: -20px;
   }
-  #sobre figure {
-    max-height: 450px;
+  #sobre img {
+    aspect-ratio: 1;
+    object-position: center bottom;
+    scale: none;
+    translate: none;
   }
   footer {
     padding-top: 50px;

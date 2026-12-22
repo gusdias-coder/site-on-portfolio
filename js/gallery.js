@@ -386,6 +386,7 @@ const steps = $("ol"),
   portrait = $("#sobre img"),
   progress = $("#progress");
 const navLinks = all("#nav a");
+const mobilePortrait = matchMedia("(max-width: 740px)");
 function onScroll() {
   const height = document.documentElement.scrollHeight - innerHeight;
   progress.style.scale = (height > 0 ? scrollY / height : 0) + " 1";
@@ -397,8 +398,9 @@ function onScroll() {
   steps.style.setProperty("--pct", fraction * 100 + "%");
   const offset =
     portrait.parentElement.getBoundingClientRect().top / innerHeight;
-  portrait.style.translate =
-    "0 " + Math.max(-4, Math.min(4, (offset - 0.3) * 8)) + "%";
+  portrait.style.translate = mobilePortrait.matches
+    ? ""
+    : "0 " + Math.max(-4, Math.min(4, (offset - 0.3) * 8)) + "%";
   const active =
     $("#duvidas").getBoundingClientRect().top < innerHeight * 0.4
       ? null
