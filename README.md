@@ -15,7 +15,7 @@ Portfólio estático em português, publicado pelo GitHub Pages a partir da raiz
 
 - A vitrine avança a cada sete segundos quando pelo menos 42% do painel está visível. A barra segmentada em `css/motion.css` controla o tempo de cada apresentação com `--duration`. Não há áudio.
 - `js/motion.js` pausa a reprodução com a aba oculta, durante o toque, com o mouse sobre o painel, durante a navegação por teclado, ao abrir o menu móvel ou com diálogos abertos.
-- As faixas de projetos complementares aparecem só na galeria recolhida e sem filtros. Toque em uma miniatura para abrir o visualizador. Em Serviços, a animação percorre quatro capturas de Donuts Lovers.
+- As faixas de projetos complementares aparecem só na galeria recolhida e sem filtros. Toque em uma miniatura para abrir o visualizador. Em Serviços, o cartão abre quatro capturas de Donuts Lovers e leva à página do projeto se o visualizador estiver indisponível.
 - As demonstrações de rolagem são capturas reais de três telas de altura, não páginas incorporadas. Para substituir um destaque, inclua em `img/tours/` as versões `<nome-base>-wide.webp` e `<nome-base>-mobile.webp`, mantendo as proporções de 1360 × 2508 e 390 × 2532. Essas imagens só são solicitadas quando o painel está visível e em reprodução.
 - Em aparelhos compatíveis, as esferas acompanham a inclinação. O site não pede permissão para sensores nem grava os dados. A experiência funciona sem o sensor.
 

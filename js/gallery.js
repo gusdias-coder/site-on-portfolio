@@ -244,6 +244,8 @@ function renderPreview() {
   $("h2", viewer).textContent = titleOf(card);
   $("a", viewer).href = $(".actions a", card).href;
   screenImage.dataset.width = width;
+  screenImage.hidden = false;
+  $(".preview-error", viewer).hidden = true;
   screenImage.src = imageOf(card, width);
   screenImage.alt = titleOf(card) + " em " + width + " px";
   all(".devices button").forEach((btn) =>
@@ -262,12 +264,17 @@ function renderPreview() {
     380,
   );
 }
+screenImage.addEventListener("error", () => {
+  screenImage.hidden = true;
+  $(".preview-error", viewer).hidden = false;
+});
 function preview(card, list = cards) {
+  if (!card) return;
   deck = list;
   selected = deck.indexOf(card);
   width = innerWidth < 650 ? 390 : 1360;
-  viewer.showModal();
   renderPreview();
+  if (!viewer.open) viewer.showModal();
 }
 all(".devices button").forEach(
   (btn) =>

@@ -110,12 +110,16 @@ new IntersectionObserver(
 ).observe(stage);
 restartStory();
 
-// Present four actual responsive layouts in the services section.
-for (const width of [1360, 1200, 768, 390]) {
-  const img = poster(highlights[1], width);
-  $(".frames").append(img);
-}
-formats.onclick = () => preview(highlights[1], highlights);
+formats.addEventListener("click", (event) => {
+  if (typeof viewer.showModal !== "function" || event.metaKey || event.ctrlKey)
+    return;
+  const sample = cards.find((card) =>
+    $(".actions a", card).href.includes("/gusdias-coder-donuts-lovers-site/"),
+  );
+  if (!sample) return;
+  preview(sample, cards);
+  event.preventDefault();
+});
 
 // Two interactive loops preview the projects beyond the first six.
 for (const group of [cards.slice(6, 12), cards.slice(12)]) {
@@ -134,7 +138,7 @@ const visibleEffects = new IntersectionObserver((entries) => {
     entry.target.classList.toggle("on-screen", entry.isIntersecting);
 });
 for (const node of all(
-  ".hero, .formats, #reels, #como-funciona, #sobre, footer, .project-card",
+  ".hero, #reels, #como-funciona, #sobre, footer, .project-card",
 )) {
   visibleEffects.observe(node);
 }
