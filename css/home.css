@@ -1448,9 +1448,9 @@ form p {
   :root {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+  body:not(.moving) *,
+  body:not(.moving) *::before,
+  body:not(.moving) *::after {
     animation: none !important;
     transition: none !important;
   }

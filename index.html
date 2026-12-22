@@ -44,6 +44,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/motion.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -58,6 +59,7 @@
     </script>
     <script defer src="js/transition.js"></script>
     <script defer src="js/gallery.js"></script>
+    <script defer src="js/motion.js"></script>
     <script defer src="js/sculpture.js"></script>
   </head>
   <body id="inicio">
@@ -169,6 +171,13 @@
         <div class="row">
           <h2>Projetos em destaque<span>.</span></h2>
           <div class="pager">
+            <button class="circle" id="playback" aria-label="Pausar animações">
+              <svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 5v14M16 5v14" /></svg
+              ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 4v16l14-8z" />
+              </svg>
+            </button>
             <span id="number">01</span> / 04
             <div class="controls">
               <button class="circle back" aria-label="Destaque anterior">
@@ -183,9 +192,16 @@
             </div>
           </div>
         </div>
-        <div id="stage" data-slide="0">
+        <div id="timeline" aria-hidden="true"></div>
+        <div
+          id="stage"
+          data-slide="0"
+          role="group"
+          aria-roledescription="carrossel"
+          aria-label="Quatro projetos em destaque"
+        >
           <div id="scene" aria-hidden="true"></div>
-          <div class="feature" aria-live="polite">
+          <div class="feature" aria-live="off">
             <small id="kind"></small>
             <h3 id="name">Coach Max</h3>
             <p id="story"></p>
@@ -204,22 +220,24 @@
             id="demo"
             aria-label="Abrir prévia em diferentes dispositivos"
           >
-            <img
-              class="large"
-              src="img/live/ConsultoriaCoachMax.webp"
-              width="1020"
-              height="627"
-              alt="Coach Max"
-              loading="lazy"
-            /><canvas class="large" width="820" height="504" hidden></canvas
-            ><img
-              class="phone"
-              src="img/devices/ConsultoriaCoachMax-390.webp"
-              alt=""
-              width="390"
-              height="844"
-              loading="lazy"
-            />
+            <span class="mockup"
+              ><img
+                class="large"
+                src="img/live/ConsultoriaCoachMax.webp"
+                width="1020"
+                height="627"
+                alt="Coach Max"
+                loading="lazy"
+              /><canvas class="large" width="820" height="504" hidden></canvas
+              ><img
+                class="phone"
+                src="img/devices/ConsultoriaCoachMax-390.webp"
+                alt=""
+                width="390"
+                height="844"
+                loading="lazy"
+              />
+            </span>
           </button>
         </div>
         <div id="tabs" aria-label="Escolha um destaque"></div>
@@ -1000,13 +1018,27 @@
             </div>
           </article>
         </div>
-        <button id="more" class="pill" hidden></button>
+        <button
+          type="button"
+          id="reels"
+          aria-label="Explorar outros projetos da galeria"
+        ></button
+        ><button id="more" class="pill" hidden></button>
       </section>
       <section class="light">
         <div class="wrap split block" id="servicos">
           <div>
             <div class="tag">Serviços</div>
             <h2>O que o seu site precisa fazer<span>?</span></h2>
+            <button
+              class="formats"
+              aria-label="Ver Donuts Lovers em quatro tamanhos de tela"
+            >
+              <span class="frames"></span><span>Um site, quatro telas</span>
+              <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </button>
           </div>
           <div>
             <details>

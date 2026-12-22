@@ -1,0 +1,598 @@
+/* Opening sequence and lighting */
+header .wordmark {
+  animation: brand-open 0.85s cubic-bezier(0.17, 0.84, 0.2, 1) both;
+}
+@keyframes brand-open {
+  from {
+    clip-path: circle(4% at 48% 78%);
+    filter: brightness(2);
+  }
+  to {
+    clip-path: circle(100%);
+    filter: brightness(1);
+  }
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 65% 50%, #244afa35, transparent 52%);
+  animation: light-drift 8s ease-in-out infinite alternate;
+}
+@keyframes light-drift {
+  from {
+    translate: -10% 8%;
+    opacity: 0.4;
+  }
+  to {
+    translate: 14% -6%;
+    opacity: 1;
+  }
+}
+.hero h1 span:last-child {
+  background-image: linear-gradient(
+    105deg,
+    #4869ff 5%,
+    #87b7ff 32%,
+    #e6fbff 41%,
+    #91caff 46%,
+    #496bff 64%,
+    #7399ff 94%
+  );
+  background-size: 240% 100%;
+  animation:
+    rise 0.86s 0.18s cubic-bezier(0.21, 0.8, 0.18, 1) both,
+    headline-glow 5s 1.05s ease-in-out infinite alternate;
+}
+@keyframes headline-glow {
+  0%,
+  15% {
+    background-position: 0%;
+  }
+  85%,
+  100% {
+    background-position: 100%;
+  }
+}
+.art .orbit {
+  animation: orbit-tilt 9s ease-in-out infinite alternate;
+}
+@keyframes orbit-tilt {
+  from {
+    rotate: -34deg;
+  }
+  to {
+    rotate: -15deg;
+  }
+}
+.art:not(:has(canvas:not([hidden]))) img {
+  animation: drift-knot 8s ease-in-out infinite alternate;
+}
+@keyframes drift-knot {
+  from {
+    rotate: -6deg;
+    scale: 0.95;
+  }
+  to {
+    rotate: 8deg;
+    scale: 1.02;
+  }
+}
+.pill,
+.circle,
+.filter-button,
+.formats {
+  position: relative;
+  overflow: hidden;
+}
+.copy .brief::after,
+footer .brief::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    #9cc9ff70 50%,
+    transparent 70%
+  );
+  animation: shine 5.5s 1s infinite both;
+}
+@keyframes shine {
+  0%,
+  72% {
+    translate: -100%;
+  }
+  100% {
+    translate: 100%;
+  }
+}
+.tap {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #90b8ff80;
+  pointer-events: none;
+  animation: ripple 0.6s ease-out both;
+}
+@keyframes ripple {
+  from {
+    scale: 0;
+  }
+  to {
+    scale: 18;
+    opacity: 0;
+  }
+}
+
+/* Playback is driven by a single 7s clock; each mask shows one viewport. */
+#projetos {
+  --duration: 7s;
+}
+#playback .play,
+.still #playback .pause {
+  display: none;
+}
+.still #playback .play {
+  display: block;
+}
+#playback {
+  margin-right: 10px;
+}
+#playback svg {
+  width: 18px;
+}
+#timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin: 0 0 16px;
+}
+#timeline span {
+  height: 3px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #2f3241;
+}
+#timeline .past {
+  background: #718eff;
+}
+#timeline i {
+  display: block;
+  height: 100%;
+  background: #89adff;
+  transform-origin: left;
+  animation: story-clock var(--duration) linear both;
+}
+@keyframes story-clock {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.mockup {
+  display: block;
+  position: relative;
+}
+#demo {
+  --rim: 5px;
+}
+#demo .phone,
+.scroll-frame.mobile {
+  width: 25%;
+  right: -5%;
+  bottom: -9%;
+  z-index: 2;
+}
+.scroll-frame {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  border: var(--rim) solid #171821;
+  opacity: 0;
+}
+.scroll-frame.ready {
+  opacity: 1;
+}
+.scroll-frame.wide {
+  inset: 0;
+  border-radius: 14px;
+}
+.scroll-frame.mobile {
+  aspect-ratio: 390/844;
+  border-radius: 12%/6%;
+  z-index: 3;
+  animation: float 5s ease-in-out alternate infinite;
+}
+#demo .scroll-frame.mobile {
+  z-index: 3;
+}
+#demo .phone {
+  animation: none;
+}
+#demo:has(.mobile.ready) .phone {
+  visibility: hidden;
+}
+.scroll-frame img {
+  height: 300%;
+  object-fit: fill;
+  animation: tour var(--duration) cubic-bezier(0.48, 0.04, 0.23, 1) both;
+}
+@keyframes tour {
+  0%,
+  17% {
+    transform: translateY(0);
+  }
+  39%,
+  46% {
+    transform: translateY(-33.333%);
+  }
+  69%,
+  78% {
+    transform: translateY(-66.666%);
+  }
+  97%,
+  100% {
+    transform: translateY(0);
+  }
+}
+#stage {
+  --motion-light: #7d9eff;
+}
+#stage[data-slide="1"] {
+  --motion-light: #fff2c2;
+}
+#stage[data-slide="2"] {
+  --motion-light: #ffd59b;
+}
+#stage[data-slide="3"] {
+  --motion-light: #fff;
+}
+#scene:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 68% 56%,
+    var(--motion-light),
+    transparent 52%
+  );
+  opacity: 0.32;
+  animation: light-drift 5s ease-in-out infinite alternate;
+}
+#stage[data-slide="2"] #scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.21;
+  background:
+    radial-gradient(ellipse 8% 60% at 59% 68%, #ffdaa2, transparent),
+    radial-gradient(ellipse 11% 66% at 80% 67%, #fff2da, transparent);
+  animation: steam 5s infinite ease-out;
+}
+@keyframes steam {
+  from {
+    translate: 0 46%;
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.26;
+  }
+  to {
+    translate: 6% -55%;
+    opacity: 0;
+  }
+}
+#stage[data-slide="3"] #demo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 43%,
+    #ffffff57 50%,
+    transparent 57%
+  );
+  background-size: 320% 100%;
+  animation: satin var(--duration) both;
+  pointer-events: none;
+}
+@keyframes satin {
+  from {
+    background-position: 100%;
+  }
+  60%,
+  100% {
+    background-position: 0%;
+  }
+}
+#stage .feature {
+  position: relative;
+  z-index: 1;
+}
+#stage .feature h3 {
+  min-height: 2.06em;
+  text-wrap: balance;
+  display: grid;
+  align-content: end;
+}
+#stage .feature p {
+  min-height: 4lh;
+}
+@media (max-width: 740px) {
+  #projetos .row {
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  #stage {
+    gap: 25px;
+    padding: 24px 6% 42px;
+  }
+  #stage .feature h3 {
+    font-size: clamp(25px, 8.4vw, 42px);
+    min-height: 0;
+    margin: 9px 0;
+  }
+  #stage .feature p {
+    max-width: 40ch;
+    min-height: 3lh;
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+  #stage .feature a {
+    margin-top: 14px;
+  }
+  #demo {
+    --rim: 3px;
+    margin-left: 0;
+    width: 94%;
+  }
+  .mockup {
+    animation: autotilt 6s ease-in-out alternate infinite;
+  }
+  #demo .phone,
+  #demo .scroll-frame.mobile {
+    width: 29%;
+    right: -7%;
+  }
+  .scroll-frame.wide {
+    border-radius: 8px;
+  }
+  #stage[data-slide="1"] i {
+    opacity: 0.48;
+  }
+  #scene i {
+    top: calc(38% + var(--y) * 0.63);
+  }
+  #tabs {
+    margin-top: 16px;
+  }
+}
+@keyframes autotilt {
+  from {
+    rotate: -1deg;
+    translate: 0 -2px;
+  }
+  to {
+    rotate: 2.5deg;
+    translate: 0 4px;
+  }
+}
+
+/* More projects; the full accessible grid is still available through "Ver todos". */
+#reels {
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  margin-top: 40px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 9%,
+    black 91%,
+    transparent
+  );
+}
+#reels span {
+  display: flex;
+  width: max-content;
+  animation: loop 42s linear infinite;
+}
+#reels span + span {
+  margin-top: 12px;
+  animation-direction: reverse;
+  animation-duration: 37s;
+}
+#reels img {
+  width: min(24vw, 310px);
+  aspect-ratio: 1020/627;
+  border-radius: 9px;
+  margin-right: 12px;
+}
+@media (max-width: 740px) {
+  #reels img {
+    width: 42vw;
+  }
+}
+@keyframes loop {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Responsive preview */
+.formats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid #c6cbdb;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 14px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #bccafa, transparent 65%), #e3e7f1;
+}
+.formats:focus-visible {
+  outline-color: #293fcc;
+}
+.frames {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.55;
+}
+.frames img {
+  grid-area: 1/1;
+  border-radius: 9px;
+  border: 3px solid #10121a;
+  box-shadow: 0 10px 22px #1d305944;
+  opacity: 0;
+  animation: device 12s infinite both;
+  animation-delay: var(--delay);
+}
+.frames img:first-child {
+  --delay: -0.45s;
+}
+.frames img:nth-child(2) {
+  --delay: -9.45s;
+  width: 89%;
+}
+.frames img:nth-child(3) {
+  --delay: -6.45s;
+  width: 48%;
+}
+.frames img:last-child {
+  --delay: -3.45s;
+  width: 30%;
+}
+@keyframes device {
+  0%,
+  21% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  25%,
+  96% {
+    opacity: 0;
+    transform: scaleX(0.76);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+.still .frames img:first-child {
+  opacity: 1;
+}
+#sobre.on-screen figure {
+  animation: photo-reveal 1s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+}
+@keyframes photo-reveal {
+  from {
+    clip-path: inset(25% 5% round 18px);
+  }
+  to {
+    clip-path: inset(0 round 18px);
+  }
+}
+footer {
+  background-size: 160% 160%;
+  animation: headline-glow 8s alternate ease-in-out infinite;
+}
+#como-funciona.on-screen li b {
+  animation: step-light 9s infinite;
+  animation-delay: calc(var(--index) * 1.5s);
+}
+@keyframes step-light {
+  0%,
+  16%,
+  100% {
+    color: #95adff;
+  }
+  6% {
+    color: white;
+    text-shadow: 0 0 12px #486aff;
+    transform: translateY(-3px);
+  }
+}
+body.suspended *,
+body.suspended *::after,
+body.suspended *::before,
+.hold #timeline i,
+.hold #stage *,
+.hold #stage *::after,
+.hold #stage *::before,
+.hero:not(.on-screen) *,
+.hero:not(.on-screen)::before,
+.hero:not(.on-screen) .brief::after,
+#reels:not(.on-screen) span,
+#reels:active span,
+#reels:focus-visible span,
+.formats:not(.on-screen) img,
+footer:not(.on-screen),
+footer:not(.on-screen) .brief::after {
+  animation-play-state: paused !important;
+}
+/* Keep decorations below the copy on narrow displays. */
+@media (max-width: 740px) {
+  #scene {
+    mask-image: linear-gradient(transparent 20%, #0004 36%, black 54%);
+  }
+  .art .bead {
+    transform: translateX(var(--lean, 0px));
+    transition: transform 0.25s;
+  }
+  header .wordmark {
+    transition: scale 0.35s;
+    transform-origin: left;
+  }
+  header.compact .wordmark {
+    scale: 0.88;
+  }
+  header.compact {
+    box-shadow: 0 4px 24px #0003;
+  }
+  .project-card.on-screen .shot img {
+    animation: image-in 0.95s ease-out;
+  }
+}
+@keyframes image-in {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
+}
+#sobre h2 {
+  position: relative;
+}
+#sobre h2:after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 50%;
+  height: 8px;
+  border-top: 3px solid #567bff;
+  rotate: -2deg;
+  border-radius: 50%;
+  transform-origin: left;
+}
+#sobre.on-screen h2:after {
+  animation: story-clock 0.85s 0.38s ease-out both;
+}
