@@ -233,7 +233,9 @@ feature(0);
 navigate($("#projetos"), (step) => feature(current + step));
 
 const viewer = $("#viewer"),
-  screenImage = $(".screen img"),
+  screenImage = $(".screen img", viewer),
+  previewLoading = $(".preview-loading", viewer),
+  previewError = $(".preview-error", viewer),
   budget = $("#budget"),
   form = $("form", budget);
 let deck = [],
@@ -244,10 +246,13 @@ function renderPreview() {
   $("h2", viewer).textContent = titleOf(card);
   $("a", viewer).href = $(".actions a", card).href;
   screenImage.dataset.width = width;
-  screenImage.hidden = false;
-  $(".preview-error", viewer).hidden = true;
+  previewError.hidden = true;
   screenImage.src = imageOf(card, width);
   screenImage.alt = titleOf(card) + " em " + width + " px";
+  previewLoading.hidden = screenImage.complete;
+  screenImage.hidden = !screenImage.complete || !screenImage.naturalWidth;
+  previewError.hidden =
+    !screenImage.complete || Boolean(screenImage.naturalWidth);
   all(".devices button").forEach((btn) =>
     btn.setAttribute(
       "aria-pressed",
@@ -264,9 +269,15 @@ function renderPreview() {
     380,
   );
 }
+screenImage.addEventListener("load", () => {
+  previewLoading.hidden = true;
+  previewError.hidden = true;
+  screenImage.hidden = false;
+});
 screenImage.addEventListener("error", () => {
+  previewLoading.hidden = true;
   screenImage.hidden = true;
-  $(".preview-error", viewer).hidden = false;
+  previewError.hidden = false;
 });
 function preview(card, list = cards) {
   if (!card) return;
@@ -302,11 +313,19 @@ all("dialog").forEach((dialog) => {
       dialog.close();
   });
 });
-all(".example").forEach(
-  (btn) =>
-    (btn.onclick = () =>
-      preview(cards.find((card) => titleOf(card) === btn.dataset.example))),
-);
+all("[data-example]").forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    const card = cards.find(
+      (item) => titleOf(item) === trigger.dataset.example,
+    );
+    if (!card || typeof viewer.showModal !== "function") return;
+    trigger.focus({ preventScroll: true });
+    preview(card);
+    event.preventDefault();
+  });
+});
 
 // The brief stays in this tab until the visitor chooses to open WhatsApp.
 const fields = form.elements;

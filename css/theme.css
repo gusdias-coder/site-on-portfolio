@@ -121,6 +121,9 @@
   select {
     background: white;
   }
+  .preview-error {
+    color: var(--ink);
+  }
   .screen {
     background: #e5eafa;
   }

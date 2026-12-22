@@ -979,7 +979,7 @@ dialog h2 {
 }
 #viewer[open] {
   display: grid;
-  grid-template-rows: auto auto minmax(130px, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   gap: 12px;
 }
 .screen {
@@ -1608,9 +1608,6 @@ footer .wordmark {
   font-size: clamp(16px, 1.4vw, 21px);
 }
 
-#viewer[open] {
-  grid-template-rows: auto auto minmax(80px, 1fr) auto;
-}
 #viewer .close {
   min-height: 44px;
   flex-shrink: 0;
@@ -1636,5 +1633,28 @@ footer .wordmark {
   }
   #viewer h2 {
     font-size: clamp(17px, 5vw, 25px);
+  }
+}
+
+#viewer .screen {
+  position: relative;
+  min-width: 0;
+}
+#viewer .screen img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.preview-loading {
+  padding: 16px;
+  text-align: center;
+  color: var(--ink);
+}
+@media (max-width: 740px) {
+  #viewer {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    box-sizing: border-box;
   }
 }

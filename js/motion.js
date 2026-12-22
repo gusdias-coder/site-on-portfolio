@@ -1,7 +1,6 @@
 // The progress bar is the clock. Pausing CSS pauses the previews and the timer together.
 const projects = $("#projetos");
 const timeline = $("#timeline");
-const formats = $(".formats");
 const reels = $("#reels");
 let inView = false;
 let touching = false;
@@ -109,17 +108,6 @@ new IntersectionObserver(
   { threshold: [0, 0.42], rootMargin: "-70px 0px 0px" },
 ).observe(stage);
 restartStory();
-
-formats.addEventListener("click", (event) => {
-  if (typeof viewer.showModal !== "function" || event.metaKey || event.ctrlKey)
-    return;
-  const sample = cards.find((card) =>
-    $(".actions a", card).href.includes("/gusdias-coder-donuts-lovers-site/"),
-  );
-  if (!sample) return;
-  preview(sample, cards);
-  event.preventDefault();
-});
 
 // Two interactive loops preview the projects beyond the first six.
 for (const group of [cards.slice(6, 12), cards.slice(12)]) {
