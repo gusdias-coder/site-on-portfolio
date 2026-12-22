@@ -123,9 +123,7 @@ function sculpture(canvas) {
     start,
     visible = false,
     raf;
-  const paused = () =>
-    document.body.classList.contains("still") ||
-    document.querySelector("dialog[open]");
+  const paused = () => document.querySelector("dialog[open]");
   function draw() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(
@@ -164,7 +162,6 @@ function sculpture(canvas) {
     refresh();
   }).observe(canvas);
   document.addEventListener("visibilitychange", refresh);
-  document.addEventListener("motionchange", refresh);
   for (const dialog of document.querySelectorAll("dialog"))
     new MutationObserver(refresh).observe(dialog, {
       attributes: true,

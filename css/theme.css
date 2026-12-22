@@ -1,0 +1,136 @@
+.bar .contact {
+  margin-left: auto;
+}
+.bar .theme {
+  width: 42px;
+  height: 42px;
+}
+[data-theme="dark"] .moon,
+[data-theme="light"] .sun {
+  display: none;
+}
+@media (max-width: 440px) {
+  .bar {
+    width: 94%;
+    gap: 6px;
+  }
+  .bar .contact {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .bar .wordmark {
+    font-size: 30px;
+  }
+  .bar .theme {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (max-width: 370px) {
+  .bar .contact svg {
+    display: none;
+  }
+  .bar .contact {
+    font-size: 11px;
+    padding: 0 7px;
+  }
+  .bar .wordmark {
+    font-size: 27px;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f9ff;
+  --ink: #11172c;
+  --sub: #47506b;
+  --line: #14255430;
+  --blue: #294bd6;
+}
+[data-theme="light"] {
+  header {
+    background: #f7f9fff2;
+    border-color: var(--line);
+  }
+  header nav,
+  .copy p,
+  .tag,
+  .rail,
+  .art .hint,
+  #number,
+  .project-card small,
+  .filter-button,
+  .devices button,
+  #reset,
+  #tabs button:hover,
+  #tabs button[aria-pressed="true"] {
+    color: #293755;
+  }
+  .hero h1 span:last-child {
+    background-image: linear-gradient(
+      105deg,
+      #1836bd,
+      #4264eb,
+      #193ac1,
+      #2546c5
+    );
+  }
+  .hero {
+    background: radial-gradient(ellipse at 78% 54%, #d9e3ff, transparent 60%);
+  }
+  .meta,
+  .actions button,
+  .project-card h3 a:hover,
+  li b {
+    color: #2542ba;
+  }
+  .pill,
+  .circle {
+    border-color: #1a2e5a50;
+  }
+  .pill:hover,
+  .circle:hover,
+  .filter-button[aria-pressed="true"],
+  .devices button[aria-pressed="true"] {
+    background: #172044;
+    color: white;
+  }
+  .filter-button:hover,
+  .devices button:hover {
+    border-color: #172044;
+  }
+  #timeline span {
+    background: #d6dbed;
+  }
+  #timeline .past,
+  #timeline i {
+    background: var(--blue);
+  }
+  #stage[data-slide="0"],
+  #stage[data-slide="2"],
+  footer {
+    color: white;
+  }
+  footer {
+    --bg: #08090d;
+  }
+  footer .pill {
+    border-color: #ffffff90;
+  }
+  dialog,
+  form input:not([type="checkbox"]),
+  select {
+    background: white;
+  }
+  .screen {
+    background: #e5eafa;
+  }
+  #sobre .pill,
+  .copy .brief {
+    border-color: #23397280;
+  }
+  @media (max-width: 900px) {
+    header nav {
+      background: var(--bg);
+    }
+  }
+}

@@ -271,8 +271,6 @@ nav a.active:after {
   transform: translate(2px, -2px);
 }
 #menu,
-#motion .play,
-.still #motion .pause,
 .hint,
 body:not(.open) #menu .close,
 .open #menu .menu {
@@ -476,14 +474,6 @@ h1 span:last-child {
   height: 6px;
   margin-top: 4px;
   animation: scroll 2s infinite;
-}
-#motion svg {
-  color: #97adff;
-  width: 16px;
-  stroke-width: 2.6;
-}
-.still #motion .play {
-  display: block;
 }
 .block {
   padding-block: clamp(70px, 7vw, 116px);
@@ -1443,26 +1433,6 @@ form p {
   .controls {
     gap: 4px;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
-  body:not(.moving) *,
-  body:not(.moving) *::before,
-  body:not(.moving) *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-:root:has(.still) {
-  scroll-behavior: auto;
-}
-.still *,
-.still *:before,
-.still *:after {
-  animation: none !important;
-  transition: none !important;
 }
 .wordmark {
   white-space: nowrap;
