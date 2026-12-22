@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gusdias-coder.github.io/site-on-portfolio/sitemap.xml

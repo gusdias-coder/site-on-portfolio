@@ -4,1071 +4,1396 @@
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f1e9" />
+    <title>Site.on — Criação de sites profissionais por Gustavo Dias</title>
+    <meta name="theme-color" content="#08090d" />
     <meta
       name="description"
-      content="Sites claros para pequenos negócios apresentarem serviços e produtos e receberem contatos pelo WhatsApp. Portfólio Site.on por Gustavo Dias."
+      content="Conheça 17 exemplos de sites para empresas, cardápios digitais e landing pages. Explore por segmento e peça um orçamento para o seu site com Gustavo Dias."
+    />
+    <link
+      rel="canonical"
+      href="https://gusdias-coder.github.io/site-on-portfolio/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta
+      property="og:url"
+      content="https://gusdias-coder.github.io/site-on-portfolio/"
     />
     <meta
       property="og:title"
-      content="Site.on por Gustavo Dias — sites para pequenos negócios"
+      content="Site.on — Criação de sites profissionais por Gustavo Dias"
     />
     <meta
       property="og:description"
-      content="Veja projetos com links públicos, conheça os nichos e converse com Gustavo sobre seu site."
+      content="Conheça 17 exemplos de sites para empresas, cardápios digitais e landing pages. Explore por segmento e peça um orçamento para o seu site com Gustavo Dias."
     />
-    <meta property="og:type" content="website" />
     <meta
       property="og:image"
-      content="https://gusdias-coder.github.io/site-on-portfolio/img/cover-barbearia.webp"
+      content="https://gusdias-coder.github.io/site-on-portfolio/img/social.jpg"
     />
-    <title>Site.on por Gustavo Dias — sites para pequenos negócios</title>
-    <link rel="icon" href="img/logo.webp" type="image/webp" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="img/logo.webp" />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      href="fonts/space-grotesk.woff2"
+      type="font/woff2"
+      crossorigin
     />
     <link rel="stylesheet" href="css/home.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Site.on",
+        "url": "https://gusdias-coder.github.io/site-on-portfolio/",
+        "founder": { "@type": "Person", "name": "Gustavo Dias" },
+        "description": "Conheça 17 exemplos de sites para empresas, cardápios digitais e landing pages. Explore por segmento e peça um orçamento para o seu site com Gustavo Dias.",
+        "image": "https://gusdias-coder.github.io/site-on-portfolio/img/social.jpg",
+        "telephone": "+5551995118200"
+      }
+    </script>
+    <script defer src="js/transition.js"></script>
+    <script defer src="js/gallery.js"></script>
+    <script defer src="js/sculpture.js"></script>
   </head>
-  <body>
+  <body id="inicio">
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <header class="site-header">
-      <div class="container nav">
-        <a
-          class="brand"
-          href="#inicio"
-          aria-label="Site.on por Gustavo Dias, início"
-          ><img src="img/logo.webp" alt="" width="40" height="40" /><span
-            ><span class="brand-name">site<b>.on</b></span
-            ><small>por Gustavo Dias</small></span
-          ></a
+    <header>
+      <div class="wrap bar">
+        <a href="#inicio" aria-label="Site.on, início"
+          ><span class="wordmark">site<span>.</span>on</span></a
         >
-        <nav class="nav-links" aria-label="Navegação principal">
-          <a href="#projetos">Projetos</a><a href="#servicos">O que faço</a
-          ><a href="#como-funciona">Como funciona</a><a href="#sobre">Sobre</a>
+        <nav id="nav" aria-label="Principal">
+          <a href="#projetos">Projetos</a><a href="#servicos">Serviços</a
+          ><a href="#como-funciona">Processo</a><a href="#sobre">Sobre</a>
         </nav>
         <a
-          class="nav-cta"
-          href="https://wa.me/5551995118200?text=Oi%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+          href="https://wa.me/5551995118200"
           target="_blank"
           rel="noopener"
-          >WhatsApp
-          <span aria-hidden="true"
-            ><svg
-              class="arrow-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M7 17 17 7M7 7h10v10" /></svg></span
+          class="pill contact"
+          >Vamos conversar
+          <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg
         ></a>
+        <button
+          id="menu"
+          class="circle"
+          aria-label="Menu"
+          aria-controls="nav"
+          aria-expanded="false"
+        >
+          <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 8h18M3 16h18" /></svg
+          ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
       </div>
+      <div id="progress"></div>
     </header>
     <main id="conteudo">
-      <section class="hero" id="inicio">
-        <div class="container hero-content">
-          <div>
-            <p class="hero-kicker">Gustavo Dias · Web designer</p>
-            <h1 class="hero-title">
-              Sites para o seu<br /><em>tipo de negócio.</em>
-            </h1>
-            <p class="hero-copy">
-              Crio sites para mostrar seu trabalho, receber pedidos e facilitar
-              agendamentos pelo WhatsApp.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#projetos"
-                >Explorar projetos
-                <span aria-hidden="true"
-                  ><svg
-                    class="arrow-icon arrow-down"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path d="M12 4v16m-7-7 7 7 7-7" /></svg></span
-              ></a>
+      <section class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <div class="copy">
+              <div class="tag">Web design &amp; desenvolvimento</div>
+              <h1>
+                <span>Sites que fazem</span> <span>sua marca</span>
+                <span>acontecer.</span>
+              </h1>
+              <p>
+                Sou Gustavo Dias. Crio sites sob medida para empresas que querem
+                atrair clientes e vender mais.
+              </p>
+              <div class="buttons">
+                <a href="#projetos" class="pill primary"
+                  >Ver projetos
+                  <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
+                ><button class="pill brief">
+                  Pedir orçamento
+                  <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="art">
+              <i class="orbit"></i><i class="bead"></i><i class="bead"></i>
+              <img
+                src="img/knot.webp"
+                alt=""
+                width="1230"
+                height="1230"
+                fetchpriority="high"
+              />
+              <canvas
+                id="knot"
+                hidden
+                tabindex="0"
+                aria-label="Escultura azul 3D. Arraste ou use as setas para girar."
+              ></canvas>
+              <span class="hint"
+                ><svg
+                  class="icon rotate"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M4 9c4-5 16-3 18 2s-12 9-18 4M4 4v5h5M12 18v3m0-18v1"
+                  />
+                </svg>
+                Arraste para girar</span
+              >
             </div>
           </div>
-          <div class="showcase">
-            <a
-              class="preview"
-              href="https://gusdias-coder.github.io/aduna/"
-              target="_blank"
-              rel="noopener"
-              ><img
-                src="img/live/aduna.webp"
-                width="1020"
-                height="627"
-                alt="Página inicial de Aduna"
-                fetchpriority="high"
-            /></a>
-            <div class="controls">
-              <span id="caption" aria-live="polite">01 / 04　Aduna</span
-              ><button id="prev" aria-label="Destaque anterior">←</button
-              ><button id="next" aria-label="Próximo destaque">→</button>
-            </div>
+          <div class="rail">
+            <a href="#projetos"><i class="mouse"></i>Role para explorar</a
+            ><button id="motion" aria-pressed="false">
+              <svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 5v14M16 5v14" /></svg
+              ><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M6 4v16l14-8z" /></svg
+              ><span>Pausar animações</span>
+            </button>
           </div>
         </div>
       </section>
-      <section class="section niches" id="projetos">
-        <div class="container">
-          <div class="niches-intro">
-            <div>
-              <p class="eyebrow">Portfólio Site.on</p>
-              <h2 class="section-heading">Explore por nicho</h2>
+      <section id="projetos" class="wrap block">
+        <div class="tag">Portfólio</div>
+        <div class="row">
+          <h2>Projetos em destaque<span>.</span></h2>
+          <div class="pager">
+            <span id="number">01</span> / 04
+            <div class="controls">
+              <button class="circle back" aria-label="Destaque anterior">
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg></button
+              ><button class="circle next" aria-label="Destaque seguinte">
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
             </div>
-            <input
-              id="search"
-              type="search"
-              aria-label="Buscar por nome, nicho ou recurso"
-              placeholder="Buscar nome ou nicho"
+          </div>
+        </div>
+        <div id="stage" data-slide="0">
+          <div id="scene" aria-hidden="true"></div>
+          <div class="feature" aria-live="polite">
+            <small id="kind"></small>
+            <h3 id="name">Coach Max</h3>
+            <p id="story"></p>
+            <a
+              class="pill"
+              id="visit"
+              href="https://gusdias-coder.github.io/ConsultoriaCoachMax/"
+              target="_blank"
+              rel="noopener"
+              >Explorar projeto
+              <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+          <button
+            id="demo"
+            aria-label="Abrir prévia em diferentes dispositivos"
+          >
+            <img
+              class="large"
+              src="img/live/ConsultoriaCoachMax.webp"
+              width="1020"
+              height="627"
+              alt="Coach Max"
+              loading="lazy"
+            /><canvas class="large" width="820" height="504" hidden></canvas
+            ><img
+              class="phone"
+              src="img/devices/ConsultoriaCoachMax-390.webp"
+              alt=""
+              width="390"
+              height="844"
+              loading="lazy"
             />
-          </div>
+          </button>
+        </div>
+        <div id="tabs" aria-label="Escolha um destaque"></div>
+      </section>
+      <section id="galeria" class="wrap block">
+        <div class="row">
+          <h2>Galeria de sites<span>.</span></h2>
+          <button class="pill" id="immersive">
+            <svg class="icon expand" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+            </svg>
+            Modo imersivo
+          </button>
+        </div>
+        <div class="tools">
           <div class="filters" role="group" aria-label="Nichos"></div>
-          <div class="results">
-            <span id="count" role="status"></span
-            ><button id="reset" hidden>Limpar filtros</button>
-          </div>
-          <div class="project-grid">
-            <article class="project-card" data-category="Agências">
-              <a
-                class="shot"
-                href="https://gusdias-coder.github.io/aduna/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/aduna.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Aduna"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Agências<span>Exemplo</span></div>
-              <h3>Aduna</h3>
-              <p>
-                Uma agência de marketing apresenta sua estratégia e os projetos
-                digitais que desenvolve.
-              </p>
-              <strong>Serviços · Portfólio</strong>
-              <a
-                class="project-link"
-                href="https://gusdias-coder.github.io/aduna/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Explorar projeto Aduna"
-                >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+          <label
+            ><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0"
+              /></svg
+            ><input
+              type="search"
+              id="search"
+              placeholder="Buscar nome ou nicho"
+              aria-label="Buscar por nome, nicho ou recurso"
+          /></label>
+        </div>
+        <div class="results">
+          <span id="count" role="status">17 projetos</span
+          ><button id="reset" hidden>Limpar filtros</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-category="Fitness">
+            <button
+              class="shot"
+              aria-label="Prévia de Coach Max em quatro dispositivos"
+            >
+              <img
+                src="img/live/ConsultoriaCoachMax.webp"
+                alt="Página inicial de Coach Max"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Alimentação">
-              <a
-                class="shot"
-                href="https://gusdias-coder.github.io/gusdias-coder-donuts-lovers-site/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/gusdias-coder-donuts-lovers-site.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Donuts Lovers"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Alimentação<span>Conceito</span></div>
-              <h3>Donuts Lovers</h3>
-              <p>
-                O visitante combina doces, escolhe quantidades e envia o pedido
-                pelo WhatsApp.
-              </p>
-              <strong>Cardápio · Carrinho</strong>
-              <a
-                class="project-link"
-                href="https://gusdias-coder.github.io/gusdias-coder-donuts-lovers-site/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Explorar projeto Donuts Lovers"
-                >Explorar projeto
-                <svg
-                  class="arrow-icon"
                   viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Beleza">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Fitness <span>Exemplo</span></div>
+            <h3><a href="projetos/coach-max/">Coach Max</a></h3>
+            <p>
+              O visitante compara a consultoria online com o acompanhamento
+              presencial de um personal trainer.
+            </p>
+            <small>Modalidades · WhatsApp</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/nera-nail-atelier/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/nera-nail-atelier.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Aliane Nail Atelier"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Beleza<span>Exemplo</span></div>
-              <h3>Aliane Nail Atelier</h3>
-              <p>
-                Uma galeria de unhas ajuda a escolher o estilo antes de
-                solicitar um horário.
-              </p>
-              <strong>Inspirações · Agendamento</strong>
-              <a
-                class="project-link"
-                href="https://gusdias-coder.github.io/nera-nail-atelier/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Explorar projeto Aliane Nail Atelier"
-                >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Moda">
-              <a
-                class="shot"
-                href="https://gusdias-coder.github.io/kyma/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/kyma.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Kyma"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Moda<span>Conceito</span></div>
-              <h3>Kyma</h3>
-              <p>
-                Loja conceito de moda independente com coleções para explorar
-                sem compras reais.
-              </p>
-              <strong>Catálogo · Sacola</strong>
-              <a
-                class="project-link"
-                href="https://gusdias-coder.github.io/kyma/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Explorar projeto Kyma"
-                >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Veterinária">
-              <a
-                class="shot"
-                href="https://gusdias-coder.github.io/clinica-cb/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/clinica-cb.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Clínica CB"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">
-                Veterinária<span>Demonstração</span>
-              </div>
-              <h3>Clínica CB</h3>
-              <p>
-                Tutores encontram os serviços da clínica veterinária e conhecem
-                o espaço antes da visita.
-              </p>
-              <strong>Horários · Contato</strong>
-              <a
-                class="project-link"
-                href="https://gusdias-coder.github.io/clinica-cb/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Explorar projeto Clínica CB"
-                >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Fitness">
-              <a
-                class="shot"
-                href="https://gusdias-coder.github.io/ConsultoriaCoachMax/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/ConsultoriaCoachMax.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Coach Max"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Fitness<span>Exemplo</span></div>
-              <h3>Coach Max</h3>
-              <p>
-                O visitante compara a consultoria online com o acompanhamento
-                presencial de um personal trainer.
-              </p>
-              <strong>Modalidades · WhatsApp</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/ConsultoriaCoachMax/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Coach Max"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Coach Max"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Alimentação">
+            <button
+              class="shot"
+              aria-label="Prévia de Donuts Lovers em quatro dispositivos"
+            >
+              <img
+                src="img/live/gusdias-coder-donuts-lovers-site.webp"
+                alt="Página inicial de Donuts Lovers"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Beleza">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Alimentação <span>Conceito</span></div>
+            <h3><a href="projetos/donuts-lovers/">Donuts Lovers</a></h3>
+            <p>
+              O visitante combina doces, escolhe quantidades e envia o pedido
+              pelo WhatsApp.
+            </p>
+            <small>Cardápio · Carrinho</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/coopernyc/"
+                href="https://gusdias-coder.github.io/gusdias-coder-donuts-lovers-site/"
                 target="_blank"
                 rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/coopernyc.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Cooper NYC"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Beleza<span>Exemplo</span></div>
-              <h3>Cooper NYC</h3>
-              <p>
-                O salão combina arte e cabelo em um passeio por cortes, cores e
-                pelo espaço em Porto Alegre.
-              </p>
-              <strong>Localização · Agendamento</strong>
-              <a
-                class="project-link"
-                href="https://gusdias-coder.github.io/coopernyc/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Explorar projeto Cooper NYC"
+                aria-label="Explorar projeto Donuts Lovers"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Donuts Lovers"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Alimentação">
+            <button
+              class="shot"
+              aria-label="Prévia de Torra Nobre em quatro dispositivos"
+            >
+              <img
+                src="img/live/site_cafe.webp"
+                alt="Página inicial de Torra Nobre"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Comércio">
-              <a
-                class="shot"
-                href="https://gusdias-coder.github.io/alfawali-site/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/alfawali-site.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Alfawali"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Comércio<span>Demonstração</span></div>
-              <h3>Alfawali</h3>
-              <p>
-                Empresas selecionam produtos de limpeza e higiene para montar
-                uma cotação.
-              </p>
-              <strong>Catálogo B2B · Lista de cotação</strong>
-              <a
-                class="project-link"
-                href="https://gusdias-coder.github.io/alfawali-site/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Explorar projeto Alfawali"
-                >Explorar projeto
-                <svg
-                  class="arrow-icon"
                   viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Alimentação">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Alimentação <span>Conceito</span></div>
+            <h3><a href="projetos/torra-nobre/">Torra Nobre</a></h3>
+            <p>
+              A marca de café acompanha o grão da origem à torra e apresenta
+              seus cafés.
+            </p>
+            <small>Linha de cafés · Processo de torra</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/site_cafe/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/site_cafe.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Torra Nobre"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Alimentação<span>Conceito</span></div>
-              <h3>Torra Nobre</h3>
-              <p>
-                A marca de café acompanha o grão da origem à torra e apresenta
-                seus cafés.
-              </p>
-              <strong>Linha de cafés · Processo de torra</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/site_cafe/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Torra Nobre"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Torra Nobre"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Beleza">
+            <button
+              class="shot"
+              aria-label="Prévia de Aliane Nail Atelier em quatro dispositivos"
+            >
+              <img
+                src="img/live/nera-nail-atelier.webp"
+                alt="Página inicial de Aliane Nail Atelier"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Beleza">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Beleza <span>Exemplo</span></div>
+            <h3>
+              <a href="projetos/aliane-nail-atelier/">Aliane Nail Atelier</a>
+            </h3>
+            <p>
+              Uma galeria de unhas ajuda a escolher o estilo antes de solicitar
+              um horário.
+            </p>
+            <small>Inspirações · Agendamento</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/barbearia-rafael-toledo/"
+                href="https://gusdias-coder.github.io/nera-nail-atelier/"
                 target="_blank"
                 rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/barbearia-rafael-toledo.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Barbearia Rafael Toledo"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Beleza<span>Exemplo</span></div>
-              <h3>Barbearia Rafael Toledo</h3>
-              <p>
-                Quem procura um corte pode conferir os serviços e escolher a
-                unidade da barbearia.
-              </p>
-              <strong>Unidades · Agendamento</strong>
+                aria-label="Explorar projeto Aliane Nail Atelier"
+                >Explorar projeto
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Aliane Nail Atelier"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Agências">
+            <button
+              class="shot"
+              aria-label="Prévia de Aduna em quatro dispositivos"
+            >
+              <img
+                src="img/live/aduna.webp"
+                alt="Página inicial de Aduna"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Agências <span>Exemplo</span></div>
+            <h3><a href="projetos/aduna/">Aduna</a></h3>
+            <p>
+              Uma agência de marketing apresenta sua estratégia e os projetos
+              digitais que desenvolve.
+            </p>
+            <small>Serviços · Portfólio</small>
+            <div class="actions">
               <a
-                class="project-link"
+                href="https://gusdias-coder.github.io/aduna/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Explorar projeto Aduna"
+                >Explorar projeto
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button class="similar" aria-label="Pedir um site como Aduna">
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Moda">
+            <button
+              class="shot"
+              aria-label="Prévia de Kyma em quatro dispositivos"
+            >
+              <img
+                src="img/live/kyma.webp"
+                alt="Página inicial de Kyma"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Moda <span>Conceito</span></div>
+            <h3><a href="projetos/kyma/">Kyma</a></h3>
+            <p>
+              Loja conceito de moda independente com coleções para explorar sem
+              compras reais.
+            </p>
+            <small>Catálogo · Sacola</small>
+            <div class="actions">
+              <a
+                href="https://gusdias-coder.github.io/kyma/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Explorar projeto Kyma"
+                >Explorar projeto
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button class="similar" aria-label="Pedir um site como Kyma">
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Veterinária">
+            <button
+              class="shot"
+              aria-label="Prévia de Clínica CB em quatro dispositivos"
+            >
+              <img
+                src="img/live/clinica-cb.webp"
+                alt="Página inicial de Clínica CB"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Veterinária <span>Demonstração</span></div>
+            <h3><a href="projetos/clinica-cb/">Clínica CB</a></h3>
+            <p>
+              Tutores encontram os serviços da clínica veterinária e conhecem o
+              espaço antes da visita.
+            </p>
+            <small>Horários · Contato</small>
+            <div class="actions">
+              <a
+                href="https://gusdias-coder.github.io/clinica-cb/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Explorar projeto Clínica CB"
+                >Explorar projeto
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Clínica CB"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Beleza">
+            <button
+              class="shot"
+              aria-label="Prévia de Cooper NYC em quatro dispositivos"
+            >
+              <img
+                src="img/live/coopernyc.webp"
+                alt="Página inicial de Cooper NYC"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Beleza <span>Exemplo</span></div>
+            <h3><a href="projetos/cooper-nyc/">Cooper NYC</a></h3>
+            <p>
+              O salão combina arte e cabelo em um passeio por cortes, cores e
+              pelo espaço em Porto Alegre.
+            </p>
+            <small>Localização · Agendamento</small>
+            <div class="actions">
+              <a
+                href="https://gusdias-coder.github.io/coopernyc/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Explorar projeto Cooper NYC"
+                >Explorar projeto
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Cooper NYC"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Comércio">
+            <button
+              class="shot"
+              aria-label="Prévia de Alfawali em quatro dispositivos"
+            >
+              <img
+                src="img/live/alfawali-site.webp"
+                alt="Página inicial de Alfawali"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Comércio <span>Demonstração</span></div>
+            <h3><a href="projetos/alfawali/">Alfawali</a></h3>
+            <p>
+              Empresas selecionam produtos de limpeza e higiene para montar uma
+              cotação.
+            </p>
+            <small>Catálogo B2B · Lista de cotação</small>
+            <div class="actions">
+              <a
+                href="https://gusdias-coder.github.io/alfawali-site/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Explorar projeto Alfawali"
+                >Explorar projeto
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button class="similar" aria-label="Pedir um site como Alfawali">
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Beleza">
+            <button
+              class="shot"
+              aria-label="Prévia de Barbearia Rafael Toledo em quatro dispositivos"
+            >
+              <img
+                src="img/live/barbearia-rafael-toledo.webp"
+                alt="Página inicial de Barbearia Rafael Toledo"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Beleza <span>Exemplo</span></div>
+            <h3>
+              <a href="projetos/barbearia-rafael-toledo/"
+                >Barbearia Rafael Toledo</a
+              >
+            </h3>
+            <p>
+              Quem procura um corte pode conferir os serviços e escolher a
+              unidade da barbearia.
+            </p>
+            <small>Unidades · Agendamento</small>
+            <div class="actions">
+              <a
                 href="https://gusdias-coder.github.io/barbearia-rafael-toledo/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Barbearia Rafael Toledo"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Barbearia Rafael Toledo"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Fitness">
+            <button
+              class="shot"
+              aria-label="Prévia de Fly Academia em quatro dispositivos"
+            >
+              <img
+                src="img/live/fly-academia.webp"
+                alt="Página inicial de Fly Academia"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Fitness">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Fitness <span>Exemplo</span></div>
+            <h3><a href="projetos/fly-academia/">Fly Academia</a></h3>
+            <p>
+              Alunos consultam a grade de aulas da academia e comparam os planos
+              disponíveis.
+            </p>
+            <small>Filtro de horários · Planos</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/fly-academia/dist/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/fly-academia.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Fly Academia"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Fitness<span>Exemplo</span></div>
-              <h3>Fly Academia</h3>
-              <p>
-                Alunos consultam a grade de aulas da academia e comparam os
-                planos disponíveis.
-              </p>
-              <strong>Filtro de horários · Planos</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/fly-academia/dist/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Fly Academia"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Fly Academia"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Moda">
+            <button
+              class="shot"
+              aria-label="Prévia de Brechó da Sassá em quatro dispositivos"
+            >
+              <img
+                src="img/live/brech-da-sassa.webp"
+                alt="Página inicial de Brechó da Sassá"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Moda">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Moda <span>Exemplo</span></div>
+            <h3><a href="projetos/brecho-da-sassa/">Brechó da Sassá</a></h3>
+            <p>
+              Vitrine de moda circular para descobrir peças por coleção e
+              consultar a disponibilidade.
+            </p>
+            <small>Categorias · WhatsApp</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/brech-da-sassa/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/brech-da-sassa.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Brechó da Sassá"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Moda<span>Exemplo</span></div>
-              <h3>Brechó da Sassá</h3>
-              <p>
-                Vitrine de moda circular para descobrir peças por coleção e
-                consultar a disponibilidade.
-              </p>
-              <strong>Categorias · WhatsApp</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/brech-da-sassa/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Brechó da Sassá"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Brechó da Sassá"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Beleza">
+            <button
+              class="shot"
+              aria-label="Prévia de Casa MZX em quatro dispositivos"
+            >
+              <img
+                src="img/live/casa-mzx-site.webp"
+                alt="Página inicial de Casa MZX"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Beleza">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Beleza <span>Exemplo</span></div>
+            <h3><a href="projetos/casa-mzx/">Casa MZX</a></h3>
+            <p>
+              O salão de recuperação capilar mostra resultados e permite sugerir
+              um horário de visita.
+            </p>
+            <small>Galeria · Seleção de horário</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/casa-mzx-site/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/casa-mzx-site.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Casa MZX"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Beleza<span>Exemplo</span></div>
-              <h3>Casa MZX</h3>
-              <p>
-                O salão de recuperação capilar mostra resultados e permite
-                sugerir um horário de visita.
-              </p>
-              <strong>Galeria · Seleção de horário</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/casa-mzx-site/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Casa MZX"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button class="similar" aria-label="Pedir um site como Casa MZX">
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Veterinária">
+            <button
+              class="shot"
+              aria-label="Prévia de Mais Bichos em quatro dispositivos"
+            >
+              <img
+                src="img/live/mais-bichos.webp"
+                alt="Página inicial de Mais Bichos"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Veterinária">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Veterinária <span>Demonstração</span></div>
+            <h3><a href="projetos/mais-bichos/">Mais Bichos</a></h3>
+            <p>
+              O centro de saúde animal reúne especialidades e exames para
+              orientar os tutores.
+            </p>
+            <small>Serviços · Localização</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/mais-bichos/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/mais-bichos.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Mais Bichos"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">
-                Veterinária<span>Demonstração</span>
-              </div>
-              <h3>Mais Bichos</h3>
-              <p>
-                O centro de saúde animal reúne especialidades e exames para
-                orientar os tutores.
-              </p>
-              <strong>Serviços · Localização</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/mais-bichos/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Mais Bichos"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Mais Bichos"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Beleza">
+            <button
+              class="shot"
+              aria-label="Prévia de Kako Bach em quatro dispositivos"
+            >
+              <img
+                src="img/live/kakobach-site.webp"
+                alt="Página inicial de Kako Bach"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Beleza">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Beleza <span>Exemplo</span></div>
+            <h3><a href="projetos/kako-bach/">Kako Bach</a></h3>
+            <p>
+              Um portfólio de cortes, mechas e alongamentos aproxima o visitante
+              do trabalho do cabeleireiro.
+            </p>
+            <small>Galeria · Agendamento</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/kakobach-site/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/kakobach-site.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Kako Bach"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Beleza<span>Exemplo</span></div>
-              <h3>Kako Bach</h3>
-              <p>
-                Um portfólio de cortes, mechas e alongamentos aproxima o
-                visitante do trabalho do cabeleireiro.
-              </p>
-              <strong>Galeria · Agendamento</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/kakobach-site/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Kako Bach"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Kako Bach"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Beleza">
+            <button
+              class="shot"
+              aria-label="Prévia de Studio J&amp;L em quatro dispositivos"
+            >
+              <img
+                src="img/live/Studio-J-L.webp"
+                alt="Página inicial de Studio J&amp;L"
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Beleza">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Beleza <span>Exemplo</span></div>
+            <h3><a href="projetos/studio-jl/">Studio J&amp;L</a></h3>
+            <p>
+              O salão de Porto Alegre reúne serviços de cabelo, unhas e
+              maquiagem em uma página.
+            </p>
+            <small>Resultados · Perguntas frequentes</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/Studio-J-L/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/Studio-J-L.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Studio J&amp;L"
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Beleza<span>Exemplo</span></div>
-              <h3>Studio J&amp;L</h3>
-              <p>
-                O salão de Porto Alegre reúne serviços de cabelo, unhas e
-                maquiagem em uma página.
-              </p>
-              <strong>Resultados · Perguntas frequentes</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/Studio-J-L/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Studio J&amp;L"
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Studio J&amp;L"
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+          <article class="project-card" data-category="Beleza">
+            <button
+              class="shot"
+              aria-label="Prévia de Studio JL Beauty &amp; Co. em quatro dispositivos"
+            >
+              <img
+                src="img/live/studio-jl-beautyco.webp"
+                alt="Página inicial de Studio JL Beauty &amp; Co."
+                width="1020"
+                height="627"
+                loading="lazy"
+              /><span
+                ><svg
+                  class="icon expand"
                   aria-hidden="true"
-                  focusable="false"
+                  viewBox="0 0 24 24"
                 >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
-            <article class="project-card" data-category="Beleza">
+                  <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
+              ></span>
+            </button>
+            <div class="meta">Beleza <span>Exemplo</span></div>
+            <h3>
+              <a href="projetos/studio-jl-beauty/"
+                >Studio JL Beauty &amp; Co.</a
+              >
+            </h3>
+            <p>
+              O estúdio de Goiânia mostra opções de coloração para quem quer
+              mudar o visual.
+            </p>
+            <small>Galeria · Solicitação de horário</small>
+            <div class="actions">
               <a
-                class="shot"
-                href="https://gusdias-coder.github.io/studio-jl-beautyco/"
-                target="_blank"
-                rel="noopener"
-                tabindex="-1"
-                ><img
-                  src="img/live/studio-jl-beautyco.webp"
-                  width="1020"
-                  height="627"
-                  alt="Página inicial de Studio JL Beauty &amp; Co."
-                  loading="lazy"
-              /></a>
-              <div class="project-meta">Beleza<span>Exemplo</span></div>
-              <h3>Studio JL Beauty &amp; Co.</h3>
-              <p>
-                O estúdio de Goiânia mostra opções de coloração para quem quer
-                mudar o visual.
-              </p>
-              <strong>Galeria · Solicitação de horário</strong>
-              <a
-                class="project-link"
                 href="https://gusdias-coder.github.io/studio-jl-beautyco/"
                 target="_blank"
                 rel="noopener"
                 aria-label="Explorar projeto Studio JL Beauty &amp; Co."
                 >Explorar projeto
-                <svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg
-              ></a>
-            </article>
+                <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
+              ><button
+                class="similar"
+                aria-label="Pedir um site como Studio JL Beauty &amp; Co."
+              >
+                Quero um assim
+              </button>
+            </div>
+          </article>
+        </div>
+        <button id="more" class="pill" hidden></button>
+      </section>
+      <section class="light">
+        <div class="wrap split block" id="servicos">
+          <div>
+            <div class="tag">Serviços</div>
+            <h2>O que o seu site precisa fazer<span>?</span></h2>
+          </div>
+          <div>
+            <details>
+              <summary>Sites institucionais<span></span></summary>
+              <p>
+                Apresente sua equipe, mostre o espaço e ajude as pessoas a
+                encontrar seus serviços.
+              </p>
+              <button class="example" data-example="Clínica CB">
+                Ver Clínica CB
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </details>
+            <details>
+              <summary>Landing pages<span></span></summary>
+              <p>
+                Uma página focada em uma oferta, com os detalhes que seu público
+                precisa para tomar uma decisão.
+              </p>
+              <button class="example" data-example="Coach Max">
+                Ver Coach Max
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </details>
+            <details>
+              <summary>Catálogos e cardápios<span></span></summary>
+              <p>
+                Organize as opções por categoria e deixe o cliente montar um
+                pedido para enviar pelo WhatsApp.
+              </p>
+              <button class="example" data-example="Donuts Lovers">
+                Ver Donuts Lovers
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </details>
+            <details>
+              <summary>Agendamentos<span></span></summary>
+              <p>
+                Mostre seu trabalho e facilite a escolha do serviço e a
+                solicitação de horário.
+              </p>
+              <button class="example" data-example="Casa MZX">
+                Ver Casa MZX
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </details>
+            <details>
+              <summary>Redesign e projetos sob medida<span></span></summary>
+              <p>
+                Reorganize o conteúdo e a navegação em torno do que seu cliente
+                quer fazer, como montar uma cotação.
+              </p>
+              <button class="example" data-example="Alfawali">
+                Ver Alfawali
+                <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </details>
           </div>
         </div>
       </section>
-      <section class="section services" id="servicos">
-        <div class="container">
-          <p class="eyebrow">O que posso fazer pelo seu negócio</p>
-          <h2 class="section-heading">Um site claro para o próximo passo.</h2>
-          <p class="section-copy">
-            Escolhemos juntos o formato que ajuda seus clientes a entender o que
-            você oferece.
+      <section id="como-funciona" class="wrap split block">
+        <div>
+          <div class="tag">Processo</div>
+          <h2>
+            Da ideia ao<br />
+            site no ar<span>.</span>
+          </h2>
+          <button class="pill primary brief">
+            Começar meu projeto
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </button>
+        </div>
+        <ol>
+          <li>
+            <b>01</b>
+            <div>
+              <h3>Conversa</h3>
+              <p>Você me conta o que vende e quem quer alcançar.</p>
+            </div>
+          </li>
+          <li>
+            <b>02</b>
+            <div>
+              <h3>Planejamento</h3>
+              <p>Definimos as páginas, os recursos, o prazo e o orçamento.</p>
+            </div>
+          </li>
+          <li>
+            <b>03</b>
+            <div>
+              <h3>Direção visual</h3>
+              <p>Escolhemos referências, cores e tipografia para sua marca.</p>
+            </div>
+          </li>
+          <li>
+            <b>04</b>
+            <div>
+              <h3>Desenvolvimento</h3>
+              <p>Construo o site e conecto os caminhos de contato.</p>
+            </div>
+          </li>
+          <li>
+            <b>05</b>
+            <div>
+              <h3>Revisão e testes</h3>
+              <p>Conferimos os detalhes no celular e no computador.</p>
+            </div>
+          </li>
+          <li>
+            <b>06</b>
+            <div>
+              <h3>Publicação</h3>
+              <p>Colocamos o site no ar e verificamos os links finais.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section id="sobre" class="wrap split block">
+        <figure>
+          <img
+            loading="lazy"
+            width="1200"
+            height="1600"
+            src="img/gustavo-dias.webp"
+            alt="Gustavo Dias"
+          />
+        </figure>
+        <div>
+          <div class="tag">Sobre a Site.on</div>
+          <h2>Prazer, sou o Gustavo<span>.</span></h2>
+          <p>
+            Criei a Site.on para ajudar pequenos negócios a mostrar o que fazem
+            de melhor. Cuido do design e do desenvolvimento e acompanho você até
+            a publicação.
           </p>
-          <div class="service-list">
-            <article class="service-item">
-              <span class="service-number">01</span>
-              <div>
-                <h3>Site para apresentar seu negócio</h3>
-                <p>
-                  Conte sua história, mostre seus serviços e deixe o contato
-                  fácil de encontrar.
-                </p>
-              </div>
-            </article>
-            <article class="service-item">
-              <span class="service-number">02</span>
-              <div>
-                <h3>Página para divulgar um serviço</h3>
-                <p>
-                  Explique uma oferta ou campanha e ajude a pessoa a dar o
-                  próximo passo.
-                </p>
-              </div>
-            </article>
-            <article class="service-item">
-              <span class="service-number">03</span>
-              <div>
-                <h3>Catálogo para organizar produtos</h3>
-                <p>
-                  Mostre seus produtos em uma ordem simples e facilite pedidos
-                  de informação.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="como-funciona">
-        <div class="container">
-          <p class="eyebrow">Como funciona</p>
-          <h2 class="section-heading">Você sabe o que vem a seguir.</h2>
-          <p class="section-copy">
-            A gente conversa com clareza e combina cada etapa antes de começar.
+          <p>
+            Antes de desenhar a primeira tela, quero saber o que seu cliente
+            precisa conseguir fazer nela. Pode ser escolher um doce, pedir um
+            orçamento ou marcar um horário.
           </p>
-          <ol class="steps">
-            <li>
-              <span class="step-number">01</span>
-              <div>
-                <h3>Conversa pelo WhatsApp</h3>
-                <p>Você me conta sobre seu negócio e o que precisa mostrar.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-number">02</span>
-              <div>
-                <h3>Proposta com prazo e preço</h3>
-                <p>
-                  Eu organizo o escopo e explico o investimento antes de
-                  desenvolver.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="step-number">03</span>
-              <div>
-                <h3>Revisão e site no ar</h3>
-                <p>Revisamos o site juntos e combinamos a publicação.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-      <section class="section" id="sobre">
-        <div class="container about">
-          <figure class="about-photo">
-            <img
-              src="img/gustavo-dias.webp"
-              alt="Gustavo Dias, criador da Site.on"
-              width="1200"
-              height="1600"
-              loading="lazy"
-            />
-            <figcaption>Gustavo Dias · Site.on</figcaption>
-          </figure>
-          <div class="about-copy">
-            <p class="eyebrow">Quem vai criar seu site</p>
-            <h2 class="section-heading">Prazer, sou Gustavo.</h2>
-            <p>
-              Estou à frente da Site.on e acompanho cada projeto do primeiro
-              papo à publicação.
-            </p>
-            <p>
-              Se tecnologia não é sua praia, tudo bem. Conversamos com calma e
-              em linguagem simples.
-            </p>
-            <a
-              class="project-link"
-              href="https://instagram.com/diass.gustavo_"
-              target="_blank"
-              rel="noopener"
-              >Conhecer meu Instagram
-              <span aria-hidden="true"
-                ><svg
-                  class="arrow-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" /></svg></span
-            ></a>
-          </div>
-        </div>
-      </section>
-      <section class="contact" id="contato">
-        <div class="container">
-          <p class="eyebrow">Seu próximo passo</p>
-          <h2>Quer um site para o seu negócio?</h2>
-          <p>Me conte o que você faz e o que gostaria de apresentar.</p>
           <a
-            class="button button-primary"
-            href="https://wa.me/5551995118200?text=Oi%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
             target="_blank"
             rel="noopener"
-            >Chamar Gustavo no WhatsApp
-            <span aria-hidden="true"
-              ><svg
-                class="arrow-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path d="M7 17 17 7M7 7h10v10" /></svg></span
+            class="pill"
+            href="https://instagram.com/diass.gustavo_"
+            >Meu Instagram
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
           ></a>
         </div>
       </section>
+      <section id="duvidas" class="wrap split block">
+        <div>
+          <div class="tag">Perguntas frequentes</div>
+          <h2>Ficou alguma dúvida<span>?</span></h2>
+        </div>
+        <div>
+          <details>
+            <summary>Quanto custa criar um site?<span></span></summary>
+            <p>
+              Depende do número de páginas e de recursos como catálogo, filtros
+              ou agendamento. No briefing, me conte o que você precisa para eu
+              preparar um orçamento.
+            </p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva?<span></span></summary>
+            <p>
+              O prazo depende do escopo e dos materiais disponíveis. Antes de
+              começar, combinamos as datas de entrega e revisão.
+            </p>
+          </details>
+          <details>
+            <summary>Preciso ter um domínio?<span></span></summary>
+            <p>
+              Podemos começar sem ele. Para publicar em um endereço próprio,
+              você precisa registrar o domínio e configurar a hospedagem.
+            </p>
+          </details>
+          <details>
+            <summary>Como fica o site no celular?<span></span></summary>
+            <p>
+              O layout se adapta à tela. Na galeria, toque na imagem de um
+              projeto e selecione Celular para conferir um exemplo.
+            </p>
+          </details>
+          <details>
+            <summary>O site pode aparecer no Google?<span></span></summary>
+            <p>
+              Sim. Organizo títulos, textos e links para facilitar a indexação.
+              A posição nas buscas também depende do conteúdo e da concorrência.
+            </p>
+          </details>
+          <details>
+            <summary>E se eu precisar de alterações?<span></span></summary>
+            <p>
+              Revisamos juntos antes da publicação. Para mudanças posteriores,
+              podemos combinar o escopo e a frequência de manutenção.
+            </p>
+          </details>
+        </div>
+      </section>
     </main>
-    <footer class="site-footer">
-      <div class="container footer-row">
-        <a class="brand" href="#inicio"
-          ><img src="img/logo.webp" alt="" width="40" height="40" /><span
-            ><span class="brand-name">site<b>.on</b></span
-            ><small>por Gustavo Dias</small></span
-          ></a
-        >
-        <p>Sites para pequenos negócios.</p>
-        <div class="footer-links">
-          <a
+    <footer id="contato">
+      <div class="wrap">
+        <h2>Vamos criar<br />seu site<span>?</span></h2>
+        <div class="buttons">
+          <button class="pill brief">
+            Montar meu briefing
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg></button
+          ><a
+            class="pill"
+            href="https://wa.me/5551995118200"
+            target="_blank"
+            rel="noopener"
+            >WhatsApp
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </div>
+        <nav aria-label="Rodapé">
+          <a href="#projetos">Projetos</a><a href="#servicos">Serviços</a
+          ><a href="#como-funciona">Processo</a><a href="#sobre">Sobre</a
+          ><a href="#duvidas">Dúvidas</a
+          ><a
             href="https://instagram.com/diass.gustavo_"
             target="_blank"
             rel="noopener"
             >Instagram
-            <svg
-              class="arrow-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M7 17 17 7M7 7h10v10" /></svg></a
-          ><a href="https://wa.me/5551995118200" target="_blank" rel="noopener"
-            >WhatsApp
-            <svg
-              class="arrow-icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M7 17 17 7M7 7h10v10" /></svg
+            <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg></a
+          ><a href="#inicio"
+            >Voltar ao topo
+            <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v18m-7-7 7 7 7-7" /></svg
           ></a>
-        </div>
-        <small class="footer-credit"
-          >© <span id="year"></span> Site.on por Gustavo Dias</small
-        >
+        </nav>
+        <a href="#inicio" aria-label="Site.on, voltar ao início"
+          ><span class="wordmark">site<span>.</span>on</span></a
+        ><small>© <span id="year"></span> Site.on por Gustavo Dias</small>
       </div>
     </footer>
-    <nav class="mobile-bar" aria-label="Atalhos">
-      <a href="#projetos">Projetos</a><a href="#servicos">Serviços</a
-      ><a href="#como-funciona">Etapas</a><a href="#sobre">Sobre</a>
-    </nav>
-    <script src="js/gallery.js"></script>
+    <dialog id="viewer" aria-label="Prévia de projetos">
+      <div class="viewer-bar">
+        <h2 aria-live="polite"></h2>
+        <button class="close circle" aria-label="Fechar prévia">
+          <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
+      </div>
+      <div class="devices">
+        <button data-width="1360">Desktop</button
+        ><button data-width="1200">Notebook</button
+        ><button data-width="768">Tablet</button
+        ><button data-width="390">Celular</button>
+      </div>
+      <div class="screen"><img alt="" draggable="false" /></div>
+      <div class="viewer-bar">
+        <div class="controls">
+          <button class="circle back" aria-label="Projeto anterior">
+            <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg></button
+          ><button class="circle next" aria-label="Projeto seguinte">
+            <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <a target="_blank" rel="noopener"
+          >Abrir site
+          <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><button class="pill primary similar">Quero um assim</button>
+      </div>
+    </dialog>
+    <dialog id="budget" aria-labelledby="title">
+      <div class="viewer-bar">
+        <h2 id="title">Seu projeto<span>.</span></h2>
+        <button class="close circle" aria-label="Fechar briefing">
+          <svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
+      </div>
+      <form>
+        <label
+          >Ramo do negócio<input
+            required
+            maxlength="72"
+            name="ramo"
+            placeholder="Ex. Cafeteria"
+            list="segments" /></label
+        ><datalist id="segments"></datalist>
+        <label
+          >Principal objetivo<select name="objetivo">
+            <option>Apresentar minha empresa</option>
+            <option>Receber pedidos</option>
+            <option>Agendar horários</option>
+            <option>Captar orçamentos</option>
+          </select></label
+        >
+        <div class="fields">
+          <label
+            >Estilo<select name="estilo">
+              <option>Minimalista</option>
+              <option>Elegante</option>
+              <option>Divertido</option>
+              <option>Esportivo</option>
+              <option>Tecnológico</option>
+            </select></label
+          >
+          <label
+            >Cores<input
+              name="cores"
+              placeholder="Ex. Azul e prata"
+              maxlength="70"
+          /></label>
+        </div>
+        <fieldset>
+          <legend>Recursos desejados</legend>
+          <label
+            ><input
+              type="checkbox"
+              name="recurso"
+              value="Galeria"
+            />Galeria</label
+          ><label
+            ><input
+              type="checkbox"
+              name="recurso"
+              value="Cardápio"
+            />Cardápio</label
+          ><label
+            ><input
+              type="checkbox"
+              name="recurso"
+              value="Catálogo"
+            />Catálogo</label
+          ><label
+            ><input
+              type="checkbox"
+              name="recurso"
+              value="Agendamento"
+            />Agendamento</label
+          ><label
+            ><input
+              type="checkbox"
+              name="recurso"
+              value="WhatsApp"
+            />WhatsApp</label
+          ><label
+            ><input
+              type="checkbox"
+              name="recurso"
+              value="Animações"
+            />Animações</label
+          >
+        </fieldset>
+        <label
+          >Projeto de referência<select name="referencia">
+            <option value="">Sem preferência</option>
+          </select></label
+        >
+        <p>Você pode revisar a mensagem no WhatsApp antes de enviar.</p>
+        <button class="pill primary">
+          Continuar no WhatsApp
+          <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M6 5h13v13" />
+          </svg>
+        </button>
+      </form>
+    </dialog>
   </body>
 </html>

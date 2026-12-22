@@ -1,68 +1,454 @@
-document.querySelector("#year").textContent = new Date().getFullYear();
-const cards = [...document.querySelectorAll(".project-card")];
-const search = document.querySelector("#search");
-const filters = document.querySelector(".filters");
-const count = document.querySelector("#count");
-const reset = document.querySelector("#reset");
+const $ = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+const body = document.body;
+const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
+const paused = () => body.classList.contains("still");
+const motion = $("#motion");
+function setMotion(stop) {
+  body.classList.toggle("still", stop);
+  motion.setAttribute("aria-pressed", String(stop));
+  $("span", motion).textContent = stop
+    ? "Ativar animações"
+    : "Pausar animações";
+  if (stop) document.getAnimations().forEach((a) => a.cancel());
+  document.dispatchEvent(new Event("motionchange"));
+}
+setMotion(prefersStill.matches);
+prefersStill.onchange = (e) => setMotion(e.matches);
+motion.onclick = () => setMotion(!paused());
+function tween(el, frames, duration = 550, delay = 0) {
+  if (!paused() && el.animate)
+    el.animate(frames, {
+      duration,
+      easing: "cubic-bezier(.2,.78,.22,1)",
+      delay,
+      fill: "backwards",
+    });
+}
+const menu = $("#menu");
+function toggleMenu(open) {
+  body.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", String(open));
+}
+menu.onclick = () => toggleMenu(!body.classList.contains("open"));
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target)) toggleMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && body.classList.contains("open")) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+$("#year").textContent = new Date().getFullYear();
+
+// Metadata, filters and preview URLs all come from the static gallery.
+const cards = all(".project-card");
+const titleOf = (card) => $("h3", card).textContent.trim();
+const imageOf = (card, width = 1360) => {
+  const src = $("img", card).src;
+  return width === 1360
+    ? src
+    : src
+        .replace("/live/", "/devices/")
+        .replace(".webp", "-" + width + ".webp");
+};
 const normalize = (value) =>
   value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const keywords = cards.map((card) => normalize(card.textContent));
-let category = "Todos";
-
+const categories = [...new Set(cards.map((card) => card.dataset.category))];
+const filters = $(".filters"),
+  search = $("#search"),
+  reset = $("#reset"),
+  more = $("#more");
+let category = "Todos",
+  matches = cards,
+  expanded = false;
 function filter() {
   const terms = normalize(search.value.trim()).split(/\s+/);
-  let total = 0;
-  cards.forEach((card, i) => {
-    card.hidden =
-      (category !== "Todos" && card.dataset.category !== category) ||
-      !terms.every((term) => keywords[i].includes(term));
-    if (!card.hidden) total++;
+  matches = cards.filter(
+    (card, i) =>
+      (category === "Todos" || card.dataset.category === category) &&
+      terms.every((word) => keywords[i].includes(word)),
+  );
+  const filtered = category !== "Todos" || search.value.trim() !== "";
+  cards.forEach((card) => {
+    const index = matches.indexOf(card);
+    card.hidden = index < 0 || (!filtered && !expanded && index >= 6);
   });
-  count.textContent = total
-    ? total + (total === 1 ? " projeto" : " projetos")
-    : "Nenhum projeto encontrado. Tente outro termo.";
-  reset.hidden = category === "Todos" && !search.value;
+  $("#count").textContent = matches.length
+    ? matches.length + (matches.length === 1 ? " projeto" : " projetos")
+    : "Nenhum resultado. Tente outro termo.";
+  reset.hidden = !filtered;
+  more.hidden = filtered || expanded || matches.length <= 6;
+  more.textContent = "Ver todos os " + cards.length + " projetos";
+  $("#immersive").disabled = !matches.length;
   for (const button of filters.children)
     button.setAttribute(
       "aria-pressed",
       String(button.textContent === category),
     );
 }
-for (const name of new Set([
-  "Todos",
-  ...cards.map((card) => card.dataset.category),
-])) {
+for (const name of ["Todos", ...categories]) {
   const button = document.createElement("button");
   button.className = "filter-button";
   button.textContent = name;
   button.onclick = () => {
     category = name;
     filter();
+    matches.slice(0, 6).forEach((card, i) =>
+      tween(
+        card,
+        [
+          { translate: "0 16px", opacity: 0.2 },
+          { translate: "0", opacity: 1 },
+        ],
+        330,
+        i * 35,
+      ),
+    );
   };
   filters.append(button);
 }
 search.oninput = filter;
+more.onclick = () => {
+  expanded = true;
+  filter();
+  $(".shot", cards[6]).focus();
+};
 reset.onclick = () => {
-  search.value = "";
   category = "Todos";
+  search.value = "";
   filter();
   search.focus();
 };
 filter();
 
-const highlights = cards.slice(0, 4);
-const preview = document.querySelector(".preview");
-const caption = document.querySelector("#caption");
-let current = 0;
-function change(direction) {
-  current = (current + direction + highlights.length) % highlights.length;
-  const card = highlights[current];
-  preview.href = card.querySelector("a").href;
-  const image = card.querySelector("img").cloneNode();
-  image.loading = "eager";
-  preview.replaceChildren(image);
-  caption.textContent =
-    "0" + (current + 1) + " / 04　" + card.querySelector("h3").textContent;
+// The same navigation supports mouse, touch and keyboard in both galleries.
+function navigate(root, move) {
+  $(".back", root).onclick = () => move(-1);
+  $(".next", root).onclick = () => move(1);
+  root.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      move(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  let start;
+  root.addEventListener("pointerdown", (e) => {
+    if (e.isPrimary) start = [e.clientX, e.clientY];
+  });
+  root.addEventListener("pointercancel", () => {
+    start = null;
+  });
+  root.addEventListener("pointerup", (e) => {
+    if (!start) return;
+    const dx = e.clientX - start[0],
+      dy = e.clientY - start[1];
+    start = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      move(dx < 0 ? 1 : -1);
+      const block = (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      };
+      root.addEventListener("click", block, { once: true, capture: true });
+      setTimeout(() => root.removeEventListener("click", block, true), 300);
+    }
+  });
 }
-document.querySelector("#prev").onclick = () => change(-1);
-document.querySelector("#next").onclick = () => change(1);
+const highlights = cards.slice(0, 4);
+const stories = [
+  "Treino presencial ou consultoria online? Conheça as duas modalidades e escolha como começar.",
+  "Combine sabores, ajuste quantidades e monte um pedido de doces para enviar pelo WhatsApp.",
+  "Acompanhe o caminho do grão até a xícara, da escolha da origem ao ponto da torra.",
+  "Explore cores e acabamentos, encontre uma inspiração e solicite um horário para cuidar das unhas.",
+];
+const stage = $("#stage"),
+  demo = $("#demo"),
+  tabs = $("#tabs");
+let current = 0,
+  transition;
+const covers = highlights.map((card) => {
+  const img = new Image();
+  img.src = imageOf(card);
+  return img;
+});
+highlights.forEach((card, i) => {
+  const button = document.createElement("button");
+  const n = document.createElement("small");
+  n.textContent = "0" + (i + 1);
+  button.append(n, titleOf(card));
+  button.onclick = () => feature(i);
+  tabs.append(button);
+});
+function feature(index) {
+  const last = current;
+  current = (index + highlights.length) % highlights.length;
+  if (last !== current && !paused() && location.protocol !== "file:") {
+    transition ??= liquidTransition($("canvas", demo));
+    transition?.(covers[last], covers[current]);
+  }
+  const card = highlights[current];
+  stage.dataset.slide = current;
+  $("#number").textContent = "0" + (current + 1);
+  $("#name").textContent = titleOf(card);
+  $("#kind").textContent =
+    card.dataset.category + " / " + $(".meta span", card).textContent;
+  $("#story").textContent = stories[current];
+  $("#visit").href = $(".actions a", card).href;
+  $(".large", demo).src = imageOf(card);
+  $(".large", demo).alt = titleOf(card);
+  $(".phone", demo).src = imageOf(card, 390);
+  all("button", tabs).forEach((btn, i) =>
+    btn.setAttribute("aria-pressed", String(i === current)),
+  );
+  const scene = $("#scene");
+  scene.replaceChildren();
+  for (let i = 0; i < 12; i++) {
+    const item = document.createElement("i");
+    item.style.cssText =
+      "--x:" +
+      (38 + ((i * 37) % 62)) +
+      "%;--y:" +
+      (((i * 43) % 104) - 5) +
+      "%;--r:" +
+      i * 48 +
+      "deg;--speed:" +
+      (2 + (i % 5)) +
+      "s;--delay:-" +
+      i +
+      "s";
+    scene.append(item);
+  }
+  tween($(".feature"), [
+    { opacity: 0, translate: "-20px 0" },
+    { opacity: 1, translate: "0" },
+  ]);
+  const entrances = [
+    "translateX(20%) skew(-10deg)",
+    "translateY(20%) rotate(8deg) scale(.82)",
+    "scale(1.1)",
+    "translateY(7%)",
+  ];
+  tween(
+    demo,
+    [{ opacity: 0, transform: entrances[current] }, { opacity: 1 }],
+    current === 2 ? 1100 : 660,
+  );
+  tween(stage, [
+    { clipPath: "inset(0 0 0 11% round 22px)" },
+    { clipPath: "inset(0 0 0 0 round 22px)" },
+  ]);
+}
+feature(0);
+navigate($("#projetos"), (step) => feature(current + step));
+
+const viewer = $("#viewer"),
+  screenImage = $(".screen img"),
+  budget = $("#budget"),
+  form = $("form", budget);
+let deck = [],
+  selected = 0,
+  width = 1360;
+function renderPreview() {
+  const card = deck[selected];
+  $("h2", viewer).textContent = titleOf(card);
+  $("a", viewer).href = $(".actions a", card).href;
+  screenImage.dataset.width = width;
+  screenImage.src = imageOf(card, width);
+  screenImage.alt = titleOf(card) + " em " + width + " px";
+  all(".devices button").forEach((btn) =>
+    btn.setAttribute(
+      "aria-pressed",
+      String(Number(btn.dataset.width) === width),
+    ),
+  );
+  $(".controls", viewer).hidden = deck.length < 2;
+  tween(
+    screenImage,
+    [
+      { opacity: 0.1, scale: ".93" },
+      { opacity: 1, scale: "1" },
+    ],
+    380,
+  );
+}
+function preview(card, list = cards) {
+  deck = list;
+  selected = deck.indexOf(card);
+  width = innerWidth < 650 ? 390 : 1360;
+  viewer.showModal();
+  renderPreview();
+}
+all(".devices button").forEach(
+  (btn) =>
+    (btn.onclick = () => {
+      width = Number(btn.dataset.width);
+      renderPreview();
+    }),
+);
+navigate(viewer, (step) => {
+  selected = (selected + step + deck.length) % deck.length;
+  renderPreview();
+});
+$("#immersive").onclick = () => preview(matches[0], matches);
+demo.onclick = () => preview(highlights[current], highlights);
+all("dialog").forEach((dialog) => {
+  $(".close", dialog).onclick = () => dialog.close();
+  dialog.addEventListener("click", (e) => {
+    const r = dialog.getBoundingClientRect();
+    if (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    )
+      dialog.close();
+  });
+});
+all(".example").forEach(
+  (btn) =>
+    (btn.onclick = () =>
+      preview(cards.find((card) => titleOf(card) === btn.dataset.example))),
+);
+
+// The brief stays in this tab until the visitor chooses to open WhatsApp.
+const fields = form.elements;
+categories.forEach((name) => $("#segments").append(new Option(name, name)));
+function recommend() {
+  const query = normalize(fields.ramo.value.trim());
+  const terms = [...form.querySelectorAll(":checked")].map((el) =>
+    normalize(el.value),
+  );
+  const goal = ["empresa", "pedido", "agendamento", "cotação"][
+    fields.objetivo.selectedIndex
+  ];
+  const tokens = query.split(/\s+/).filter((t) => t.length > 2);
+  const styles = ["clinica", "salao", "donuts", "fitness", "agencias"];
+  const points = (text) =>
+    tokens.filter((t) => text.includes(t)).length * 8 +
+    terms.filter((t) => text.includes(t)).length * 2 +
+    Number(text.includes(goal)) * 2 +
+    Number(text.includes(styles[fields.estilo.selectedIndex]));
+  const ordered = cards
+    .map((card, i) => ({ name: titleOf(card), score: points(keywords[i]) }))
+    .sort((a, b) => b.score - a.score);
+  const old = fields.referencia.value;
+  fields.referencia.length = 1;
+  ordered.forEach(({ name, score }, i) =>
+    fields.referencia.add(
+      new Option((score > 0 && i < 3 ? "Sugestão · " : "") + name, name),
+    ),
+  );
+  fields.referencia.value = old;
+}
+function brief(card) {
+  if (viewer.open) viewer.close();
+  if (card) fields.ramo.value = card.dataset.category;
+  recommend();
+  fields.referencia.value = card ? titleOf(card) : "";
+  budget.showModal();
+}
+cards.forEach((card) => {
+  $(".shot", card).onclick = () => preview(card, matches);
+  $(".similar", card).onclick = () => brief(card);
+});
+$(".similar", viewer).onclick = () => brief(deck[selected]);
+all(".brief").forEach((btn) => (btn.onclick = () => brief()));
+form.oninput = (e) => {
+  if (["ramo", "objetivo", "recurso", "estilo"].includes(e.target.name))
+    recommend();
+  fields.ramo.setCustomValidity("");
+};
+form.onsubmit = (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+  if (!data.get("ramo").trim()) {
+    fields.ramo.setCustomValidity("Informe seu ramo de atuação.");
+    fields.ramo.reportValidity();
+    return;
+  }
+  const lines = [
+    "Olá, Gustavo! Quero um orçamento para meu site.",
+    "Negócio: " + data.get("ramo").trim(),
+    "Objetivo: " + data.get("objetivo"),
+    "Estilo: " + data.get("estilo"),
+  ];
+  if (data.get("cores")) lines.push("Cores: " + data.get("cores"));
+  if (data.has("recurso"))
+    lines.push("Recursos: " + data.getAll("recurso").join(", "));
+  if (data.get("referencia"))
+    lines.push("Referência: " + data.get("referencia"));
+  window.open(
+    "https://wa.me/5551995118200?text=" + encodeURIComponent(lines.join("\n")),
+    "_blank",
+    "noopener",
+  );
+};
+
+const steps = $("ol"),
+  portrait = $("#sobre img"),
+  progress = $("#progress");
+const navLinks = all("#nav a");
+function onScroll() {
+  const height = document.documentElement.scrollHeight - innerHeight;
+  progress.style.scale = (height > 0 ? scrollY / height : 0) + " 1";
+  const bounds = steps.getBoundingClientRect();
+  const fraction = Math.min(
+    1,
+    Math.max(0, (innerHeight * 0.62 - bounds.top) / bounds.height),
+  );
+  steps.style.setProperty("--pct", fraction * 100 + "%");
+  const offset =
+    portrait.parentElement.getBoundingClientRect().top / innerHeight;
+  portrait.style.translate = paused()
+    ? "0"
+    : "0 " + Math.max(-4, Math.min(4, (offset - 0.3) * 8)) + "%";
+  const active =
+    $("#duvidas").getBoundingClientRect().top < innerHeight * 0.4
+      ? null
+      : navLinks
+          .filter(
+            (link) =>
+              $(link.hash).getBoundingClientRect().top < innerHeight * 0.4,
+          )
+          .pop();
+  navLinks.forEach((a) => a.classList.toggle("active", a === active));
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+new ResizeObserver(onScroll).observe(body);
+document.addEventListener("motionchange", onScroll);
+onScroll();
+const reveal = new IntersectionObserver((entries) =>
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    reveal.unobserve(target);
+    tween(
+      target,
+      [
+        { opacity: 0, translate: "0 24px" },
+        { opacity: 1, translate: "0" },
+      ],
+      680,
+    );
+  }),
+);
+all(".block h2,.project-card,li,details,footer .wordmark").forEach((el) =>
+  reveal.observe(el),
+);
+
+const pointer = matchMedia("(hover:hover) and (pointer:fine)");
+for (const item of all(".shot,.primary")) {
+  item.onpointermove = (e) => {
+    if (!pointer.matches || paused()) return;
+    const rect = item.getBoundingClientRect();
+    item.style.setProperty("--x", e.clientX - rect.left + "px");
+    item.style.setProperty("--y", e.clientY - rect.top + "px");
+  };
+  item.onpointerleave = () => {
+    item.style.removeProperty("--x");
+    item.style.removeProperty("--y");
+  };
+}

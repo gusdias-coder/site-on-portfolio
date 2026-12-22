@@ -1,18 +1,28 @@
-# Site.on — portfólio de Gustavo Dias
+# Site.on · Gustavo Dias
 
-Site estático para GitHub Pages. Sirva a raiz com `python3 -m http.server 8080` e abra `http://localhost:8080/`. Dispensa build.
+Portfólio estático em português, publicado pelo GitHub Pages a partir da raiz. Não há etapa de build, gerenciador de pacotes ou chave de API. Para testar localmente, execute `python3 -m http.server 8080` na raiz e abra [localhost:8080](http://localhost:8080/).
 
-## Manutenção
+## Estrutura
 
-- Os 17 exemplos estão em `index.html`. A ordem dos artigos define a ordem da vitrine. Os quatro primeiros alimentam os destaques. Ao trocar o primeiro, atualize também a prévia e a legenda iniciais.
-- Cada artigo inclui o nicho em `data-category`, a captura real em `img/live/`, texto, recursos e links públicos. Atualize os dois links do artigo juntos. Use WebP de 1020 × 627 px.
-- A busca em `js/gallery.js` combina palavras sem diferenciar acentos ou maiúsculas. As categorias vêm dos próprios artigos. Estilos da página inicial em `css/home.css`.
-- `projetos.html` encaminha para a galeria principal. As páginas antigas em `projetos/` continuam disponíveis e usam `css/style.css` e `js/main.js`.
+- A página `index.html` traz todos os 17 artigos no HTML. Os quatro primeiros alimentam os destaques. Os títulos levam às páginas de detalhes e “Explorar projeto” abre a URL pública conferida. A rota antiga `projetos.html` encaminha à seção de destaques.
+- `css/home.css` e as fontes locais em `fonts/` atendem à página inicial e às 17 páginas em `projetos/`. Os arquivos de licença estão junto às fontes.
+- `js/gallery.js` controla filtros, navegação, apresentações, prévias e briefing. O formulário monta uma URL do WhatsApp após a ação do visitante. Os dados não são gravados pelo site. O envio é confirmado pelo visitante no WhatsApp.
+- `js/sculpture.js` gera a malha da escultura e a iluminação em WebGL 2. A rotação pode ser controlada por arraste ou pelas setas. O desenho automático é suspenso com a seção fora da tela, em aba oculta e com diálogos abertos. O arquivo `img/knot.webp` serve como alternativa estática.
+- `js/transition.js` faz a transição entre capturas no painel de destaques. Sem WebGL, a troca usa a imagem comum. As animações respeitam a preferência de movimento reduzido e há um botão de pausa.
+- As prévias usam capturas reais do início das páginas. A largura do viewport original é 1360 em `img/live/` e 1200, 768 ou 390 em `img/devices/`. Os tamanhos de arquivo foram otimizados para exibição. A navegação circular no modo imersivo respeita a busca e os filtros.
 
-## Curadoria
+## Conteúdo e manutenção
 
-Foram revisados 24 repositórios públicos. A seleção prioriza identidade visual, clareza da oferta e recursos que o visitante pode experimentar. Nenhum exemplo implica vínculo comercial.
+O catálogo foi selecionado entre 24 repositórios públicos. Donuts Lovers usa a versão com montagem de pedido, Coach Max reúne consultoria e treino presencial, Alfawali usa o catálogo de cotação e Fly Academia abre diretamente em `dist/`. Os dois estúdios JL ficam em cidades diferentes. A presença na galeria não indica vínculo comercial.
 
-Donuts Lovers usa a versão com montagem de pedido. Coach Max reúne consultoria e personal em uma única entrada, sem repetir a campanha Desafio 60 Max ou incluir a versão presencial sem Pages. Alfawali usa o catálogo com cotação. A Fly Academia abre diretamente em `dist/`. Os dois estúdios JL têm localizações e serviços distintos.
+Para incluir um projeto, adicione um artigo seguindo os existentes, quatro capturas com o mesmo nome-base, uma página de detalhes e a URL canônica no sitemap. Se alterar os quatro destaques, revise o texto em `stories`, os estilos de cada slide e a imagem inicial. Atualize também os totais nos metadados e as referências dos serviços.
 
-Ficaram fora da galeria o próprio portfólio, a página comercial da Site.on e a ferramenta de prospecção.
+O endereço canônico é [gusdias-coder.github.io/site-on-portfolio/](https://gusdias-coder.github.io/site-on-portfolio/). Ao mudar de domínio, atualize as URLs absolutas do portfólio, os dados estruturados, o sitemap e o arquivo de robôs. O GitHub Pages serve este projeto em um subdiretório. A leitura de robots.txt pelos buscadores ocorre na raiz do host. Para facilitar a descoberta, o sitemap pode ser enviado ao Search Console.
+
+## Verificação antes de publicar
+
+1. Testar filtros combinados, busca sem acentos, estado vazio, restauração da lista e os quatro destaques.
+2. Abrir as prévias, alternar entre os dispositivos e verificar setas, toque e Escape.
+3. Conferir a referência e os recursos no briefing. A abertura do WhatsApp não deve enviar a mensagem automaticamente.
+4. Conferir em tela estreita, desktop, movimento reduzido e com WebGL desativado.
+5. Conferir links públicos, páginas internas e metadados de compartilhamento.
