@@ -196,7 +196,8 @@ footer .brief::after {
   border-radius: 14px;
 }
 .scroll-frame.mobile {
-  aspect-ratio: 390/844;
+  height: 0;
+  padding-bottom: 54.1%;
   border-radius: 12%/6%;
   z-index: 3;
   animation: float 5s ease-in-out alternate infinite;
@@ -211,8 +212,10 @@ footer .brief::after {
   visibility: hidden;
 }
 .scroll-frame img {
-  height: 300%;
-  object-fit: fill;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
   animation: tour var(--duration) cubic-bezier(0.48, 0.04, 0.23, 1) both;
 }
 @keyframes tour {
@@ -447,40 +450,6 @@ footer .brief::after {
   border-radius: 9px;
   border: 3px solid #10121a;
   box-shadow: 0 10px 22px #1d305944;
-  opacity: 0;
-  animation: device 12s infinite both;
-  animation-delay: var(--delay);
-}
-.frames img:first-child {
-  --delay: -0.45s;
-}
-.frames img:nth-child(2) {
-  --delay: -9.45s;
-  width: 89%;
-}
-.frames img:nth-child(3) {
-  --delay: -6.45s;
-  width: 48%;
-}
-.frames img:last-child {
-  --delay: -3.45s;
-  width: 30%;
-}
-@keyframes device {
-  0%,
-  21% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  25%,
-  96% {
-    opacity: 0;
-    transform: scaleX(0.76);
-  }
-  100% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
 }
 #sobre.on-screen figure {
   animation: photo-reveal 1s cubic-bezier(0.2, 0.75, 0.15, 1) both;
@@ -526,7 +495,6 @@ body.suspended *::before,
 #reels:not(.on-screen) span,
 #reels:active span,
 #reels:focus-visible span,
-.formats:not(.on-screen) img,
 footer:not(.on-screen),
 footer:not(.on-screen) .brief::after {
   animation-play-state: paused !important;
@@ -579,4 +547,18 @@ footer:not(.on-screen) .brief::after {
 }
 #sobre.on-screen h2:after {
   animation: story-clock 0.85s 0.38s ease-out both;
+}
+
+@media (max-width: 740px) {
+  #demo .scroll-frame.mobile {
+    padding-bottom: 62.75%;
+  }
+}
+
+/* Clip the scrolling image before the device is rotated. */
+.scroll-frame {
+  clip-path: inset(0 round 8px);
+}
+.scroll-frame.mobile {
+  clip-path: inset(0 round 12% / 6%);
 }
