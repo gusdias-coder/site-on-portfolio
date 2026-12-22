@@ -8,13 +8,13 @@ Portfólio estático em português, publicado pelo GitHub Pages a partir da raiz
 - `css/home.css` e as fontes locais em `fonts/` atendem à página inicial e às 17 páginas em `projetos/`. Os arquivos de licença estão junto às fontes.
 - `js/gallery.js` controla filtros, navegação, apresentações, prévias e briefing. O formulário monta uma URL do WhatsApp após a ação do visitante. Os dados não são gravados pelo site. O envio é confirmado pelo visitante no WhatsApp.
 - `js/sculpture.js` gera a malha da escultura e a iluminação em WebGL 2. A rotação pode ser controlada por arraste ou pelas setas. O desenho automático é suspenso com a seção fora da tela, em aba oculta e com diálogos abertos. O arquivo `img/knot.webp` serve como alternativa estática.
-- `js/transition.js` faz a transição entre capturas no painel de destaques. Sem WebGL, a troca usa a imagem comum. As animações respeitam a preferência de movimento reduzido e há um botão de pausa.
+- `js/transition.js` faz a transição entre capturas no painel de destaques. Sem WebGL, a troca usa a imagem comum. As animações começam automaticamente, sem botões de reprodução.
 - As prévias usam capturas reais do início das páginas. A largura do viewport original é 1360 em `img/live/` e 1200, 768 ou 390 em `img/devices/`. Os tamanhos de arquivo foram otimizados para exibição. A navegação circular no modo imersivo respeita a busca e os filtros.
 
 ## Reprodução automática
 
 - A vitrine avança a cada sete segundos quando pelo menos 42% do painel está visível. A barra segmentada em `css/motion.css` controla o tempo de cada apresentação com `--duration`. Não há áudio.
-- `js/motion.js` pausa a reprodução com a aba oculta, durante o toque, com o mouse sobre o painel, durante a navegação por teclado, ao abrir o menu móvel ou com diálogos abertos. O botão ao lado do contador e o da abertura alternam a preferência de movimento da página. A preferência inicial respeita o sistema.
+- `js/motion.js` pausa a reprodução com a aba oculta, durante o toque, com o mouse sobre o painel, durante a navegação por teclado, ao abrir o menu móvel ou com diálogos abertos.
 - As faixas de projetos complementares aparecem só na galeria recolhida e sem filtros. Toque em uma miniatura para abrir o visualizador. Em Serviços, a animação percorre quatro capturas de Donuts Lovers.
 - As demonstrações de rolagem são capturas reais de três telas de altura, não páginas incorporadas. Para substituir um destaque, inclua em `img/tours/` as versões `<nome-base>-wide.webp` e `<nome-base>-mobile.webp`, mantendo as proporções de 1360 × 2508 e 390 × 2532. Essas imagens só são solicitadas quando o painel está visível e em reprodução.
 - Em aparelhos compatíveis, as esferas acompanham a inclinação. O site não pede permissão para sensores nem grava os dados. A experiência funciona sem o sensor.

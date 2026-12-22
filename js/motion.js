@@ -1,6 +1,5 @@
 // The progress bar is the clock. Pausing CSS pauses the previews and the timer together.
 const projects = $("#projetos");
-const playback = $("#playback");
 const timeline = $("#timeline");
 const formats = $(".formats");
 const reels = $("#reels");
@@ -44,13 +43,8 @@ function syncPlayback() {
     budget.open ||
     body.classList.contains("open");
   body.classList.toggle("suspended", blocked);
-  const hold =
-    blocked || paused() || !inView || touching || hovering || focusHeld;
+  const hold = blocked || !inView || touching || hovering || focusHeld;
   projects.classList.toggle("hold", hold);
-  playback.setAttribute(
-    "aria-label",
-    paused() ? "Ativar animações" : "Pausar animações",
-  );
   if (!hold && !loaded) insertScrolls();
 }
 
@@ -64,7 +58,7 @@ function restartStory() {
     if (i === current) {
       const clock = document.createElement("i");
       clock.addEventListener("animationend", () => {
-        if (clock.isConnected && !paused()) feature(current + 1, true);
+        if (clock.isConnected) feature(current + 1, true);
       });
       segment.append(clock);
     }
@@ -73,7 +67,6 @@ function restartStory() {
   syncPlayback();
 }
 stage.addEventListener("slidechange", restartStory);
-playback.onclick = () => setMotion(!paused());
 projects.addEventListener("pointerdown", () => {
   touching = true;
   syncPlayback();
@@ -94,7 +87,7 @@ stage.onpointerleave = () => {
   syncPlayback();
 };
 projects.addEventListener("focusin", (e) => {
-  focusHeld = e.target !== playback && e.target.matches(":focus-visible");
+  focusHeld = e.target.matches(":focus-visible");
   syncPlayback();
 });
 projects.addEventListener("focusout", () => {
@@ -102,7 +95,6 @@ projects.addEventListener("focusout", () => {
   syncPlayback();
 });
 document.addEventListener("visibilitychange", syncPlayback);
-document.addEventListener("motionchange", syncPlayback);
 const modalObserver = new MutationObserver(syncPlayback);
 for (const dialog of [viewer, budget])
   modalObserver.observe(dialog, { attributeFilter: ["open"] });
@@ -152,7 +144,7 @@ document.addEventListener("pointerdown", (e) => {
   const target = e.target.closest(
     ".pill,.circle,.shot,.filter-button,.formats",
   );
-  if (!target || paused() || e.pointerType === "mouse") return;
+  if (!target || e.pointerType === "mouse") return;
   const rect = target.getBoundingClientRect();
   const ripple = document.createElement("i");
   ripple.className = "tap";
@@ -167,7 +159,7 @@ all("li", steps).forEach((li, i) => li.style.setProperty("--index", i));
 const hero = $(".hero");
 const header = $("header");
 function lean(event) {
-  if (paused() || event.gamma == null) return;
+  if (event.gamma == null) return;
   const angle = Math.max(-25, Math.min(25, event.gamma));
   hero.style.setProperty("--lean", angle * 0.5 + "px");
 }

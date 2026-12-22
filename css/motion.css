@@ -137,19 +137,6 @@ footer .brief::after {
 #projetos {
   --duration: 7s;
 }
-#playback .play,
-.still #playback .pause {
-  display: none;
-}
-.still #playback .play {
-  display: block;
-}
-#playback {
-  margin-right: 10px;
-}
-#playback svg {
-  width: 18px;
-}
 #timeline {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -494,9 +481,6 @@ footer .brief::after {
     opacity: 1;
     transform: scaleX(1);
   }
-}
-.still .frames img:first-child {
-  opacity: 1;
 }
 #sobre.on-screen figure {
   animation: photo-reveal 1s cubic-bezier(0.2, 0.75, 0.15, 1) both;

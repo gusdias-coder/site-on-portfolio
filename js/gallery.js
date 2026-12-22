@@ -1,24 +1,8 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const body = document.body;
-const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
-const paused = () => body.classList.contains("still");
-const motion = $("#motion");
-function setMotion(stop) {
-  body.classList.toggle("still", stop);
-  body.classList.toggle("moving", !stop);
-  motion.setAttribute("aria-pressed", String(stop));
-  $("span", motion).textContent = stop
-    ? "Ativar animações"
-    : "Pausar animações";
-  if (stop) document.getAnimations().forEach((a) => a.cancel());
-  document.dispatchEvent(new Event("motionchange"));
-}
-setMotion(prefersStill.matches);
-prefersStill.onchange = (e) => setMotion(e.matches);
-motion.onclick = () => setMotion(!paused());
 function tween(el, frames, duration = 550, delay = 0) {
-  if (!paused() && el.animate)
+  if (el.animate)
     el.animate(frames, {
       duration,
       easing: "cubic-bezier(.2,.78,.22,1)",
@@ -187,7 +171,7 @@ highlights.forEach((card, i) => {
 function feature(index, automatic = false) {
   const last = current;
   current = (index + highlights.length) % highlights.length;
-  if (last !== current && !paused() && location.protocol !== "file:") {
+  if (last !== current && location.protocol !== "file:") {
     transition ??= liquidTransition($("canvas", demo));
     transition?.(covers[last], covers[current]);
   }
@@ -406,9 +390,8 @@ function onScroll() {
   steps.style.setProperty("--pct", fraction * 100 + "%");
   const offset =
     portrait.parentElement.getBoundingClientRect().top / innerHeight;
-  portrait.style.translate = paused()
-    ? "0"
-    : "0 " + Math.max(-4, Math.min(4, (offset - 0.3) * 8)) + "%";
+  portrait.style.translate =
+    "0 " + Math.max(-4, Math.min(4, (offset - 0.3) * 8)) + "%";
   const active =
     $("#duvidas").getBoundingClientRect().top < innerHeight * 0.4
       ? null
@@ -423,7 +406,6 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 new ResizeObserver(onScroll).observe(body);
-document.addEventListener("motionchange", onScroll);
 onScroll();
 const reveal = new IntersectionObserver((entries) =>
   entries.forEach(({ target, isIntersecting }) => {
@@ -446,7 +428,7 @@ all(".block h2,.project-card,li,details,footer .wordmark").forEach((el) =>
 const pointer = matchMedia("(hover:hover) and (pointer:fine)");
 for (const item of all(".shot,.primary")) {
   item.onpointermove = (e) => {
-    if (!pointer.matches || paused()) return;
+    if (!pointer.matches) return;
     const rect = item.getBoundingClientRect();
     item.style.setProperty("--x", e.clientX - rect.left + "px");
     item.style.setProperty("--y", e.clientY - rect.top + "px");
