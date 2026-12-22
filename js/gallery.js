@@ -79,7 +79,7 @@ function filter() {
   });
   $("#count").textContent = matches.length
     ? matches.length + (matches.length === 1 ? " projeto" : " projetos")
-    : "Nenhum resultado. Tente outro termo.";
+    : "Não encontramos esse projeto. Experimente outro nome, segmento ou recurso.";
   reset.hidden = !filtered;
   $("#reels").hidden = filtered || expanded;
   more.hidden = filtered || expanded || matches.length <= 6;
@@ -161,10 +161,10 @@ function navigate(root, move) {
 }
 const highlights = cards.slice(0, 4);
 const stories = [
-  "Treino presencial ou consultoria online? Conheça as duas modalidades e escolha como começar.",
-  "Combine sabores, ajuste quantidades e monte um pedido de doces para enviar pelo WhatsApp.",
-  "Acompanhe o caminho do grão até a xícara, da escolha da origem ao ponto da torra.",
-  "Explore cores e acabamentos, encontre uma inspiração e solicite um horário para cuidar das unhas.",
+  "Uma página que explica as modalidades de treino e facilita a escolha do acompanhamento ideal.",
+  "Um cardápio que facilita a escolha de sabores e organiza pedidos pelo WhatsApp.",
+  "Uma experiência que valoriza a história da marca, da origem do grão à xícara.",
+  "Uma vitrine de inspirações que aproxima a visitante da solicitação de horário.",
 ];
 const stage = $("#stage"),
   demo = $("#demo"),
@@ -374,7 +374,7 @@ form.onsubmit = (e) => {
     return;
   }
   const lines = [
-    "Olá, Gustavo! Quero um orçamento para meu site.",
+    "Olá, Gustavo! Gostaria de conversar sobre um site para o meu negócio e receber uma proposta.",
     "Negócio: " + data.get("ramo").trim(),
     "Objetivo: " + data.get("objetivo"),
     "Estilo: " + data.get("estilo"),

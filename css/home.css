@@ -1622,3 +1622,15 @@ footer .wordmark {
     padding-block: 5px;
   }
 }
+
+/* Supporting copy for the gallery and contact invitation. */
+.gallery-intro {
+  max-width: 70ch;
+  margin: -12px 0 26px;
+}
+.contact-intro {
+  color: #fff;
+  max-width: 60ch;
+  margin-top: 24px;
+  font-size: clamp(16px, 1.4vw, 21px);
+}
