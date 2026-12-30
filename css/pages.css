@@ -80,10 +80,19 @@ textarea{background:transparent;border:1px solid var(--line);color:inherit;paddi
 [data-theme=light] #planos .offers article{--sub:#47506b}
 @media(max-width:1100px){.offers{grid-template-columns:1fr;max-width:650px;margin-inline:auto}.offers p{min-height:0}}
 @media(max-width:740px){.spotlight-grid,.page-tiles,.duo,.formats-list{grid-template-columns:1fr}.context-cta{flex-direction:column;align-items:flex-start}.site-pages header nav{left:-6%;right:-6%;width:auto}.site-pages .hero .buttons{gap:8px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.spotlight:hover,.page-tiles a:hover,#planos .offers article:hover{transform:none}}
+html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html[data-motion="reduce"] :is(.spotlight:hover,.page-tiles a:hover,#planos .offers article:hover){transform:none}
+@media(prefers-reduced-motion:reduce){html:not([data-motion]) *,html:not([data-motion]) *::before,html:not([data-motion]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .inner-page .page-intro,.inner-page .pricing-title {animation:page-intro .72s cubic-bezier(.18,.82,.2,1) both}
 @keyframes page-intro {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.inner-page .page-intro,.inner-page .pricing-title{animation:none!important}}
+
 #galeria .goal-filter {display:flex;align-items:center;gap:8px;border:0;padding:0;color:var(--sub);font-size:13px}
 #goal{color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:10px;border-radius:15px;min-width:0}
 @media(max-width:740px){#galeria .tools{flex-wrap:wrap}#galeria .goal-filter{width:100%;justify-content:space-between}#galeria #goal{flex:1}}
+
+/* Site-specific motion control, distinct from Windows or browser settings. */
+.motion-notice{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;padding:10px 5%;border-bottom:1px solid var(--line);background:var(--wash);color:var(--ink);font-size:13px;text-align:center}
+.motion-notice .motion-enable{display:inline-flex;align-items:center;min-height:34px;padding:5px 15px;border-radius:30px;background:#3958f6;color:#fff;font-weight:700}
+.motion-notice .motion-enable:hover{background:#2444d7}
+.motion-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:13px;color:inherit}
+.motion-settings a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
