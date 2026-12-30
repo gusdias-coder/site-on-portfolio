@@ -1,9 +1,9 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const body = document.body;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function tween(el, frames, duration = 550, delay = 0) {
-  if (el.animate && !reduced.matches)
+  if (el?.animate && !reduced.matches)
     el.animate(frames, {
       duration,
       easing: "cubic-bezier(.2,.78,.22,1)",
@@ -16,18 +16,6 @@ function toggleMenu(open) {
   body.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-  if (open)
-    navLinks.forEach((link, i) =>
-      tween(
-        link,
-        [
-          { opacity: 0, transform: "translateY(-7px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        210,
-        25 * i,
-      ),
-    );
 }
 menu.onclick = () => toggleMenu(!body.classList.contains("open"));
 document.addEventListener("click", (e) => {
@@ -42,10 +30,10 @@ document.addEventListener("keydown", (e) => {
 $("#year").textContent = new Date().getFullYear();
 
 // Metadata, filters and preview URLs all come from the static gallery.
-const cards = all(".project-card");
+const cards = all(".project-card", $("#project-data")?.content || document);
 const titleOf = (card) => $("h3", card).textContent.trim();
 const imageOf = (card, width = 1360) => {
-  const src = $("img", card).src;
+  const src = new URL($("img", card).getAttribute("src"), document.baseURI).href;
   return width === 1360
     ? src
     : src
@@ -59,25 +47,19 @@ const categories = [...new Set(cards.map((card) => card.dataset.category))];
 const filters = $(".filters"),
   search = $("#search"),
   reset = $("#reset"),
-  more = $("#more");
+  more = $("#more"), goal = $("#goal");
 let category = "Todos",
   matches = cards,
   expanded = false;
-const goal = $("#goal");
-goal.onchange = () => filter();
 function filter() {
-  const before = new Map(
-    cards.filter((c) => !c.hidden).map((c) => [c, c.getBoundingClientRect()]),
-  );
   const terms = normalize(search.value.trim()).split(/\s+/);
   matches = cards.filter(
     (card, i) =>
-      (!goal.value || card.dataset.goal === goal.value) &&
+      (!goal?.value || card.dataset.goal === goal.value) &&
       (category === "Todos" || card.dataset.category === category) &&
       terms.every((word) => keywords[i].includes(word)),
   );
-  const filtered =
-    goal.value || category !== "Todos" || search.value.trim() !== "";
+  const filtered = Boolean(goal?.value || category !== "Todos" || search.value.trim());
   cards.forEach((card) => {
     const index = matches.indexOf(card);
     card.hidden = index < 0 || (!filtered && !expanded && index >= 6);
@@ -86,53 +68,54 @@ function filter() {
     ? matches.length + (matches.length === 1 ? " projeto" : " projetos")
     : "Não encontramos esse projeto. Experimente outro nome, segmento ou recurso.";
   reset.hidden = !filtered;
-  $(".results").hidden = !filtered;
+  $("#reels").hidden = filtered || expanded;
   more.hidden = filtered || expanded || matches.length <= 6;
   more.textContent = "Ver todos os " + cards.length + " projetos";
   $("#immersive").disabled = !matches.length;
-  filters.value = category;
-  if (!reduced.matches)
-    for (const card of matches.filter((c) => !c.hidden)) {
-      const prev = before.get(card),
-        next = card.getBoundingClientRect();
+  for (const button of filters.children)
+    button.setAttribute(
+      "aria-pressed",
+      String(button.textContent === category),
+    );
+}
+if (filters) {
+for (const name of ["Todos", ...categories]) {
+  const button = document.createElement("button");
+  button.className = "filter-button";
+  button.textContent = name;
+  button.onclick = () => {
+    category = name;
+    filter();
+    matches.slice(0, 6).forEach((card, i) =>
       tween(
         card,
         [
-          prev
-            ? {
-                transform:
-                  "translate(" +
-                  (prev.left - next.left) +
-                  "px," +
-                  (prev.top - next.top) +
-                  "px)",
-              }
-            : { opacity: 0 },
-          { transform: "none", opacity: 1 },
+          { translate: "0 16px", opacity: 0.2 },
+          { translate: "0", opacity: 1 },
         ],
-        240,
-      );
-    }
+        330,
+        i * 35,
+      ),
+    );
+  };
+  filters.append(button);
 }
-for (const name of categories) filters.add(new Option(name, name));
-filters.onchange = () => {
-  category = filters.value;
-  filter();
-};
 search.oninput = filter;
+if (goal) goal.onchange = filter;
 more.onclick = () => {
   expanded = true;
   filter();
   $(".shot", cards[6]).focus();
 };
 reset.onclick = () => {
-  goal.value = "";
   category = "Todos";
+  if (goal) goal.value = "";
   search.value = "";
   filter();
   search.focus();
 };
 filter();
+}
 
 // The same navigation supports mouse, touch and keyboard in both galleries.
 function navigate(root, move) {
@@ -167,25 +150,94 @@ function navigate(root, move) {
     }
   });
 }
-const featuredCards = [cards[4], cards[1], cards[0], cards[2], cards[3]];
-const showroom = $(".showroom");
-let featured = 0;
-navigate(showroom, (step) => {
-  featured = (featured + step + 5) % 5;
-  const card = featuredCards[featured];
-  const title = titleOf(card);
-  const label = $(".switcher a");
-  const previewLink = $(".devices-link");
-  label.href = previewLink.href = $("h3 a", card).href;
-  const segment = document.createElement("span");
-  segment.textContent = " / " + card.dataset.category;
-  label.replaceChildren(title, segment);
-  tween(label, [{ opacity: 0.3 }, { opacity: 1 }], 200);
-  const img = $(".laptop img", showroom);
+const highlights = cards.slice(0, 4);
+const stories = [
+  "Uma página que explica as modalidades de treino e facilita a escolha do acompanhamento ideal.",
+  "Um cardápio que facilita a escolha de sabores e organiza pedidos pelo WhatsApp.",
+  "Uma experiência que valoriza a história da marca, da origem do grão à xícara.",
+  "Uma vitrine de inspirações que aproxima a visitante da solicitação de horário.",
+];
+const stage = $("#stage"),
+  demo = $("#demo"),
+  tabs = $("#tabs");
+let current = 0,
+  transition;
+const covers = (stage ? highlights : []).map((card) => {
+  const img = new Image();
   img.src = imageOf(card);
-  img.alt = "Site de " + title;
-  tween(img, [{ opacity: 0.55 }, { opacity: 1 }], 300);
+  return img;
 });
+if (stage) highlights.forEach((card, i) => {
+  const button = document.createElement("button");
+  const n = document.createElement("small");
+  n.textContent = "0" + (i + 1);
+  button.append(n, titleOf(card));
+  button.onclick = () => feature(i);
+  tabs.append(button);
+});
+function feature(index, automatic = false) {
+  const last = current;
+  current = (index + highlights.length) % highlights.length;
+  if (last !== current && !reduced.matches && location.protocol !== "file:") {
+    transition ??= liquidTransition($("canvas", demo));
+    transition?.(covers[last], covers[current]);
+  }
+  const card = highlights[current];
+  $(".feature").setAttribute("aria-live", automatic ? "off" : "polite");
+  stage.dataset.slide = current;
+  $("#number").textContent = "0" + (current + 1);
+  $("#name").textContent = titleOf(card);
+  $("#kind").textContent =
+    card.dataset.category + " / " + $(".meta span", card).textContent;
+  $("#story").textContent = stories[current];
+  $("#visit").href = $(".actions a", card).href;
+  $(".large", demo).src = imageOf(card);
+  $(".large", demo).alt = titleOf(card);
+  $(".phone", demo).src = imageOf(card, 390);
+  all("button", tabs).forEach((btn, i) =>
+    btn.setAttribute("aria-pressed", String(i === current)),
+  );
+  stage.dispatchEvent(new Event("slidechange"));
+  const scene = $("#scene");
+  scene.replaceChildren();
+  for (let i = 0; i < 12; i++) {
+    const item = document.createElement("i");
+    item.style.cssText =
+      "--x:" +
+      (38 + ((i * 37) % 62)) +
+      "%;--y:" +
+      (((i * 43) % 104) - 5) +
+      "%;--r:" +
+      i * 48 +
+      "deg;--speed:" +
+      (2 + (i % 5)) +
+      "s;--delay:-" +
+      i +
+      "s";
+    scene.append(item);
+  }
+  tween($(".feature"), [
+    { opacity: 0, translate: "-20px 0" },
+    { opacity: 1, translate: "0" },
+  ]);
+  const entrances = [
+    "translateX(20%) skew(-10deg)",
+    "translateY(20%) rotate(8deg) scale(.82)",
+    "scale(1.1)",
+    "translateY(7%)",
+  ];
+  tween(
+    demo,
+    [{ opacity: 0, transform: entrances[current] }, { opacity: 1 }],
+    current === 2 ? 1100 : 660,
+  );
+  tween(stage, [
+    { clipPath: "inset(0 0 0 11% round 22px)" },
+    { clipPath: "inset(0 0 0 0 round 22px)" },
+  ]);
+}
+if (stage) { feature(0); navigate($("#projetos"), (step) => feature(current + step)); }
+
 const viewer = $("#viewer"),
   screenImage = $(".screen img", viewer),
   previewLoading = $(".preview-loading", viewer),
@@ -202,10 +254,7 @@ function renderPreview() {
   screenImage.dataset.width = width;
   previewError.hidden = true;
   screenImage.src = imageOf(card, width);
-  screenImage.alt =
-    titleOf(card) +
-    " — " +
-    $('.devices [data-width="' + width + '"]').textContent;
+  screenImage.alt = titleOf(card) + " em " + width + " px";
   previewLoading.hidden = screenImage.complete;
   screenImage.hidden = !screenImage.complete || !screenImage.naturalWidth;
   previewError.hidden =
@@ -223,7 +272,7 @@ function renderPreview() {
       { opacity: 0.1, scale: ".93" },
       { opacity: 1, scale: "1" },
     ],
-    240,
+    380,
   );
 }
 screenImage.addEventListener("load", () => {
@@ -255,8 +304,8 @@ navigate(viewer, (step) => {
   selected = (selected + step + deck.length) % deck.length;
   renderPreview();
 });
-$("#immersive").onclick = () => preview(matches[0], matches);
-
+if ($("#immersive")) $("#immersive").onclick = () => preview(matches[0], matches);
+if (demo) demo.onclick = () => preview(highlights[current], highlights);
 all("dialog").forEach((dialog) => {
   $(".close", dialog).onclick = () => dialog.close();
   dialog.addEventListener("click", (e) => {
@@ -325,6 +374,7 @@ function brief(card, fast = false) {
 }
 cards.forEach((card) => {
   $(".shot", card).onclick = () => preview(card, matches);
+  const similar = $(".similar", card); if (similar) similar.onclick = () => brief(card);
 });
 $(".similar", viewer).onclick = () => brief(deck[selected]);
 all(".brief").forEach(
@@ -413,94 +463,57 @@ form.onsubmit = (e) => {
   );
 };
 
+const steps = $("#como-funciona ol"),
+  portrait = $("#sobre img"),
+  progress = $("#progress");
 const navLinks = all("#nav a");
-const header = $(".site-header");
-const nav = $("#nav");
-const tracker = $(".tracker", nav);
-const compact = matchMedia("(max-width: 1079px)");
-let currentLink;
-function indicate(link) {
-  if (compact.matches || !link) return;
-  tracker.style.width = link.offsetWidth + "px";
-  tracker.style.transform = "translateX(" + link.offsetLeft + "px)";
-}
-function layoutNavigation() {
-  toggleMenu(false);
-  // Keep keyboard order consistent with the visible controls.
-  if (compact.matches) menu.after(nav);
-  else $(".contact", header).before(nav);
-  indicate(currentLink);
-}
-compact.addEventListener("change", layoutNavigation);
-layoutNavigation();
-navLinks.forEach((link) => {
-  link.addEventListener("pointerenter", () => indicate(link));
-  link.addEventListener("focus", () => indicate(link));
-  link.addEventListener("click", () => {
-    if (!compact.matches) return;
-    toggleMenu(false);
-    const target = $(link.hash);
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-  });
-});
-nav.addEventListener("pointerleave", () => indicate(currentLink));
-document.addEventListener("focusin", (event) => {
-  if (!nav.contains(event.target)) {
-    indicate(currentLink);
-    if (event.target !== menu && body.classList.contains("open"))
-      toggleMenu(false);
-  }
-});
+const mobilePortrait = matchMedia("(max-width: 740px)");
 function onScroll() {
-  header.classList.toggle("lifted", scrollY > 28);
-  const threshold = Math.max(96, Math.min(innerHeight * 0.32, 260));
-  const active =
-    navLinks.findLast(
-      (link) => $(link.hash).getBoundingClientRect().top <= threshold,
-    ) || navLinks[0];
-  if (active === currentLink) return;
-  currentLink?.removeAttribute("aria-current");
-  currentLink = active;
-  active.setAttribute("aria-current", "location");
-  indicate(active);
+  const height = document.documentElement.scrollHeight - innerHeight;
+  progress.style.scale = (height > 0 ? scrollY / height : 0) + " 1";
+  if (steps) {
+    const bounds = steps.getBoundingClientRect();
+    const fraction = Math.min(1, Math.max(0, (innerHeight * .62 - bounds.top) / bounds.height));
+    steps.style.setProperty("--pct", fraction * 100 + "%");
+  }
+  if (portrait && !reduced.matches) {
+    const offset = portrait.parentElement.getBoundingClientRect().top / innerHeight;
+    portrait.style.translate = mobilePortrait.matches ? "" : "0 " + Math.max(-4, Math.min(4, (offset - .3) * 8)) + "%";
+  }
+
 }
 window.addEventListener("scroll", onScroll, { passive: true });
-new ResizeObserver(() => {
-  onScroll();
-  indicate(currentLink);
-}).observe(body);
-new ResizeObserver(() => indicate(currentLink)).observe(nav);
+window.addEventListener("resize", onScroll);
+new ResizeObserver(onScroll).observe(body);
 onScroll();
+const reveal = new IntersectionObserver((entries) =>
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    reveal.unobserve(target);
+    tween(
+      target,
+      [
+        { opacity: 0, translate: "0 24px" },
+        { opacity: 1, translate: "0" },
+      ],
+      680,
+    );
+  }),
+);
+all(".page-intro h1,.block h2,.project-card,.spotlight,.page-tiles a,.offers article,li,details,footer .wordmark").forEach((el) =>
+  reveal.observe(el),
+);
 
-for (const img of all(".shot img,.phone-tour img,.laptop img")) {
-  function fallback() {
-    if (img.dataset.retry === img.src) {
-      img.style.visibility = "hidden";
-      img.parentElement.dataset.placeholder = img.alt;
-      return;
-    }
-    img.src = img.src
-      .replace("/live/", "/devices/")
-      .replace("/tours/", "/devices/")
-      .replace(/(-mobile)?\.webp$/, "-768.webp");
-    img.dataset.retry = img.src;
-  }
-  img.addEventListener("error", fallback);
-  img.addEventListener("load", () => {
-    img.style.visibility = "";
-    delete img.parentElement.dataset.placeholder;
-  });
-  if (img.complete && !img.naturalWidth) fallback();
+const pointer = matchMedia("(hover:hover) and (pointer:fine)");
+for (const item of all(".shot,.primary")) {
+  item.onpointermove = (e) => {
+    if (!pointer.matches || reduced.matches) return;
+    const rect = item.getBoundingClientRect();
+    item.style.setProperty("--x", e.clientX - rect.left + "px");
+    item.style.setProperty("--y", e.clientY - rect.top + "px");
+  };
+  item.onpointerleave = () => {
+    item.style.removeProperty("--x");
+    item.style.removeProperty("--y");
+  };
 }
-const stages = all("#como-funciona li");
-function progress() {
-  for (const step of stages) {
-    const rect = step.getBoundingClientRect(),
-      pct = (innerHeight * 0.6 - rect.top) / rect.height;
-    step.style.setProperty("--fill", Math.min(1, Math.max(0, pct)));
-    step.classList.toggle("current", pct >= 0 && pct < 1);
-  }
-}
-window.addEventListener("scroll", progress, { passive: true });
-progress();

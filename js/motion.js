@@ -1,7 +1,7 @@
 // The progress bar is the clock. Pausing CSS pauses the previews and the timer together.
 const projects = $("#projetos");
+if (stage) {
 const timeline = $("#timeline");
-const reels = $("#reels");
 let inView = false;
 let touching = false;
 let hovering = false;
@@ -37,13 +37,12 @@ function insertScrolls() {
 
 function syncPlayback() {
   const blocked =
-    document.hidden ||
+    reduced.matches || document.hidden ||
     viewer.open ||
     budget.open ||
     body.classList.contains("open");
   body.classList.toggle("suspended", blocked);
-  const hold =
-    reduced.matches || blocked || !inView || touching || hovering || focusHeld;
+  const hold = blocked || !inView || touching || hovering || focusHeld;
   projects.classList.toggle("hold", hold);
   if (!hold && !loaded) insertScrolls();
 }
@@ -109,12 +108,14 @@ new IntersectionObserver(
   { threshold: [0, 0.42], rootMargin: "-70px 0px 0px" },
 ).observe(stage);
 restartStory();
-
+}
+const reels = $("#reels");
 // Two interactive loops preview the projects beyond the first six.
+if (reels) {
 for (const group of [cards.slice(6, 12), cards.slice(12)]) {
   const track = document.createElement("span");
   for (const card of [...group, ...group]) {
-    const img = poster(card, 1360);
+    const img = new Image(); img.alt = ""; img.loading = "lazy"; img.src = imageOf(card);
     img.dataset.index = cards.indexOf(card);
     track.append(img);
   }
@@ -122,6 +123,7 @@ for (const group of [cards.slice(6, 12), cards.slice(12)]) {
 }
 reels.onclick = (e) =>
   preview(cards[e.target.dataset.index] || cards[6], cards.slice(6));
+}
 const visibleEffects = new IntersectionObserver((entries) => {
   for (const entry of entries)
     entry.target.classList.toggle("on-screen", entry.isIntersecting);
@@ -137,7 +139,7 @@ document.addEventListener("pointerdown", (e) => {
   const target = e.target.closest(
     ".pill,.circle,.shot,.filter-button,.formats",
   );
-  if (!target || e.pointerType === "mouse") return;
+  if (!target || e.pointerType === "mouse" || reduced.matches) return;
   const rect = target.getBoundingClientRect();
   const ripple = document.createElement("i");
   ripple.className = "tap";
@@ -146,21 +148,19 @@ document.addEventListener("pointerdown", (e) => {
   target.append(ripple);
   setTimeout(() => ripple.remove(), 650);
 });
-all("li", steps).forEach((li, i) => li.style.setProperty("--index", i));
+if (steps) all("li", steps).forEach((li, i) => li.style.setProperty("--index", i));
 
 // Tilt is optional. Never ask visitors to grant motion sensor access.
 const hero = $(".hero");
-new IntersectionObserver(([entry]) =>
-  $("header").classList.toggle("compact", !entry.isIntersecting),
-).observe($(".showcase"));
+const header = $("header");
 function lean(event) {
   if (event.gamma == null) return;
   const angle = Math.max(-25, Math.min(25, event.gamma));
   hero.style.setProperty("--lean", angle * 0.5 + "px");
 }
-new IntersectionObserver(([entry]) => {
+if (hero && !reduced.matches) new IntersectionObserver(([entry]) => {
+  header.classList.toggle("compact", !entry.isIntersecting);
   if (
-    reduced.matches ||
     !matchMedia("(pointer: coarse)").matches ||
     typeof window.DeviceOrientationEvent?.requestPermission === "function"
   )
@@ -168,5 +168,3 @@ new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) window.addEventListener("deviceorientation", lean);
   else window.removeEventListener("deviceorientation", lean);
 }).observe(hero);
-
-reduced.addEventListener("change", syncPlayback);
