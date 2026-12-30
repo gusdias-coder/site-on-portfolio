@@ -59,3 +59,10 @@ A identidade cromática, fontes e animações do commit f4bdcbd foram recuperada
 - Interações verificadas: carrossel, prévias de projetos e serviços, busca, recomendação de plano, contagem descendente, cálculo, formulário com plano pré-selecionado, FAQ, navegação móvel, redirecionamento de âncora e preferência de movimento reduzido.
 - Validação das referências locais e IDs nas 26 páginas, sem links locais ausentes ou IDs duplicados. O teste não envia pedidos reais ao WhatsApp.
 - Ao atualizar preços, preservar os valores de referência e a separação entre desenvolvimento, manutenção e despesas externas. Não prometer desconto nem retorno financeiro sem evidência.
+
+### Correção de execução das animações (30/12)
+
+- A escultura 3D inicia diretamente na abertura, como no código original. O canvas oculto antes era observado por IntersectionObserver, mas nunca entrava no viewport.
+- Os arquivos CSS e JS passaram a usar a mesma versão na URL para evitar a combinação de scripts antigos com o HTML multipágina.
+- CSS de animação original preservado integralmente; WebGL real validado com contagem de frames e poses em desktop e mobile. A troca de destaques avançou automaticamente, as capturas rolantes carregaram nos dois dispositivos e os loops de galeria, etapas e retrato animaram.
+- O site continua a respeitar a preferência do dispositivo por reduzir movimento. Sem WebGL, mantém o pôster animado original.

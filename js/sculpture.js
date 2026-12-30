@@ -163,6 +163,7 @@ function sculpture(canvas) {
     refresh();
   }).observe(canvas);
   document.addEventListener("visibilitychange", refresh);
+  reduced.addEventListener("change", refresh);
   for (const dialog of document.querySelectorAll("dialog"))
     new MutationObserver(refresh).observe(dialog, {
       attributes: true,
@@ -203,12 +204,27 @@ function sculpture(canvas) {
     canvas.hidden = true;
   };
   canvas.hidden = false;
+  return true;
 }
-new IntersectionObserver(
-  ([entry], observer) => {
-    if (!entry.isIntersecting || reduced.matches) return;
-    observer.disconnect();
-    sculpture(entry.target);
-  },
-  { rootMargin: "150px" },
-).observe(document.querySelector("#knot"));
+// The canvas starts hidden to keep the poster visible until WebGL is ready.
+// Initialize from the visible hero, never wait on the hidden canvas to intersect.
+const knot = document.querySelector("#knot");
+const knotArt = knot?.closest(".art");
+let knotStarted = false;
+function startKnot() {
+  if (!knot || !knotArt || knotStarted || reduced.matches) return;
+  // Initialization is synchronous and keeps the original poster on failure.
+  try {
+    knotStarted = Boolean(sculpture(knot));
+  } catch (error) {
+    knot.hidden = true;
+    console.warn("Site.on: using the animated sculpture poster.", error);
+  }
+}
+if (knotArt) {
+  // Start eagerly, restoring the original entrance and drag interaction.
+  startKnot();
+  reduced.addEventListener("change", () => {
+    if (!reduced.matches) startKnot();
+  });
+}
