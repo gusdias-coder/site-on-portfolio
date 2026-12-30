@@ -94,6 +94,7 @@ projects.addEventListener("focusout", () => {
   syncPlayback();
 });
 document.addEventListener("visibilitychange", syncPlayback);
+reduced.addEventListener("change", syncPlayback);
 const modalObserver = new MutationObserver(syncPlayback);
 for (const dialog of [viewer, budget])
   modalObserver.observe(dialog, { attributeFilter: ["open"] });
@@ -153,6 +154,11 @@ if (steps) all("li", steps).forEach((li, i) => li.style.setProperty("--index", i
 // Tilt is optional. Never ask visitors to grant motion sensor access.
 const hero = $(".hero");
 const header = $("header");
+if (!hero) {
+ const compactHeader = () => header.classList.toggle("compact", window.scrollY > 64);
+ window.addEventListener("scroll", compactHeader, {passive:true});
+ compactHeader();
+}
 function lean(event) {
   if (event.gamma == null) return;
   const angle = Math.max(-25, Math.min(25, event.gamma));
