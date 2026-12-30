@@ -57,8 +57,10 @@
       }
     </script>
     <script defer src="js/gallery.js"></script>
+    <script defer src="js/pricing.js"></script>
     <link rel="stylesheet" href="css/theme.css" />
     <link rel="stylesheet" href="css/studio.css" />
+    <link rel="stylesheet" href="css/pricing.css" />
     <script src="js/theme.js"></script>
   </head>
   <body id="inicio">
@@ -70,7 +72,7 @@
         >
         <nav id="nav" aria-label="Principal">
           <a href="#galeria">Projetos</a><a href="#servicos">Serviços</a
-          ><a href="#planos">Planos</a><a href="#sobre">Sobre</a
+          ><a href="#planos">Planos e preços</a><a href="#sobre">Sobre</a
           ><a href="#duvidas">Dúvidas</a>
         </nav>
         <button class="pill contact brief">
@@ -1277,13 +1279,35 @@
         </details>
       </section>
       <section class="wrap block" id="planos">
-        <h2>Planos e preços</h2>
+        <div class="pricing-title">
+          <small>Planos e preços</small>
+          <h2>
+            Um site que faz sentido para o seu negócio
+            <em>e para o seu investimento.</em>
+          </h2>
+        </div>
         <p>
           Valores de referência para novos projetos, sujeitos à confirmação na
           proposta. Desenvolvimento e manutenção são cobrados separadamente.
         </p>
+        <div class="advisor">
+          <label
+            >O que você quer fazer?<select id="need">
+              <option value="">Escolha uma necessidade</option>
+              <option>Apresentar serviços</option>
+              <option>Receber pedidos</option>
+              <option>Organizar encomendas</option>
+              <option>Captar orçamentos</option>
+              <option>Solicitar agendamentos</option>
+            </select></label
+          >
+          <div id="advice" aria-live="polite">
+            Selecione seu objetivo para ver qual plano atende melhor ao seu
+            negócio.
+          </div>
+        </div>
         <div class="offers">
-          <article>
+          <article data-initial="79700" data-month="7990">
             <h3>Essencial</h3>
             <p>Para apresentar sua empresa e facilitar o primeiro contato.</p>
             <strong>R$ 797</strong><small>Desenvolvimento do site</small>
@@ -1295,11 +1319,13 @@
               <li>Layout responsivo</li>
               <li>SEO técnico básico</li>
             </ul>
-            <button class="pill brief" data-plan="Essencial">
+            <a class="demo-link" href="projetos/clinica-cb/"
+              ><small>Demonstração</small>Serviços da Clínica CB</a
+            ><button class="pill brief" data-plan="Essencial">
               Quero o Essencial
             </button>
           </article>
-          <article>
+          <article data-initial="129700" data-month="11990">
             <b>Recomendado</b>
             <h3>Profissional</h3>
             <p>Para organizar produtos e receber pedidos detalhados.</p>
@@ -1309,14 +1335,16 @@
               <li>Tudo do Essencial</li>
               <li>Catálogo interativo com busca e filtros quando aplicáveis</li>
               <li>Múltiplas seções ou páginas</li>
-              <li>Orçamento personalizado</li>
+              <li>Formulário de orçamento personalizado</li>
               <li>Animações e identidade visual aprimoradas</li>
             </ul>
-            <button class="pill primary brief" data-plan="Profissional">
+            <a class="demo-link" href="projetos/donuts-lovers/"
+              ><small>Demonstração</small>Catálogo Donuts Lovers</a
+            ><button class="pill primary brief" data-plan="Profissional">
               Quero o Profissional
             </button>
           </article>
-          <article>
+          <article data-initial="199700" data-month="17990">
             <h3>Premium</h3>
             <p>
               Para quem precisa guiar o cliente por escolhas mais complexas.
@@ -1330,12 +1358,62 @@
               <li>SEO técnico aprimorado</li>
               <li>Testes ampliados dos fluxos personalizados</li>
             </ul>
-            <button class="pill brief" data-plan="Premium">
+            <a class="demo-link" href="projetos/nitido-estetica-automotiva/"
+              ><small>Demonstração</small>Configurador NÍTIDO</a
+            ><button class="pill brief" data-plan="Premium">
               Quero o Premium
             </button>
           </article>
         </div>
-        <h3>Compare os planos e a manutenção mensal</h3>
+        <div class="assist">
+          <a href="projetos/thais-lacreta-cakes/"
+            >Demonstração de encomendas personalizadas com Thais Lacreta
+            Cakes</a
+          ><button class="brief" data-plan="Preciso de orientação">
+            Ainda não sei qual plano escolher
+          </button>
+        </div>
+        <section id="investimento" aria-labelledby="calc-title">
+          <div class="calc-head">
+            <h3 id="calc-title">Seu investimento</h3>
+            <select id="package" aria-label="Plano para simular">
+              <option>Essencial</option>
+              <option selected>Profissional</option>
+              <option>Premium</option>
+            </select>
+          </div>
+          <div class="breakdown">
+            <div>
+              <span>Investimento inicial</span>
+              <div class="amount">
+                <strong id="initial">R$ 1.297</strong>
+                <div aria-hidden="true" id="digits"></div>
+              </div>
+              <p>Desenvolvimento do site</p>
+            </div>
+            <div>
+              <span>Manutenção mensal</span
+              ><strong id="monthly">R$ 119,90</strong>
+              <p id="maintenance">12 meses × R$ 119,90 = R$ 1.438,80</p>
+            </div>
+            <div aria-live="polite">
+              <span>Estimativa do primeiro ano</span
+              ><strong id="annual">R$ 2.735,80</strong>
+              <p id="sum">R$ 1.297 + R$ 1.438,80</p>
+            </div>
+          </div>
+          <p>
+            A contagem parte do total anual e mostra quanto corresponde à
+            criação do site. Não há desconto. A estimativa soma o
+            desenvolvimento e 12 mensalidades. Domínio, hospedagem e serviços
+            externos ficam fora do cálculo.
+          </p>
+          <button id="calc-cta" class="brief pill" data-plan="Profissional">
+            Pedir proposta do Profissional
+          </button>
+          <small>Sem compromisso</small>
+        </section>
+        <h3>Compare os recursos</h3>
         <div
           class="comparison"
           tabindex="0"
@@ -1365,6 +1443,18 @@
                 <td>Sim</td>
               </tr>
               <tr>
+                <th>Formulário de orçamento personalizado</th>
+                <td>Não</td>
+                <td>Sim</td>
+                <td>Sim</td>
+              </tr>
+              <tr>
+                <th>SEO técnico</th>
+                <td>Básico</td>
+                <td>Básico</td>
+                <td>Aprimorado</td>
+              </tr>
+              <tr>
                 <th>Configurador ou etapas</th>
                 <td>Não</td>
                 <td>Não</td>
@@ -1379,29 +1469,12 @@
             </tbody>
           </table>
         </div>
-        <details open>
-          <summary>O que cobre a mensalidade?<span></span></summary>
-          <p>
-            A proposta define quais atualizações de textos, fotos e preços estão
-            incluídas, o limite mensal de alterações, o canal e o prazo de
-            resposta do suporte. Não há previsão de alterações ilimitadas. Novos
-            recursos e pedidos além do limite dependem de orçamento prévio.
-          </p>
-        </details>
-        <details>
-          <summary>Custos externos, pagamento e entrega<span></span></summary>
-          <p>
-            Registro e renovação de domínio, hospedagem e serviços de terceiros
-            podem gerar despesas adicionais. A proposta detalha esses custos, as
-            formas de pagamento, o escopo, as revisões e o prazo de entrega
-            antes da contratação. Acordos anteriores permanecem válidos.
-          </p>
-        </details>
         <details>
           <summary>Projetos especiais sob consulta<span></span></summary>
           <p>
-            Login, banco de dados, pagamentos, agenda em tempo real e painel
-            administrativo exigem avaliação e orçamento específicos.
+            Login, banco de dados, pagamentos online, agenda em tempo real,
+            integrações complexas e painel administrativo exigem avaliação e
+            orçamento específicos.
           </p>
           <button class="pill brief" data-plan="Projeto especial">
             Discutir meu projeto
@@ -1510,70 +1583,211 @@
       <section id="duvidas" class="wrap split block">
         <div>
           <h2>Perguntas frequentes</h2>
+          <label
+            >Buscar nas dúvidas<input
+              type="search"
+              id="faq-search"
+              placeholder="Ex.: domínio ou iFood"
+          /></label>
+          <p role="status" id="faq-result"></p>
         </div>
-
         <div>
-          <details>
-            <summary>Como funciona o orçamento?<span></span></summary>
-            <p>
-              Cada projeto tem necessidades diferentes. Antes de iniciar,
-              apresento uma proposta com os recursos, o prazo e o investimento.
-              Assim, você decide sabendo o que está contratando.
-            </p>
-          </details>
-          <details>
-            <summary>
-              E se eu ainda não souber qual site preciso?<span></span>
-            </summary>
-            <p>
-              Não tem problema. Me conte como funciona seu atendimento hoje e o
-              que gostaria de melhorar. A conversa inicial serve justamente para
-              encontrar a solução mais adequada.
-            </p>
-          </details>
-          <details>
-            <summary>Qual é o prazo de entrega?<span></span></summary>
-            <p>
-              Depende da complexidade e dos materiais disponíveis. As datas de
-              entrega e revisão são alinhadas na proposta, para que você saiba o
-              que esperar.
-            </p>
-          </details>
-          <details>
-            <summary>Já preciso ter domínio e hospedagem?<span></span></summary>
-            <p>
-              Não. Podemos começar o projeto antes de registrar o domínio. Na
-              proposta, alinhamos a publicação, o registro do endereço e a
-              hospedagem, incluindo eventuais custos separados.
-            </p>
-          </details>
-          <details>
-            <summary>O site funciona bem no celular?<span></span></summary>
-            <p>
-              Sim. O layout se adapta ao celular, tablet e computador. Você pode
-              conferir as versões dos projetos na galeria e testar a experiência
-              antes da publicação.
-            </p>
-          </details>
-          <details>
-            <summary>
-              Meu negócio pode ser encontrado no Google?<span></span>
-            </summary>
-            <p>
-              O site é estruturado com títulos, conteúdo e links que ajudam o
-              Google a entender suas páginas. A indexação e a posição nas buscas
-              dependem de vários fatores, como concorrência e conteúdo. Não
-              prometo uma colocação específica.
-            </p>
-          </details>
-          <details>
-            <summary>Posso pedir ajustes ou manutenção?<span></span></summary>
-            <p>
-              Sim. As etapas de revisão são combinadas na proposta. Depois da
-              publicação, podemos alinhar atualizações e manutenção conforme a
-              necessidade do seu negócio.
-            </p>
-          </details>
+          <div class="topic">
+            <h3>Investimento</h3>
+            <details>
+              <summary>Quanto custa criar um site?<span></span></summary>
+              <p>
+                O desenvolvimento custa a partir de R$ 797. As mensalidades de
+                manutenção começam em R$ 79,90 e são cobradas separadamente. A
+                proposta confirma os valores para novos projetos. Acordos
+                anteriores continuam válidos.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Qual é a diferença entre os planos?<span></span>
+              </summary>
+              <p>
+                O Essencial apresenta sua empresa. O Profissional acrescenta
+                catálogo e orçamento personalizado. O Premium inclui escolhas
+                guiadas por um configurador ou formulário em etapas.
+              </p>
+            </details>
+            <details>
+              <summary>
+                O que está incluído na mensalidade?<span></span>
+              </summary>
+              <p>
+                A proposta especifica quais atualizações de texto, fotos e
+                preços estão cobertas, o limite de alterações e os canais e
+                prazos de suporte. Novas funções exigem avaliação.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Domínio e hospedagem são cobrados à parte?<span></span>
+              </summary>
+              <p>
+                Podem gerar custos de registro, renovação e hospedagem. Eles não
+                entram na simulação. Confirme os valores e os responsáveis pelo
+                pagamento na proposta.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Existe taxa sobre pedidos ou vendas?<span></span>
+              </summary>
+              <p>
+                Os valores apresentados cobrem criação e manutenção. Confirme na
+                proposta se há cobranças por pedido. Plataformas de venda e
+                meios de pagamento podem cobrar tarifas próprias.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Quais são as formas e as condições de pagamento?<span></span>
+              </summary>
+              <p>
+                As formas aceitas, as datas de pagamento e a possibilidade de
+                parcelamento são definidas na proposta antes da contratação.
+              </p>
+            </details>
+            <details>
+              <summary>
+                O que acontece se eu cancelar a manutenção?<span></span>
+              </summary>
+              <p>
+                Antes de contratar, confira no contrato o aviso prévio, a
+                continuidade da hospedagem e o acesso aos arquivos após o
+                encerramento. Essas condições dependem do acordo.
+              </p>
+            </details>
+          </div>
+          <div class="topic">
+            <h3>Funcionamento</h3>
+            <details>
+              <summary>
+                Posso manter o WhatsApp, o iFood, a Yooga ou minha agenda
+                atual?<span></span>
+              </summary>
+              <p>
+                O site pode direcionar o cliente aos canais que você já usa.
+                Sincronizar pedidos, dados ou horários depende dos recursos de
+                cada plataforma e exige avaliação técnica.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Posso combinar preços fixos e produtos sob orçamento?<span
+                ></span>
+              </summary>
+              <p>
+                Sim. O catálogo pode exibir o preço dos itens padrão e oferecer
+                uma solicitação de orçamento para produtos personalizados.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Posso oferecer extras e receber pedidos organizados?<span
+                ></span>
+              </summary>
+              <p>
+                Podemos reunir sabores, adicionais, quantidades e observações em
+                uma mensagem para o WhatsApp. Regras de combinação e cálculos
+                mais complexos podem exigir um configurador.
+              </p>
+            </details>
+            <details>
+              <summary>
+                O site confirma o agendamento automaticamente?<span></span>
+              </summary>
+              <p>
+                O fluxo padrão envia uma solicitação de horário. Sua equipe
+                confirma a disponibilidade. Uma agenda em tempo real exige
+                orçamento específico.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Como atualizo cardápios, fotos, serviços e preços?<span></span>
+              </summary>
+              <p>
+                Você pode solicitar alterações conforme a manutenção contratada.
+                Para editar por conta própria, peça uma avaliação de painel
+                administrativo.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Posso contratar um painel ou pagamentos online?<span></span>
+              </summary>
+              <p>
+                Sim, sob consulta. O orçamento considera acessos, banco de
+                dados, provedor de pagamentos e integrações necessárias.
+              </p>
+            </details>
+          </div>
+          <div class="topic">
+            <h3>Contratação e confiança</h3>
+            <details>
+              <summary>
+                Qual o prazo de entrega e quantas revisões posso solicitar?<span
+                ></span>
+              </summary>
+              <p>
+                Dependem do escopo e do material disponível. A proposta informa
+                as datas e as rodadas de revisão do layout e do site antes da
+                publicação.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Preciso fornecer logo, fotos e textos?<span></span>
+              </summary>
+              <p>
+                Envie o que já tiver, incluindo sua identidade visual e
+                informações dos serviços. Combinamos quem prepara os materiais
+                que faltam e os eventuais custos.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Posso testar o site antes da publicação?<span></span>
+              </summary>
+              <p>
+                Sim. Na revisão, você pode conferir textos, imagens, navegação e
+                formulários antes da aprovação para publicar.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Quem será o titular do domínio e como recebo os arquivos?<span
+                ></span>
+              </summary>
+              <p>
+                A titularidade do domínio, os acessos, os arquivos entregues e a
+                forma de transferência precisam constar na proposta ou no
+                contrato.
+              </p>
+            </details>
+            <details>
+              <summary>
+                Meu site poderá aparecer no Google?<span></span>
+              </summary>
+              <p>
+                O SEO técnico ajuda o Google a interpretar as páginas. A
+                indexação e a posição nos resultados dependem também do conteúdo
+                e da concorrência.
+              </p>
+            </details>
+            <details>
+              <summary>O site garante aumento nas vendas?<span></span></summary>
+              <p>
+                Não. O site facilita a escolha e o contato. As vendas também
+                dependem da divulgação, dos preços e do atendimento.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
     </main>
@@ -1597,7 +1811,7 @@
           ></a>
         </div>
         <nav aria-label="Rodapé">
-          <a href="#galeria">Portfólio</a><a href="#planos">Planos</a
+          <a href="#galeria">Portfólio</a><a href="#planos">Planos e preços</a
           ><a href="#servicos">Serviços</a><a href="#como-funciona">Processo</a
           ><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a
           ><a
