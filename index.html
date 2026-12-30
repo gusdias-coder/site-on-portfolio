@@ -65,14 +65,16 @@
   </head>
   <body id="inicio">
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <header>
+    <header class="site-header">
       <div class="wrap bar">
         <a href="#inicio" aria-label="Site.on, início"
           ><span class="wordmark">site<span>.</span>on</span></a
         >
         <nav id="nav" aria-label="Principal">
-          <a href="#galeria">Projetos</a><a href="#servicos">Serviços</a
-          ><a href="#planos">Planos e preços</a><a href="#sobre">Sobre</a
+          <span class="tracker" aria-hidden="true"></span
+          ><a href="#inicio">Início</a> <a href="#galeria">Projetos</a
+          ><a href="#servicos">Serviços</a><a href="#planos">Planos e preços</a
+          ><a href="#como-funciona">Processo</a><a href="#sobre">Sobre</a
           ><a href="#duvidas">Dúvidas</a>
         </nav>
         <button class="pill contact brief">
@@ -88,11 +90,7 @@
           aria-controls="nav"
           aria-expanded="false"
         >
-          <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M3 8h18M3 16h18" /></svg
-          ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M5 5l14 14M5 19 19 5" />
-          </svg>
+          <span aria-hidden="true"></span>
         </button>
       </div>
     </header>

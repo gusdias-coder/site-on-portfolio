@@ -726,8 +726,214 @@ textarea {
     display: none;
   }
 }
-@media(max-width:440px){
- #budget .viewer-bar{flex-wrap:nowrap}
- #budget h2{font-size:clamp(18px,5.6vw,24px)}
- #budget .primary{gap:8px;padding:0 10px;font-size:14px}
+@media (max-width: 440px) {
+  #budget .viewer-bar {
+    flex-wrap: nowrap;
+  }
+  #budget h2 {
+    font-size: clamp(18px, 5.6vw, 24px);
+  }
+  #budget .primary {
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}
+
+/* Main navigation */
+.site-header {
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+.site-header .bar {
+  pointer-events: auto;
+  position: relative;
+  isolation: isolate;
+  gap: 8px;
+}
+.site-header .bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((100% - 100vw) / 2);
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
+  transition:
+    inset 0.32s ease,
+    border-radius 0.32s,
+    box-shadow 0.32s,
+    background 0.32s;
+}
+.site-header.lifted .bar::before,
+.open .site-header .bar::before {
+  inset: 9px -22px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  box-shadow: 0 6px 24px #15223912;
+}
+.site-header .wordmark {
+  transition: transform 0.28s;
+  transform-origin: left;
+}
+.lifted .wordmark {
+  transform: scale(0.9);
+}
+.site-header .wordmark span {
+  color: #3866de;
+}
+.site-header .contact {
+  gap: 12px;
+}
+.site-header .contact:hover {
+  opacity: 1;
+  background: #204ecc;
+  color: white;
+}
+.site-header #nav {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  display: flex;
+  gap: 1px;
+  background: transparent;
+  font-size: clamp(13px, 1vw, 15px);
+}
+#nav a {
+  padding: 0 clamp(10px, 1vw, 18px);
+  min-height: 42px;
+  white-space: nowrap;
+  border-radius: 32px;
+}
+#nav a:after {
+  display: none;
+}
+#nav a[aria-current] {
+  font-weight: 750;
+}
+#nav a[href="#planos"] {
+  color: #194dcc;
+  font-weight: 750;
+}
+[data-theme="dark"] #nav a[href="#planos"] {
+  color: #9ebaff;
+}
+.tracker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-radius: 30px;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.75, 0.25, 1),
+    width 0.3s;
+  pointer-events: none;
+}
+@media (max-width: 1079px) {
+  .site-header .bar {
+    height: 74px;
+    width: 92%;
+  }
+  .site-header .contact {
+    margin-left: auto;
+  }
+  .site-header.lifted .bar:before,
+  .open .site-header .bar:before {
+    inset: 6px -2vw;
+  }
+  .site-header .wordmark {
+    margin-left: 6px;
+    font-size: clamp(27px, 7vw, 34px);
+  }
+  .site-header #menu {
+    display: flex;
+    width: 44px;
+    height: 44px;
+    border: none;
+    color: var(--ink);
+    background: transparent;
+  }
+  #menu span:before,
+  #menu span:after {
+    display: block;
+    content: "";
+    width: 21px;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.24s;
+    transform: translateY(-3px);
+  }
+  #menu span:after {
+    transform: translateY(3px);
+  }
+  .open #menu span:before {
+    transform: translateY(1px) rotate(45deg);
+  }
+  .open #menu span:after {
+    transform: translateY(-1px) rotate(-45deg);
+  }
+  .site-header #nav {
+    position: absolute;
+    top: 100%;
+    left: -2vw;
+    width: 96vw;
+    max-height: calc(100dvh - 88px);
+    overflow: auto;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--bg);
+    padding: 12px 20px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 20px 56px #101a3230;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.2s,
+      transform 0.24s,
+      visibility 0.24s;
+  }
+  .open .site-header #nav {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  #nav .tracker {
+    display: none;
+  }
+  #nav a {
+    border-radius: 0;
+    min-height: clamp(45px, 7dvh, 62px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 4px;
+    justify-content: space-between;
+    font-size: 18px;
+    letter-spacing: -0.035em;
+  }
+  #nav a:last-child {
+    border: 0;
+  }
+  #nav a:after {
+    display: block;
+    position: static;
+    background: none;
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-top: 1.5px solid;
+    border-right: 1.5px solid;
+    transform: rotate(45deg);
+    margin-right: 5px;
+  }
+  #nav a[aria-current]:after {
+    transform: rotate(135deg);
+  }
 }

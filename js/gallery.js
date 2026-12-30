@@ -15,6 +15,19 @@ const menu = $("#menu");
 function toggleMenu(open) {
   body.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", String(open));
+  menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  if (open)
+    navLinks.forEach((link, i) =>
+      tween(
+        link,
+        [
+          { opacity: 0, transform: "translateY(-7px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        210,
+        25 * i,
+      ),
+    );
 }
 menu.onclick = () => toggleMenu(!body.classList.contains("open"));
 document.addEventListener("click", (e) => {
@@ -401,21 +414,63 @@ form.onsubmit = (e) => {
 };
 
 const navLinks = all("#nav a");
+const header = $(".site-header");
+const nav = $("#nav");
+const tracker = $(".tracker", nav);
+const compact = matchMedia("(max-width: 1079px)");
+let currentLink;
+function indicate(link) {
+  if (compact.matches || !link) return;
+  tracker.style.width = link.offsetWidth + "px";
+  tracker.style.transform = "translateX(" + link.offsetLeft + "px)";
+}
+function layoutNavigation() {
+  toggleMenu(false);
+  // Keep keyboard order consistent with the visible controls.
+  if (compact.matches) menu.after(nav);
+  else $(".contact", header).before(nav);
+  indicate(currentLink);
+}
+compact.addEventListener("change", layoutNavigation);
+layoutNavigation();
+navLinks.forEach((link) => {
+  link.addEventListener("pointerenter", () => indicate(link));
+  link.addEventListener("focus", () => indicate(link));
+  link.addEventListener("click", () => {
+    if (!compact.matches) return;
+    toggleMenu(false);
+    const target = $(link.hash);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+});
+nav.addEventListener("pointerleave", () => indicate(currentLink));
+document.addEventListener("focusin", (event) => {
+  if (!nav.contains(event.target)) {
+    indicate(currentLink);
+    if (event.target !== menu && body.classList.contains("open"))
+      toggleMenu(false);
+  }
+});
 function onScroll() {
+  header.classList.toggle("lifted", scrollY > 28);
+  const threshold = Math.max(96, Math.min(innerHeight * 0.32, 260));
   const active =
-    $("#contato").getBoundingClientRect().top < innerHeight * 0.4
-      ? null
-      : navLinks
-          .filter(
-            (link) =>
-              $(link.hash).getBoundingClientRect().top < innerHeight * 0.4,
-          )
-          .pop();
-  navLinks.forEach((a) => a.classList.toggle("active", a === active));
+    navLinks.findLast(
+      (link) => $(link.hash).getBoundingClientRect().top <= threshold,
+    ) || navLinks[0];
+  if (active === currentLink) return;
+  currentLink?.removeAttribute("aria-current");
+  currentLink = active;
+  active.setAttribute("aria-current", "location");
+  indicate(active);
 }
 window.addEventListener("scroll", onScroll, { passive: true });
-window.addEventListener("resize", onScroll);
-new ResizeObserver(onScroll).observe(body);
+new ResizeObserver(() => {
+  onScroll();
+  indicate(currentLink);
+}).observe(body);
+new ResizeObserver(() => indicate(currentLink)).observe(nav);
 onScroll();
 
 for (const img of all(".shot img,.phone-tour img,.laptop img")) {
