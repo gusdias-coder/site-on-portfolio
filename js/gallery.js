@@ -1,8 +1,9 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const body = document.body;
 function tween(el, frames, duration = 550, delay = 0) {
-  if (el.animate)
+  if (el.animate && !reduced.matches)
     el.animate(frames, {
       duration,
       easing: "cubic-bezier(.2,.78,.22,1)",
@@ -65,37 +66,17 @@ function filter() {
     ? matches.length + (matches.length === 1 ? " projeto" : " projetos")
     : "Não encontramos esse projeto. Experimente outro nome, segmento ou recurso.";
   reset.hidden = !filtered;
-  $("#reels").hidden = filtered || expanded;
+  $(".results").hidden = !filtered;
   more.hidden = filtered || expanded || matches.length <= 6;
   more.textContent = "Ver todos os " + cards.length + " projetos";
   $("#immersive").disabled = !matches.length;
-  for (const button of filters.children)
-    button.setAttribute(
-      "aria-pressed",
-      String(button.textContent === category),
-    );
+  filters.value = category;
 }
-for (const name of ["Todos", ...categories]) {
-  const button = document.createElement("button");
-  button.className = "filter-button";
-  button.textContent = name;
-  button.onclick = () => {
-    category = name;
-    filter();
-    matches.slice(0, 6).forEach((card, i) =>
-      tween(
-        card,
-        [
-          { translate: "0 16px", opacity: 0.2 },
-          { translate: "0", opacity: 1 },
-        ],
-        330,
-        i * 35,
-      ),
-    );
-  };
-  filters.append(button);
-}
+for (const name of categories) filters.add(new Option(name, name));
+filters.onchange = () => {
+  category = filters.value;
+  filter();
+};
 search.oninput = filter;
 more.onclick = () => {
   expanded = true;
@@ -143,95 +124,24 @@ function navigate(root, move) {
     }
   });
 }
-const highlights = cards.slice(0, 4);
-const stories = [
-  "Uma página que explica as modalidades de treino e facilita a escolha do acompanhamento ideal.",
-  "Um cardápio que facilita a escolha de sabores e organiza pedidos pelo WhatsApp.",
-  "Uma experiência que valoriza a história da marca, da origem do grão à xícara.",
-  "Uma vitrine de inspirações que aproxima a visitante da solicitação de horário.",
-];
-const stage = $("#stage"),
-  demo = $("#demo"),
-  tabs = $("#tabs");
-let current = 0,
-  transition;
-const covers = highlights.map((card) => {
-  const img = new Image();
+const featuredCards = [cards[4], cards[1], cards[0], cards[2], cards[3]];
+const showroom = $(".showroom");
+let featured = 0;
+navigate(showroom, (step) => {
+  featured = (featured + step + 5) % 5;
+  const card = featuredCards[featured];
+  const title = titleOf(card);
+  const label = $(".switcher a");
+  const previewLink = $(".devices-link");
+  label.href = previewLink.href = $("h3 a", card).href;
+  const segment = document.createElement("span");
+  segment.textContent = " / " + card.dataset.category;
+  label.replaceChildren(title, segment);
+  const img = $(".laptop img", showroom);
   img.src = imageOf(card);
-  return img;
+  img.alt = "Site de " + title;
+  tween(img, [{ opacity: 0.55 }, { opacity: 1 }], 300);
 });
-highlights.forEach((card, i) => {
-  const button = document.createElement("button");
-  const n = document.createElement("small");
-  n.textContent = "0" + (i + 1);
-  button.append(n, titleOf(card));
-  button.onclick = () => feature(i);
-  tabs.append(button);
-});
-function feature(index, automatic = false) {
-  const last = current;
-  current = (index + highlights.length) % highlights.length;
-  if (last !== current && location.protocol !== "file:") {
-    transition ??= liquidTransition($("canvas", demo));
-    transition?.(covers[last], covers[current]);
-  }
-  const card = highlights[current];
-  $(".feature").setAttribute("aria-live", automatic ? "off" : "polite");
-  stage.dataset.slide = current;
-  $("#number").textContent = "0" + (current + 1);
-  $("#name").textContent = titleOf(card);
-  $("#kind").textContent =
-    card.dataset.category + " / " + $(".meta span", card).textContent;
-  $("#story").textContent = stories[current];
-  $("#visit").href = $(".actions a", card).href;
-  $(".large", demo).src = imageOf(card);
-  $(".large", demo).alt = titleOf(card);
-  $(".phone", demo).src = imageOf(card, 390);
-  all("button", tabs).forEach((btn, i) =>
-    btn.setAttribute("aria-pressed", String(i === current)),
-  );
-  stage.dispatchEvent(new Event("slidechange"));
-  const scene = $("#scene");
-  scene.replaceChildren();
-  for (let i = 0; i < 12; i++) {
-    const item = document.createElement("i");
-    item.style.cssText =
-      "--x:" +
-      (38 + ((i * 37) % 62)) +
-      "%;--y:" +
-      (((i * 43) % 104) - 5) +
-      "%;--r:" +
-      i * 48 +
-      "deg;--speed:" +
-      (2 + (i % 5)) +
-      "s;--delay:-" +
-      i +
-      "s";
-    scene.append(item);
-  }
-  tween($(".feature"), [
-    { opacity: 0, translate: "-20px 0" },
-    { opacity: 1, translate: "0" },
-  ]);
-  const entrances = [
-    "translateX(20%) skew(-10deg)",
-    "translateY(20%) rotate(8deg) scale(.82)",
-    "scale(1.1)",
-    "translateY(7%)",
-  ];
-  tween(
-    demo,
-    [{ opacity: 0, transform: entrances[current] }, { opacity: 1 }],
-    current === 2 ? 1100 : 660,
-  );
-  tween(stage, [
-    { clipPath: "inset(0 0 0 11% round 22px)" },
-    { clipPath: "inset(0 0 0 0 round 22px)" },
-  ]);
-}
-feature(0);
-navigate($("#projetos"), (step) => feature(current + step));
-
 const viewer = $("#viewer"),
   screenImage = $(".screen img", viewer),
   previewLoading = $(".preview-loading", viewer),
@@ -248,7 +158,10 @@ function renderPreview() {
   screenImage.dataset.width = width;
   previewError.hidden = true;
   screenImage.src = imageOf(card, width);
-  screenImage.alt = titleOf(card) + " em " + width + " px";
+  screenImage.alt =
+    titleOf(card) +
+    " — " +
+    $('.devices [data-width="' + width + '"]').textContent;
   previewLoading.hidden = screenImage.complete;
   screenImage.hidden = !screenImage.complete || !screenImage.naturalWidth;
   previewError.hidden =
@@ -299,7 +212,7 @@ navigate(viewer, (step) => {
   renderPreview();
 });
 $("#immersive").onclick = () => preview(matches[0], matches);
-demo.onclick = () => preview(highlights[current], highlights);
+
 all("dialog").forEach((dialog) => {
   $(".close", dialog).onclick = () => dialog.close();
   dialog.addEventListener("click", (e) => {
@@ -366,10 +279,15 @@ function brief(card) {
 }
 cards.forEach((card) => {
   $(".shot", card).onclick = () => preview(card, matches);
-  $(".similar", card).onclick = () => brief(card);
 });
 $(".similar", viewer).onclick = () => brief(deck[selected]);
-all(".brief").forEach((btn) => (btn.onclick = () => brief()));
+all(".brief").forEach(
+  (btn) =>
+    (btn.onclick = () => {
+      if (btn.dataset.plan) fields.plano.value = btn.dataset.plan;
+      brief();
+    }),
+);
 form.oninput = (e) => {
   if (["ramo", "objetivo", "recurso", "estilo"].includes(e.target.name))
     recommend();
@@ -385,10 +303,15 @@ form.onsubmit = (e) => {
   }
   const lines = [
     "Olá, Gustavo! Gostaria de conversar sobre um site para o meu negócio e receber uma proposta.",
-    "Negócio: " + data.get("ramo").trim(),
+    "Nome: " + data.get("nome").trim(),
+    "Empresa: " + data.get("empresa").trim(),
+    "Plano: " + data.get("plano"),
+    "Segmento: " + data.get("ramo").trim(),
     "Objetivo: " + data.get("objetivo"),
     "Estilo: " + data.get("estilo"),
   ];
+  if (data.get("site")) lines.push("Instagram ou site: " + data.get("site"));
+  if (data.get("obs")) lines.push("Informações adicionais: " + data.get("obs"));
   if (data.get("cores")) lines.push("Cores: " + data.get("cores"));
   if (data.has("recurso"))
     lines.push("Recursos: " + data.getAll("recurso").join(", "));
@@ -401,27 +324,10 @@ form.onsubmit = (e) => {
   );
 };
 
-const steps = $("ol"),
-  portrait = $("#sobre img"),
-  progress = $("#progress");
 const navLinks = all("#nav a");
-const mobilePortrait = matchMedia("(max-width: 740px)");
 function onScroll() {
-  const height = document.documentElement.scrollHeight - innerHeight;
-  progress.style.scale = (height > 0 ? scrollY / height : 0) + " 1";
-  const bounds = steps.getBoundingClientRect();
-  const fraction = Math.min(
-    1,
-    Math.max(0, (innerHeight * 0.62 - bounds.top) / bounds.height),
-  );
-  steps.style.setProperty("--pct", fraction * 100 + "%");
-  const offset =
-    portrait.parentElement.getBoundingClientRect().top / innerHeight;
-  portrait.style.translate = mobilePortrait.matches
-    ? ""
-    : "0 " + Math.max(-4, Math.min(4, (offset - 0.3) * 8)) + "%";
   const active =
-    $("#duvidas").getBoundingClientRect().top < innerHeight * 0.4
+    $("#contato").getBoundingClientRect().top < innerHeight * 0.4
       ? null
       : navLinks
           .filter(
@@ -435,34 +341,3 @@ window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 new ResizeObserver(onScroll).observe(body);
 onScroll();
-const reveal = new IntersectionObserver((entries) =>
-  entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return;
-    reveal.unobserve(target);
-    tween(
-      target,
-      [
-        { opacity: 0, translate: "0 24px" },
-        { opacity: 1, translate: "0" },
-      ],
-      680,
-    );
-  }),
-);
-all(".block h2,.project-card,li,details,footer .wordmark").forEach((el) =>
-  reveal.observe(el),
-);
-
-const pointer = matchMedia("(hover:hover) and (pointer:fine)");
-for (const item of all(".shot,.primary")) {
-  item.onpointermove = (e) => {
-    if (!pointer.matches) return;
-    const rect = item.getBoundingClientRect();
-    item.style.setProperty("--x", e.clientX - rect.left + "px");
-    item.style.setProperty("--y", e.clientY - rect.top + "px");
-  };
-  item.onpointerleave = () => {
-    item.style.removeProperty("--x");
-    item.style.removeProperty("--y");
-  };
-}

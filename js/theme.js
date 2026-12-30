@@ -1,16 +1,15 @@
 (() => {
-  const system = matchMedia("(prefers-color-scheme: dark)");
   const key = "siteon-theme";
   let choice, button;
   try {
     choice = localStorage.getItem(key);
   } catch {}
   function apply() {
-    const dark = choice ? choice === "dark" : system.matches;
+    const dark = choice === "dark";
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#08090d" : "#f7f9ff");
+      ?.setAttribute("content", dark ? "#1c1d1b" : "#faf9f6");
     if (button) {
       button.setAttribute(
         "aria-label",
@@ -20,7 +19,7 @@
     }
   }
   apply();
-  system.addEventListener("change", apply);
+
   document.addEventListener("DOMContentLoaded", () => {
     button = document.createElement("button");
     button.className = "circle theme";
@@ -34,7 +33,7 @@
       } catch {}
       apply();
     };
-    document.querySelector(".bar .contact").after(button);
+    document.querySelector("footer .wrap").append(button);
     apply();
   });
 })();

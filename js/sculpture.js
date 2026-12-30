@@ -123,7 +123,8 @@ function sculpture(canvas) {
     start,
     visible = false,
     raf;
-  const paused = () => document.querySelector("dialog[open]");
+  const paused = () =>
+    reduced.matches || document.querySelector("dialog[open]");
   function draw() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(
@@ -203,4 +204,11 @@ function sculpture(canvas) {
   };
   canvas.hidden = false;
 }
-sculpture(document.querySelector("#knot"));
+new IntersectionObserver(
+  ([entry], observer) => {
+    if (!entry.isIntersecting || reduced.matches) return;
+    observer.disconnect();
+    sculpture(entry.target);
+  },
+  { rootMargin: "150px" },
+).observe(document.querySelector("#knot"));

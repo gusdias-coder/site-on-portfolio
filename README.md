@@ -1,36 +1,38 @@
 # Site.on · Gustavo Dias
 
-Portfólio estático em português, publicado pelo GitHub Pages a partir da raiz. Não há etapa de build, gerenciador de pacotes ou chave de API. Para testar localmente, execute `python3 -m http.server 8080` na raiz e abra [localhost:8080](http://localhost:8080/).
+[Abrir Site.on](https://gusdias-coder.github.io/site-on-portfolio/)
 
-## Estrutura
+## Como revisar
 
-- A página `index.html` traz todos os 17 artigos no HTML. Os quatro primeiros alimentam os destaques. Os títulos levam às páginas de detalhes e “Explorar projeto” abre a URL pública conferida. A rota antiga `projetos.html` encaminha à seção de destaques.
-- `css/home.css` e as fontes locais em `fonts/` atendem à página inicial e às 17 páginas em `projetos/`. Os arquivos de licença estão junto às fontes.
-- `js/gallery.js` controla filtros, navegação, apresentações, prévias e briefing. O formulário monta uma URL do WhatsApp após a ação do visitante. Os dados não são gravados pelo site. O envio é confirmado pelo visitante no WhatsApp.
-- `js/sculpture.js` gera a malha da escultura e a iluminação em WebGL 2. A rotação pode ser controlada por arraste ou pelas setas. O desenho automático é suspenso com a seção fora da tela, em aba oculta e com diálogos abertos. O arquivo `img/knot.webp` serve como alternativa estática.
-- `js/transition.js` faz a transição entre capturas no painel de destaques. Sem WebGL, a troca usa a imagem comum. As animações começam automaticamente, sem botões de reprodução.
-- As prévias usam capturas reais do início das páginas. A largura do viewport original é 1360 em `img/live/` e 1200, 768 ou 390 em `img/devices/`. Os tamanhos de arquivo foram otimizados para exibição. A navegação circular no modo imersivo respeita a busca e os filtros.
+Execute `python3 -m http.server 8080` no diretório que contém a pasta `site-on-portfolio`. Abra [a versão local](http://localhost:8080/site-on-portfolio/). HTML, CSS, JavaScript e fontes locais funcionam sem instalação ou compilação.
 
-## Reprodução automática
+## Seleção de projetos
 
-- A vitrine avança a cada sete segundos quando pelo menos 42% do painel está visível. A barra segmentada em `css/motion.css` controla o tempo de cada apresentação com `--duration`. Não há áudio.
-- `js/motion.js` pausa a reprodução com a aba oculta, durante o toque, com o mouse sobre o painel, durante a navegação por teclado, ao abrir o menu móvel ou com diálogos abertos.
-- As faixas de projetos complementares aparecem só na galeria recolhida e sem filtros. Toque em uma miniatura para abrir o visualizador. Em Serviços, o cartão abre quatro capturas de Donuts Lovers e leva à página do projeto se o visualizador estiver indisponível.
-- As demonstrações de rolagem são capturas reais de três telas de altura, não páginas incorporadas. Para substituir um destaque, inclua em `img/tours/` as versões `<nome-base>-wide.webp` e `<nome-base>-mobile.webp`, mantendo as proporções de 1360 × 2508 e 390 × 2532. Essas imagens só são solicitadas quando o painel está visível e em reprodução.
-- Em aparelhos compatíveis, as esferas acompanham a inclinação. O site não pede permissão para sensores nem grava os dados. A experiência funciona sem o sensor.
+A página abre em branco quente e grafite, com Manrope e Instrument Serif. A escolha de tema fica no rodapé e respeita a preferência salva. Uma única galeria combina busca e filtro por segmento. A presença na galeria não comprova contratação.
 
-## Conteúdo e manutenção
+| Projeto | Recurso observado na demonstração pública |
+| --- | --- |
+| NÍTIDO | Seleção do pacote frontal no simulador de película |
+| Thais Lacreta Cakes | Catálogo com filtros e salvamento de uma inspiração confirmado no navegador |
+| Mesa Pizza Bar | Página da Margherita com opções de quantidade e ação de adicionar à sacola de demonstração |
+| Donuts Lovers | Cardápio, controles de sabores e quantidades |
+| Aliane Nail Designer | Serviços, escolha de procedimento e solicitação de horário |
 
-O catálogo foi selecionado entre 24 repositórios públicos. Donuts Lovers usa a versão com montagem de pedido, Coach Max reúne consultoria e treino presencial, Alfawali usa o catálogo de cotação e Fly Academia abre diretamente em `dist/`. Os dois estúdios JL ficam em cidades diferentes. A presença na galeria não indica vínculo comercial.
+A curadoria conserva os outros quinze exemplos com seus endereços originais. Para estes, a verificação externa foi de disponibilidade HTTP. Não foram realizados pedidos, agendamentos ou envios de mensagens.
 
-Para incluir um projeto, adicione um artigo seguindo os existentes, quatro capturas com o mesmo nome-base, uma página de detalhes e a URL canônica no sitemap. Se alterar os quatro destaques, revise o texto em `stories`, os estilos de cada slide e a imagem inicial. Atualize também os totais nos metadados e as referências dos serviços.
+## Arquivos e manutenção
 
-O endereço canônico é [gusdias-coder.github.io/site-on-portfolio/](https://gusdias-coder.github.io/site-on-portfolio/). Ao mudar de domínio, atualize as URLs absolutas do portfólio, os dados estruturados, o sitemap e o arquivo de robôs. O GitHub Pages serve este projeto em um subdiretório. A leitura de robots.txt pelos buscadores ocorre na raiz do host. Para facilitar a descoberta, o sitemap pode ser enviado ao Search Console.
+- `index.html` contém os nove serviços, vinte artigos, planos, processo, FAQ e formulário. Os cinco primeiros artigos alimentam a abertura. Os títulos levam aos estudos em `projetos/`. A rota anterior `projetos.html` permanece disponível.
+- `css/home.css`, `css/theme.css` e `css/studio.css` definem estrutura, temas, animações e ajustes comerciais. As licenças das fontes estão em `fonts/`.
+- `js/gallery.js` controla busca, filtros, prévias, navegação e orçamento. A referência é sugerida localmente. Ao continuar, o navegador abre o WhatsApp com os dados em uma URL. O usuário revisa e confirma o envio no WhatsApp. O site não grava o formulário.
+- O pacote de publicação contém apenas os arquivos usados. Os scripts antigos de animação não são carregados.
+- Capturas de desktop em `img/live/` usam viewport original de 1360 ou 1440 px. Em `img/devices/`, use o mesmo nome-base seguido de -1200, -768 e -390.
+- Ao adicionar um projeto, atualizar o artigo, o estudo individual, as capturas e o sitemap. Preservar as maiúsculas das URLs externas. O endereço histórico de Aliane continua em `projetos/aliane-nail-atelier/`.
 
-## Verificação antes de publicar
+## Verificações
 
-1. Testar filtros combinados, busca sem acentos, estado vazio, restauração da lista e os quatro destaques.
-2. Abrir as prévias, alternar entre os dispositivos e verificar setas, toque e Escape.
-3. Conferir a referência e os recursos no briefing. A abertura do WhatsApp não deve enviar a mensagem automaticamente.
-4. Conferir em tela estreita, desktop, movimento reduzido e com WebGL desativado.
-5. Conferir links públicos, páginas internas e metadados de compartilhamento.
+- Chromium em 320, 390, 768 e 1440 px, com conferência adicional em 1024 px. Menu móvel, troca de projeto, busca sem acentos, expansão para vinte projetos, quatro dispositivos no diálogo, Escape, tema e plano pré-selecionado. O teste interceptou a URL do WhatsApp e conferiu a codificação dos campos.
+- Revisão visual da abertura, serviços, galeria, destaques, preços, formulário e página de projeto. As vinte páginas individuais abriram em 320 e 1440 px sem exceder o viewport. Sem erros de console nos fluxos locais verificados.
+- Validação de 330 referências internas, vinte conjuntos de capturas, URL canônica, título principal, descrição e sitemap nas 21 páginas indexáveis. Todos os scripts passaram em `node --check`. As vinte URLs de demonstração responderam HTTP 200.
+- axe-core na página inicial em 320 e 1440 px com movimento reduzido e tema padrão, sem violações detectadas após os ajustes dos nomes acessíveis. No tema escuro, a página e o formulário aberto também passaram em 390 px. Os nove acionadores de exemplos abriram o projeto correto. Isso não substitui uma auditoria manual com tecnologias assistivas.
+- Cerca de 466 kB e 751 kB transferidos em recursos na abertura local nas amostras de 390 e 1440 px, respectivamente. Medição via Resource Timing em servidor local, sem contar o documento principal. Rede, cache e compressão em produção variam. Ainda não há medidas de campo, teste físico em Safari/iOS ou validação de conversão.

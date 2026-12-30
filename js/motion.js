@@ -42,7 +42,8 @@ function syncPlayback() {
     budget.open ||
     body.classList.contains("open");
   body.classList.toggle("suspended", blocked);
-  const hold = blocked || !inView || touching || hovering || focusHeld;
+  const hold =
+    reduced.matches || blocked || !inView || touching || hovering || focusHeld;
   projects.classList.toggle("hold", hold);
   if (!hold && !loaded) insertScrolls();
 }
@@ -149,15 +150,17 @@ all("li", steps).forEach((li, i) => li.style.setProperty("--index", i));
 
 // Tilt is optional. Never ask visitors to grant motion sensor access.
 const hero = $(".hero");
-const header = $("header");
+new IntersectionObserver(([entry]) =>
+  $("header").classList.toggle("compact", !entry.isIntersecting),
+).observe($(".showcase"));
 function lean(event) {
   if (event.gamma == null) return;
   const angle = Math.max(-25, Math.min(25, event.gamma));
   hero.style.setProperty("--lean", angle * 0.5 + "px");
 }
 new IntersectionObserver(([entry]) => {
-  header.classList.toggle("compact", !entry.isIntersecting);
   if (
+    reduced.matches ||
     !matchMedia("(pointer: coarse)").matches ||
     typeof window.DeviceOrientationEvent?.requestPermission === "function"
   )
@@ -165,3 +168,5 @@ new IntersectionObserver(([entry]) => {
   if (entry.isIntersecting) window.addEventListener("deviceorientation", lean);
   else window.removeEventListener("deviceorientation", lean);
 }).observe(hero);
+
+reduced.addEventListener("change", syncPlayback);
