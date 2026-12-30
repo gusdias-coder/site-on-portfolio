@@ -1,4 +1,5 @@
 (() => {
+  if ($("#planos")) {
   const offers = all(".offers article"),
     need = $("#need"),
     picker = $("#package"),
@@ -114,7 +115,7 @@
     calc.classList.add("rolling");
     const start = performance.now();
     function draw(now) {
-      const t = Math.min(1, (now - start) / 1700);
+      const t = Math.min(1, (now - start) / 2600);
       if (t >= 1) {
         finish();
         return;
@@ -190,7 +191,8 @@
   );
   observer.observe(calc);
   observer.observe($(".offers"));
-  $("#faq-search").oninput = (e) => {
+  }
+  if ($("#faq-search")) $("#faq-search").oninput = (e) => {
     const terms = normalize(e.target.value.trim()).split(/\s+/);
     let count = 0;
     for (const group of all(".topic")) {
