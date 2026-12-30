@@ -50,14 +50,21 @@ const filters = $(".filters"),
 let category = "Todos",
   matches = cards,
   expanded = false;
+const goal = $("#goal");
+goal.onchange = () => filter();
 function filter() {
+  const before = new Map(
+    cards.filter((c) => !c.hidden).map((c) => [c, c.getBoundingClientRect()]),
+  );
   const terms = normalize(search.value.trim()).split(/\s+/);
   matches = cards.filter(
     (card, i) =>
+      (!goal.value || card.dataset.goal === goal.value) &&
       (category === "Todos" || card.dataset.category === category) &&
       terms.every((word) => keywords[i].includes(word)),
   );
-  const filtered = category !== "Todos" || search.value.trim() !== "";
+  const filtered =
+    goal.value || category !== "Todos" || search.value.trim() !== "";
   cards.forEach((card) => {
     const index = matches.indexOf(card);
     card.hidden = index < 0 || (!filtered && !expanded && index >= 6);
@@ -71,6 +78,28 @@ function filter() {
   more.textContent = "Ver todos os " + cards.length + " projetos";
   $("#immersive").disabled = !matches.length;
   filters.value = category;
+  if (!reduced.matches)
+    for (const card of matches.filter((c) => !c.hidden)) {
+      const prev = before.get(card),
+        next = card.getBoundingClientRect();
+      tween(
+        card,
+        [
+          prev
+            ? {
+                transform:
+                  "translate(" +
+                  (prev.left - next.left) +
+                  "px," +
+                  (prev.top - next.top) +
+                  "px)",
+              }
+            : { opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        240,
+      );
+    }
 }
 for (const name of categories) filters.add(new Option(name, name));
 filters.onchange = () => {
@@ -84,6 +113,7 @@ more.onclick = () => {
   $(".shot", cards[6]).focus();
 };
 reset.onclick = () => {
+  goal.value = "";
   category = "Todos";
   search.value = "";
   filter();
@@ -137,6 +167,7 @@ navigate(showroom, (step) => {
   const segment = document.createElement("span");
   segment.textContent = " / " + card.dataset.category;
   label.replaceChildren(title, segment);
+  tween(label, [{ opacity: 0.3 }, { opacity: 1 }], 200);
   const img = $(".laptop img", showroom);
   img.src = imageOf(card);
   img.alt = "Site de " + title;
@@ -179,7 +210,7 @@ function renderPreview() {
       { opacity: 0.1, scale: ".93" },
       { opacity: 1, scale: "1" },
     ],
-    380,
+    240,
   );
 }
 screenImage.addEventListener("load", () => {
@@ -270,12 +301,14 @@ function recommend() {
   );
   fields.referencia.value = old;
 }
-function brief(card) {
+function brief(card, fast = false) {
   if (viewer.open) viewer.close();
   if (card) fields.ramo.value = card.dataset.category;
   recommend();
   fields.referencia.value = card ? titleOf(card) : "";
+  mode(fast);
   budget.showModal();
+  budget.scrollTop = 0;
 }
 cards.forEach((card) => {
   $(".shot", card).onclick = () => preview(card, matches);
@@ -285,28 +318,40 @@ all(".brief").forEach(
   (btn) =>
     (btn.onclick = () => {
       if (btn.dataset.plan) fields.plano.value = btn.dataset.plan;
-      brief();
+      brief(null, !btn.dataset.plan);
     }),
 );
 form.oninput = (e) => {
   if (["ramo", "objetivo", "recurso", "estilo"].includes(e.target.name))
     recommend();
   fields.ramo.setCustomValidity("");
+  updateMessage();
 };
-form.onsubmit = (e) => {
-  e.preventDefault();
+let quickMode = false;
+function mode(fast) {
+  quickMode = fast;
+  $("#quick").setAttribute("aria-pressed", fast);
+  $("#full").setAttribute("aria-pressed", !fast);
+  $("#custom").hidden = fast;
+  fields.nome.required = fields.empresa.required = !fast;
+  fields.tipo.required = fast;
+  updateMessage();
+}
+$("#quick").onclick = () => mode(true);
+$("#full").onclick = () => mode(false);
+function message() {
   const data = new FormData(form);
-  if (!data.get("ramo").trim()) {
-    fields.ramo.setCustomValidity("Informe seu ramo de atuação.");
-    fields.ramo.reportValidity();
-    return;
-  }
+  const base = ["Olá, Gustavo! Gostaria de solicitar um orçamento."];
+  if (fields.tipo.value) base.push("Formato: " + fields.tipo.value);
+  if (fields.ramo.value.trim())
+    base.push("Segmento: " + fields.ramo.value.trim());
+  if (quickMode) return base;
   const lines = [
-    "Olá, Gustavo! Gostaria de conversar sobre um site para o meu negócio e receber uma proposta.",
+    ...base,
     "Nome: " + data.get("nome").trim(),
     "Empresa: " + data.get("empresa").trim(),
     "Plano: " + data.get("plano"),
-    "Segmento: " + data.get("ramo").trim(),
+
     "Objetivo: " + data.get("objetivo"),
     "Estilo: " + data.get("estilo"),
   ];
@@ -317,6 +362,37 @@ form.onsubmit = (e) => {
     lines.push("Recursos: " + data.getAll("recurso").join(", "));
   if (data.get("referencia"))
     lines.push("Referência: " + data.get("referencia"));
+  return lines.filter((line) => !line.endsWith(": "));
+}
+function updateMessage() {
+  const box = $("#message"),
+    old = Array.from(box.children, (n) => n.textContent);
+  box.replaceChildren(
+    ...message().map((line) => {
+      const row = document.createElement("div");
+      row.textContent = line;
+      if (!old.includes(line))
+        tween(
+          row,
+          [
+            { opacity: 0.5, transform: "translateY(6px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          160,
+        );
+      return row;
+    }),
+  );
+}
+form.onsubmit = (e) => {
+  e.preventDefault();
+  const data = new FormData(form);
+  if (!data.get("ramo").trim()) {
+    fields.ramo.setCustomValidity("Informe seu ramo de atuação.");
+    fields.ramo.reportValidity();
+    return;
+  }
+  const lines = message();
   window.open(
     "https://wa.me/5551995118200?text=" + encodeURIComponent(lines.join("\n")),
     "_blank",
@@ -341,3 +417,35 @@ window.addEventListener("scroll", onScroll, { passive: true });
 window.addEventListener("resize", onScroll);
 new ResizeObserver(onScroll).observe(body);
 onScroll();
+
+for (const img of all(".shot img,.phone-tour img,.laptop img")) {
+  function fallback() {
+    if (img.dataset.retry === img.src) {
+      img.style.visibility = "hidden";
+      img.parentElement.dataset.placeholder = img.alt;
+      return;
+    }
+    img.src = img.src
+      .replace("/live/", "/devices/")
+      .replace("/tours/", "/devices/")
+      .replace(/(-mobile)?\.webp$/, "-768.webp");
+    img.dataset.retry = img.src;
+  }
+  img.addEventListener("error", fallback);
+  img.addEventListener("load", () => {
+    img.style.visibility = "";
+    delete img.parentElement.dataset.placeholder;
+  });
+  if (img.complete && !img.naturalWidth) fallback();
+}
+const stages = all("#como-funciona li");
+function progress() {
+  for (const step of stages) {
+    const rect = step.getBoundingClientRect(),
+      pct = (innerHeight * 0.6 - rect.top) / rect.height;
+    step.style.setProperty("--fill", Math.min(1, Math.max(0, pct)));
+    step.classList.toggle("current", pct >= 0 && pct < 1);
+  }
+}
+window.addEventListener("scroll", progress, { passive: true });
+progress();

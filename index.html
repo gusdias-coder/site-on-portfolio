@@ -110,6 +110,10 @@
                   <path d="M12 3v18m-7-7 7 7 7-7" /></svg></a
               ><a class="price-link" href="#planos">Planos e preços</a>
             </div>
+            <small class="direct"
+              >Você fala direto comigo, Gustavo Dias, designer e
+              desenvolvedor.</small
+            >
           </div>
           <div class="showroom">
             <a class="devices-link" href="projetos/aliane-nail-atelier/">
@@ -145,7 +149,14 @@
           <h2>Projetos</h2>
           <div class="tools">
             <select class="filters" aria-label="Filtrar por segmento">
-              <option value="Todos">Todos os segmentos</option>
+              <option value="Todos">Todos os segmentos</option></select
+            ><select id="goal" aria-label="Filtrar por objetivo">
+              <option value="">Todos os objetivos</option>
+              <option value="brand">Apresentar a marca</option>
+              <option value="order">Receber pedidos</option>
+              <option value="book">Agendar horários</option>
+              <option value="b2b">Catálogo B2B</option>
+              <option value="quote">Receber orçamentos</option>
             </select>
             <label
               ><svg class="icon search" aria-hidden="true" viewBox="0 0 24 24">
@@ -174,7 +185,11 @@
           ><button id="reset" hidden>Limpar filtros</button>
         </div>
         <div class="project-grid">
-          <article class="project-card" data-category="Estética automotiva">
+          <article
+            class="project-card"
+            data-goal="quote"
+            data-category="Estética automotiva"
+          >
             <button
               class="shot"
               aria-label="Prévia de NÍTIDO em quatro dispositivos"
@@ -197,7 +212,9 @@
             <div class="meta">
               Estética automotiva <span>Demonstração</span>
             </div>
-            <h3><a href="projetos/nitido-estetica-automotiva/">NÍTIDO</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/nitido-estetica-automotiva/">NÍTIDO</a>
+            </h3>
             <p>
               Um simulador permite escolher as peças do carro e comparar
               acabamentos antes de pedir uma cotação.
@@ -223,7 +240,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Confeitaria">
+          <article
+            class="project-card"
+            data-goal="quote"
+            data-category="Confeitaria"
+          >
             <button
               class="shot"
               aria-label="Prévia de Thais Lacreta Cakes em quatro dispositivos"
@@ -244,7 +265,7 @@
               ></span>
             </button>
             <div class="meta">Confeitaria <span>Demonstração</span></div>
-            <h3>
+            <h3 title="Ver estudo de caso">
               <a href="projetos/thais-lacreta-cakes/">Thais Lacreta Cakes</a>
             </h3>
             <p>
@@ -272,7 +293,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Alimentação">
+          <article
+            class="project-card"
+            data-goal="order"
+            data-category="Alimentação"
+          >
             <button
               class="shot"
               aria-label="Prévia de Mesa Pizza Bar em quatro dispositivos"
@@ -293,7 +318,9 @@
               ></span>
             </button>
             <div class="meta">Alimentação <span>Demonstração</span></div>
-            <h3><a href="projetos/mesa-pizza-bar/">Mesa Pizza Bar</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/mesa-pizza-bar/">Mesa Pizza Bar</a>
+            </h3>
             <p>
               Um cardápio com fotos, ingredientes e preços ajuda a montar o
               pedido antes do atendimento.
@@ -319,7 +346,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Alimentação">
+          <article
+            class="project-card"
+            data-goal="order"
+            data-category="Alimentação"
+          >
             <button
               class="shot"
               aria-label="Prévia de Donuts Lovers em quatro dispositivos"
@@ -340,7 +371,9 @@
               ></span>
             </button>
             <div class="meta">Alimentação <span>Conceito</span></div>
-            <h3><a href="projetos/donuts-lovers/">Donuts Lovers</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/donuts-lovers/">Donuts Lovers</a>
+            </h3>
             <p>
               Um cardápio digital que dá destaque aos doces e facilita pedidos
               personalizados pelo WhatsApp, sem depender de longas trocas de
@@ -367,7 +400,7 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Beleza">
+          <article class="project-card" data-goal="book" data-category="Beleza">
             <button
               class="shot"
               aria-label="Prévia de Aliane Nail Designer em quatro dispositivos"
@@ -387,8 +420,8 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Beleza <span>Exemplo</span></div>
-            <h3>
+            <div class="meta">Beleza <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
               <a href="projetos/aliane-nail-atelier/">Aliane Nail Designer</a>
             </h3>
             <p>
@@ -416,7 +449,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Fitness">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Fitness"
+          >
             <button
               class="shot"
               aria-label="Prévia de Coach Max em quatro dispositivos"
@@ -436,8 +473,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Fitness <span>Exemplo</span></div>
-            <h3><a href="projetos/coach-max/">Coach Max</a></h3>
+            <div class="meta">Fitness <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/coach-max/">Coach Max</a>
+            </h3>
             <p>
               Uma landing page que explica as modalidades de treino e ajuda
               interessados a escolher o acompanhamento ideal pelo WhatsApp.
@@ -454,7 +493,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Alimentação">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Alimentação"
+          >
             <button
               class="shot"
               aria-label="Prévia de Torra Nobre em quatro dispositivos"
@@ -475,7 +518,9 @@
               ></span>
             </button>
             <div class="meta">Alimentação <span>Conceito</span></div>
-            <h3><a href="projetos/torra-nobre/">Torra Nobre</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/torra-nobre/">Torra Nobre</a>
+            </h3>
             <p>
               Um conceito de site para valorizar a identidade de uma marca de
               café, da origem dos grãos à experiência de degustação.
@@ -492,7 +537,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Agências">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Agências"
+          >
             <button
               class="shot"
               aria-label="Prévia de Aduna em quatro dispositivos"
@@ -512,8 +561,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Agências <span>Exemplo</span></div>
-            <h3><a href="projetos/aduna/">Aduna</a></h3>
+            <div class="meta">Agências <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/aduna/">Aduna</a>
+            </h3>
             <p>
               Um site pensado para comunicar o posicionamento de uma agência,
               apresentar suas soluções e abrir conversas comerciais.
@@ -530,7 +581,7 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Moda">
+          <article class="project-card" data-goal="brand" data-category="Moda">
             <button
               class="shot"
               aria-label="Prévia de Kyma em quatro dispositivos"
@@ -551,7 +602,9 @@
               ></span>
             </button>
             <div class="meta">Moda <span>Conceito</span></div>
-            <h3><a href="projetos/kyma/">Kyma</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/kyma/">Kyma</a>
+            </h3>
             <p>
               Uma loja-conceito que traduz a identidade de uma marca de moda em
               coleções, catálogo e navegação de produtos, sem compras reais.
@@ -568,7 +621,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Veterinária">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Veterinária"
+          >
             <button
               class="shot"
               aria-label="Prévia de Clínica CB em quatro dispositivos"
@@ -589,7 +646,9 @@
               ></span>
             </button>
             <div class="meta">Veterinária <span>Demonstração</span></div>
-            <h3><a href="projetos/clinica-cb/">Clínica CB</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/clinica-cb/">Clínica CB</a>
+            </h3>
             <p>
               Um site institucional que apresenta a clínica e facilita o acesso
               a serviços, horários e contato, ajudando tutores a planejar a
@@ -607,7 +666,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Beleza">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Beleza"
+          >
             <button
               class="shot"
               aria-label="Prévia de Cooper NYC em quatro dispositivos"
@@ -627,8 +690,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Beleza <span>Exemplo</span></div>
-            <h3><a href="projetos/cooper-nyc/">Cooper NYC</a></h3>
+            <div class="meta">Beleza <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/cooper-nyc/">Cooper NYC</a>
+            </h3>
             <p>
               Uma presença digital que traduz o estilo do salão, valoriza cortes
               e colorações e orienta a próxima visita.
@@ -645,7 +710,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Comércio">
+          <article
+            class="project-card"
+            data-goal="b2b"
+            data-category="Comércio"
+          >
             <button
               class="shot"
               aria-label="Prévia de Alfawali em quatro dispositivos"
@@ -666,7 +735,9 @@
               ></span>
             </button>
             <div class="meta">Comércio <span>Demonstração</span></div>
-            <h3><a href="projetos/alfawali/">Alfawali</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/alfawali/">Alfawali</a>
+            </h3>
             <p>
               Um catálogo B2B que organiza produtos de limpeza e higiene e
               facilita a montagem de solicitações de cotação.
@@ -683,7 +754,7 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Beleza">
+          <article class="project-card" data-goal="book" data-category="Beleza">
             <button
               class="shot"
               aria-label="Prévia de Barbearia Rafael Toledo em quatro dispositivos"
@@ -703,8 +774,8 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Beleza <span>Exemplo</span></div>
-            <h3>
+            <div class="meta">Beleza <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
               <a href="projetos/barbearia-rafael-toledo/"
                 >Barbearia Rafael Toledo</a
               >
@@ -725,7 +796,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Fitness">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Fitness"
+          >
             <button
               class="shot"
               aria-label="Prévia de Fly Academia em quatro dispositivos"
@@ -745,8 +820,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Fitness <span>Exemplo</span></div>
-            <h3><a href="projetos/fly-academia/">Fly Academia</a></h3>
+            <div class="meta">Fitness <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/fly-academia/">Fly Academia</a>
+            </h3>
             <p>
               Uma página que facilita a escolha de aulas e planos, ajudando
               interessados a encontrar a modalidade ideal para sua rotina.
@@ -763,7 +840,7 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Moda">
+          <article class="project-card" data-goal="brand" data-category="Moda">
             <button
               class="shot"
               aria-label="Prévia de Brechó da Sassá em quatro dispositivos"
@@ -783,8 +860,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Moda <span>Exemplo</span></div>
-            <h3><a href="projetos/brecho-da-sassa/">Brechó da Sassá</a></h3>
+            <div class="meta">Moda <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/brecho-da-sassa/">Brechó da Sassá</a>
+            </h3>
             <p>
               Uma vitrine digital que valoriza a curadoria do brechó e facilita
               a descoberta de peças e consultas de disponibilidade.
@@ -801,7 +880,7 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Beleza">
+          <article class="project-card" data-goal="book" data-category="Beleza">
             <button
               class="shot"
               aria-label="Prévia de Casa MZX em quatro dispositivos"
@@ -821,8 +900,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Beleza <span>Exemplo</span></div>
-            <h3><a href="projetos/casa-mzx/">Casa MZX</a></h3>
+            <div class="meta">Beleza <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/casa-mzx/">Casa MZX</a>
+            </h3>
             <p>
               Uma página que valoriza os tratamentos capilares do salão e
               organiza a solicitação de horário pelo WhatsApp.
@@ -839,7 +920,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Veterinária">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Veterinária"
+          >
             <button
               class="shot"
               aria-label="Prévia de Mais Bichos em quatro dispositivos"
@@ -860,7 +945,9 @@
               ></span>
             </button>
             <div class="meta">Veterinária <span>Demonstração</span></div>
-            <h3><a href="projetos/mais-bichos/">Mais Bichos</a></h3>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/mais-bichos/">Mais Bichos</a>
+            </h3>
             <p>
               Uma presença digital que reúne serviços, exames e localização para
               orientar tutores na busca por atendimento veterinário.
@@ -877,7 +964,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Beleza">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Beleza"
+          >
             <button
               class="shot"
               aria-label="Prévia de Kako Bach em quatro dispositivos"
@@ -897,8 +988,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Beleza <span>Exemplo</span></div>
-            <h3><a href="projetos/kako-bach/">Kako Bach</a></h3>
+            <div class="meta">Beleza <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/kako-bach/">Kako Bach</a>
+            </h3>
             <p>
               Um portfólio digital que valoriza cortes, mechas e alongamentos e
               ajuda interessados a decidir o próximo serviço.
@@ -915,7 +1008,11 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Beleza">
+          <article
+            class="project-card"
+            data-goal="brand"
+            data-category="Beleza"
+          >
             <button
               class="shot"
               aria-label="Prévia de Studio J&amp;L em quatro dispositivos"
@@ -935,8 +1032,10 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Beleza <span>Exemplo</span></div>
-            <h3><a href="projetos/studio-jl/">Studio J&amp;L</a></h3>
+            <div class="meta">Beleza <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
+              <a href="projetos/studio-jl/">Studio J&amp;L</a>
+            </h3>
             <p>
               Uma apresentação profissional dos serviços de cabelo, unhas e
               maquiagem, com informações para orientar o primeiro contato.
@@ -953,7 +1052,7 @@
               ></a>
             </div>
           </article>
-          <article class="project-card" data-category="Beleza">
+          <article class="project-card" data-goal="book" data-category="Beleza">
             <button
               class="shot"
               aria-label="Prévia de Studio JL Beauty &amp; Co. em quatro dispositivos"
@@ -973,8 +1072,8 @@
                   <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg
               ></span>
             </button>
-            <div class="meta">Beleza <span>Exemplo</span></div>
-            <h3>
+            <div class="meta">Beleza <span>Demonstração</span></div>
+            <h3 title="Ver estudo de caso">
               <a href="projetos/studio-jl-beauty/"
                 >Studio JL Beauty &amp; Co.</a
               >
@@ -1002,6 +1101,17 @@
         <div class="wrap split block" id="servicos">
           <div>
             <h2>Serviços</h2>
+            <button
+              class="phone-tour"
+              data-example="Donuts Lovers"
+              aria-label="Explorar cardápio Donuts Lovers"
+            >
+              <img
+                loading="lazy"
+                src="img/tours/gusdias-coder-donuts-lovers-site-mobile.webp"
+                alt="Cardápio no celular"
+              />
+            </button>
           </div>
           <div>
             <details>
@@ -1113,6 +1223,58 @@
             </details>
           </div>
         </div>
+      </section>
+      <section class="wrap block guide">
+        <h2>Como chega um pedido?</h2>
+        <div class="duo">
+          <div>
+            <h3>Pelo direct</h3>
+            <p>“Oi, queria encomendar doces.”</p>
+            <p>
+              Você pergunta quais sabores, quantas unidades e quando a pessoa
+              quer retirar.
+            </p>
+          </div>
+          <div>
+            <h3>Com o cardápio do site</h3>
+            <p>
+              “Quero 12 donuts de chocolate e 6 de morango para retirar sábado
+              às 15h.”
+            </p>
+            <p>
+              As escolhas chegam juntas no WhatsApp. Você confirma o horário e o
+              valor.
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>O que cada formato inclui?<span></span></summary>
+          <div class="formats-list">
+            <div>
+              <h3>Landing page</h3>
+              <p>
+                Uma oferta, seus benefícios e um botão para pedir uma proposta.
+              </p>
+            </div>
+            <div>
+              <h3>Site institucional</h3>
+              <p>Empresa, serviços, galeria, localização e contato.</p>
+            </div>
+            <div>
+              <h3>Catálogo ou cardápio</h3>
+              <p>
+                Categorias, produtos e seleção de itens para enviar pelo
+                WhatsApp.
+              </p>
+            </div>
+          </div>
+          <p>
+            Para cada formato, avalio o conteúdo e as integrações antes de
+            estimar o prazo. A proposta indica as datas, as rodadas de revisão
+            do layout e do site pronto e o suporte após a entrega. A manutenção
+            mensal é cobrada à parte.
+          </p>
+        </details>
       </section>
       <section class="wrap block" id="planos">
         <h2>Planos e preços</h2>
@@ -1476,8 +1638,7 @@
         <img alt="" draggable="false" />
         <p class="preview-loading" role="status" hidden>Carregando prévia…</p>
         <p class="preview-error" hidden>
-          Não foi possível carregar a imagem. Use “Visitar site” para abrir o
-          projeto.
+          Explore o projeto completo em “Visitar site”.
         </p>
       </div>
       <div class="viewer-bar">
@@ -1508,38 +1669,21 @@
           </svg>
         </button>
       </div>
+      <div class="modes">
+        <button id="quick">Orçamento rápido</button
+        ><button id="full">Personalizar detalhes</button>
+      </div>
       <form>
-        <div class="fields">
-          <label
-            >Nome<input
-              required
-              pattern=".*\S.*"
-              name="nome"
-              autocomplete="name"
-              maxlength="70"
-          /></label>
-          <label
-            >Empresa<input
-              required
-              pattern=".*\S.*"
-              name="empresa"
-              autocomplete="organization"
-              maxlength="90"
-          /></label>
-        </div>
         <label
-          >Instagram ou site atual (opcional)<input name="site" maxlength="150"
-        /></label>
-        <label
-          >Plano de interesse<select name="plano">
+          >Tipo de site<select name="tipo">
             <option>Preciso de orientação</option>
-            <option>Essencial</option>
-            <option>Profissional</option>
-            <option>Premium</option>
-            <option>Projeto especial</option>
+            <option>Landing page</option>
+            <option>Site institucional</option>
+            <option>Catálogo digital</option>
+            <option>Cardápio digital</option>
+            <option>Agendamento</option>
           </select></label
-        >
-        <label
+        ><label
           >Segmento<input
             required
             maxlength="72"
@@ -1547,86 +1691,124 @@
             placeholder="Ex.: salão, loja, restaurante"
             list="segments" /></label
         ><datalist id="segments"></datalist>
-        <label
-          >O que você quer alcançar?<select name="objetivo">
-            <option>Apresentar minha empresa</option>
-            <option>Receber pedidos</option>
-            <option>Agendar horários</option>
-            <option>Receber solicitações de orçamento</option>
-          </select></label
-        >
-        <div class="fields">
+        <div id="custom">
+          <div class="fields">
+            <label
+              >Nome<input
+                required
+                pattern=".*\S.*"
+                name="nome"
+                autocomplete="name"
+                maxlength="70"
+            /></label>
+            <label
+              >Empresa<input
+                required
+                pattern=".*\S.*"
+                name="empresa"
+                autocomplete="organization"
+                maxlength="90"
+            /></label>
+          </div>
           <label
-            >Estilo preferido<select name="estilo">
-              <option>Minimalista</option>
-              <option>Elegante</option>
-              <option>Divertido</option>
-              <option>Esportivo</option>
-              <option>Tecnológico</option>
+            >Instagram ou site atual (opcional)<input
+              name="site"
+              maxlength="150"
+          /></label>
+          <label
+            >Plano de interesse<select name="plano">
+              <option>Preciso de orientação</option>
+              <option>Essencial</option>
+              <option>Profissional</option>
+              <option>Premium</option>
+              <option>Projeto especial</option>
+            </select></label
+          >
+
+          <label
+            >O que você quer alcançar?<select name="objetivo">
+              <option>Apresentar minha empresa</option>
+              <option>Receber pedidos</option>
+              <option>Agendar horários</option>
+              <option>Receber solicitações de orçamento</option>
+            </select></label
+          >
+          <div class="fields">
+            <label
+              >Estilo preferido<select name="estilo">
+                <option>Minimalista</option>
+                <option>Elegante</option>
+                <option>Divertido</option>
+                <option>Esportivo</option>
+                <option>Tecnológico</option>
+              </select></label
+            >
+            <label
+              >Cores da marca (opcional)<input
+                name="cores"
+                placeholder="Ex.: azul e branco"
+                maxlength="70"
+            /></label>
+          </div>
+          <fieldset>
+            <legend>O que gostaria de incluir?</legend>
+            <label
+              ><input
+                type="checkbox"
+                name="recurso"
+                value="Galeria"
+              />Galeria</label
+            ><label
+              ><input
+                type="checkbox"
+                name="recurso"
+                value="Cardápio"
+              />Cardápio</label
+            ><label
+              ><input
+                type="checkbox"
+                name="recurso"
+                value="Catálogo"
+              />Catálogo</label
+            ><label
+              ><input
+                type="checkbox"
+                name="recurso"
+                value="Agendamento"
+              />Agendamento</label
+            ><label
+              ><input
+                type="checkbox"
+                name="recurso"
+                value="WhatsApp"
+              />WhatsApp</label
+            ><label
+              ><input
+                type="checkbox"
+                name="recurso"
+                value="Animações"
+              />Animações</label
+            >
+          </fieldset>
+          <label
+            >Algum projeto te inspirou?<select name="referencia">
+              <option value="">Ainda não escolhi</option>
             </select></label
           >
           <label
-            >Cores da marca (opcional)<input
-              name="cores"
-              placeholder="Ex.: azul e branco"
-              maxlength="70"
-          /></label>
+            >Informações adicionais (opcional)<textarea
+              name="obs"
+              rows="3"
+              maxlength="500"
+            ></textarea>
+          </label>
         </div>
-        <fieldset>
-          <legend>O que gostaria de incluir?</legend>
-          <label
-            ><input
-              type="checkbox"
-              name="recurso"
-              value="Galeria"
-            />Galeria</label
-          ><label
-            ><input
-              type="checkbox"
-              name="recurso"
-              value="Cardápio"
-            />Cardápio</label
-          ><label
-            ><input
-              type="checkbox"
-              name="recurso"
-              value="Catálogo"
-            />Catálogo</label
-          ><label
-            ><input
-              type="checkbox"
-              name="recurso"
-              value="Agendamento"
-            />Agendamento</label
-          ><label
-            ><input
-              type="checkbox"
-              name="recurso"
-              value="WhatsApp"
-            />WhatsApp</label
-          ><label
-            ><input
-              type="checkbox"
-              name="recurso"
-              value="Animações"
-            />Animações</label
-          >
-        </fieldset>
-        <label
-          >Algum projeto te inspirou?<select name="referencia">
-            <option value="">Ainda não escolhi</option>
-          </select></label
-        >
-        <label
-          >Informações adicionais (opcional)<textarea
-            name="obs"
-            rows="3"
-            maxlength="500"
-          ></textarea>
-        </label>
+        <div class="message">
+          <b>Prévia do WhatsApp</b>
+          <div id="message"></div>
+        </div>
         <p>
-          As respostas montam uma mensagem para o WhatsApp. Você pode revisá-la
-          antes de enviar. O site não armazena essas respostas.
+          Você confirma o envio no WhatsApp. O site não salva suas respostas.
         </p>
         <button class="pill primary">
           Continuar no WhatsApp

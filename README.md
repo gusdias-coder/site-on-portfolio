@@ -29,10 +29,14 @@ A curadoria conserva os outros quinze exemplos com seus endereços originais. Pa
 - Capturas de desktop em `img/live/` usam viewport original de 1360 ou 1440 px. Em `img/devices/`, use o mesmo nome-base seguido de -1200, -768 e -390.
 - Ao adicionar um projeto, atualizar o artigo, o estudo individual, as capturas e o sitemap. Preservar as maiúsculas das URLs externas. O endereço histórico de Aliane continua em `projetos/aliane-nail-atelier/`.
 
+## Orçamento e galeria
+
+O cabeçalho abre o orçamento rápido. Os planos e o visualizador abrem o formulário completo. Os dois modos compartilham tipo e segmento. A prévia e o link do WhatsApp usam a mesma função, sem enviar automaticamente. Os filtros combinam segmento, objetivo principal (atributo data-goal) e busca. Cada estudo inclui o recurso principal. Conceitos e demonstrações não representam contratos. A prévia móvel de Serviços usa a captura longa de Donuts Lovers em img/tours.
+
 ## Verificações
 
 - Chromium em 320, 390, 768 e 1440 px, com conferência adicional em 1024 px. Menu móvel, troca de projeto, busca sem acentos, expansão para vinte projetos, quatro dispositivos no diálogo, Escape, tema e plano pré-selecionado. O teste interceptou a URL do WhatsApp e conferiu a codificação dos campos.
 - Revisão visual da abertura, serviços, galeria, destaques, preços, formulário e página de projeto. As vinte páginas individuais abriram em 320 e 1440 px sem exceder o viewport. Sem erros de console nos fluxos locais verificados.
-- Validação de 330 referências internas, vinte conjuntos de capturas, URL canônica, título principal, descrição e sitemap nas 21 páginas indexáveis. Todos os scripts passaram em `node --check`. As vinte URLs de demonstração responderam HTTP 200.
+- Validação de 331 referências internas, vinte conjuntos de capturas, URL canônica, título principal, descrição e sitemap nas 21 páginas indexáveis. Todos os scripts passaram em `node --check`. As vinte URLs de demonstração responderam HTTP 200.
 - axe-core na página inicial em 320 e 1440 px com movimento reduzido e tema padrão, sem violações detectadas após os ajustes dos nomes acessíveis. No tema escuro, a página e o formulário aberto também passaram em 390 px. Os nove acionadores de exemplos abriram o projeto correto. Isso não substitui uma auditoria manual com tecnologias assistivas.
 - Cerca de 466 kB e 751 kB transferidos em recursos na abertura local nas amostras de 390 e 1440 px, respectivamente. Medição via Resource Timing em servidor local, sem contar o documento principal. Rede, cache e compressão em produção variam. Ainda não há medidas de campo, teste físico em Safari/iOS ou validação de conversão.
