@@ -66,3 +66,7 @@ A identidade cromática, fontes e animações do commit f4bdcbd foram recuperada
 - Os arquivos CSS e JS passaram a usar a mesma versão na URL para evitar a combinação de scripts antigos com o HTML multipágina.
 - CSS de animação original preservado integralmente; WebGL real validado com contagem de frames e poses em desktop e mobile. A troca de destaques avançou automaticamente, as capturas rolantes carregaram nos dois dispositivos e os loops de galeria, etapas e retrato animaram.
 - O site continua a respeitar a preferência do dispositivo por reduzir movimento. Sem WebGL, mantém o pôster animado original.
+
+### Preferências de movimento
+
+O site respeita o sistema até o visitante escolher uma preferência própria. O aviso **Ativar animações** aparece quando há redução de movimento; a opção é guardada apenas para o portfólio, sem modificar o dispositivo. O link `?motion=on` ativa, `?motion=off` reduz, e `?motion=system` restaura a configuração original. Os controles no rodapé permitem alternar.

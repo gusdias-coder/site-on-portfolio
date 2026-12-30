@@ -1,7 +1,7 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const body = document.body;
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const reduced = window.siteonMotion || matchMedia("(prefers-reduced-motion: reduce)");
 function tween(el, frames, duration = 550, delay = 0) {
   if (el?.animate && !reduced.matches)
     el.animate(frames, {
