@@ -1435,12 +1435,12 @@ form p {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root:not([data-motion="full"]) {
     scroll-behavior: auto;
   }
-  body:not(.moving) *,
-  body:not(.moving) *::before,
-  body:not(.moving) *::after {
+  :root:not([data-motion="full"]) body:not(.moving) *,
+  :root:not([data-motion="full"]) body:not(.moving) *::before,
+  :root:not([data-motion="full"]) body:not(.moving) *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -1611,4 +1611,34 @@ footer .wordmark {
     min-height: 34px;
     padding-block: 5px;
   }
+}
+
+/* A site-only override is available without changing system accessibility settings. */
+.motion-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 14px;
+  color: var(--sub);
+  font-size: 13px;
+  max-width: 42ch;
+}
+.motion-notice a,
+.motion-settings a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.motion-notice a { color: #9eb5ff; }
+.motion-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+  color: #fff;
+  font-size: 12px;
 }

@@ -1,16 +1,74 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const body = document.body;
+// Keep the visitor's explicit, site-only preference across releases and reloads.
+// Without a choice, respect the accessibility preference of the device.
 const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
+const motionKey = "siteon-portfolio-motion-v1";
+const motionURL = new URL(location.href);
+let motionPreference = "system";
+try {
+  const saved = localStorage.getItem(motionKey);
+  if (saved === "on" || saved === "off") motionPreference = saved;
+} catch {}
+const requestedMotion = motionURL.searchParams.get("motion");
+if (["on", "off", "system"].includes(requestedMotion)) {
+  motionPreference = requestedMotion;
+  try {
+    if (motionPreference === "system") localStorage.removeItem(motionKey);
+    else localStorage.setItem(motionKey, motionPreference);
+  } catch {}
+  // The query is an intentional choice, not a permanent cache-busting URL.
+  motionURL.searchParams.delete("motion");
+  try { history.replaceState(null, "", motionURL); } catch {}
+}
+const reducedMotion = () =>
+  motionPreference === "off" ||
+  (motionPreference === "system" && prefersStill.matches);
 const paused = () => body.classList.contains("still");
+let motionNotice, motionSettings;
+function motionLink(mode, label) {
+  const link = document.createElement("a");
+  const url = new URL(location.href);
+  url.searchParams.set("motion", mode);
+  if (mode === "on") url.hash = "";
+  link.href = url.href;
+  link.textContent = label;
+  return link;
+}
+function updateMotionControls(stop) {
+  const notice = document.createElement("span");
+  notice.textContent = motionPreference === "off"
+    ? "Animações reduzidas neste site."
+    : "Seu dispositivo está configurado para reduzir movimento.";
+  motionNotice.hidden = !stop;
+  motionNotice.replaceChildren(notice, motionLink("on", "Ativar animações"));
+  const status = document.createElement("span");
+  status.textContent = "Animações: " + (stop ? "reduzidas" : "ativas");
+  motionSettings.replaceChildren(status,
+    motionLink(stop ? "on" : "off", stop ? "Ativar" : "Reduzir movimento"));
+  if (motionPreference !== "system") {
+    motionSettings.append(motionLink("system", "Usar padrão do dispositivo"));
+  }
+}
+motionNotice = document.createElement("aside");
+motionNotice.className = "motion-notice";
+motionNotice.setAttribute("aria-label", "Preferência de movimento");
+$(".copy .buttons").after(motionNotice);
+motionSettings = document.createElement("div");
+motionSettings.className = "motion-settings";
+motionSettings.setAttribute("aria-label", "Preferência de movimento");
+$("footer .wrap").append(motionSettings);
 function setMotion(stop) {
+  document.documentElement.dataset.motion = stop ? "reduce" : "full";
   body.classList.toggle("still", stop);
   body.classList.toggle("moving", !stop);
   if (stop) document.getAnimations().forEach((a) => a.cancel());
+  updateMotionControls(stop);
   document.dispatchEvent(new Event("motionchange"));
 }
-setMotion(prefersStill.matches);
-prefersStill.onchange = (e) => setMotion(e.matches);
+setMotion(reducedMotion());
+prefersStill.addEventListener("change", () => setMotion(reducedMotion()));
 function tween(el, frames, duration = 550, delay = 0) {
   if (!paused() && el.animate)
     el.animate(frames, {

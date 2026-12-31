@@ -105,10 +105,13 @@ new MutationObserver(syncPlayback).observe(body, {
 });
 new IntersectionObserver(
   ([entry]) => {
-    inView = entry.intersectionRatio >= 0.42;
+    // A tall mobile stage may never reach a fixed 42% visibility ratio.
+    const available = entry.rootBounds?.height || innerHeight;
+    inView = entry.isIntersecting && entry.intersectionRect.height >=
+      Math.min(entry.boundingClientRect.height * 0.42, available * 0.35);
     syncPlayback();
   },
-  { threshold: [0, 0.42], rootMargin: "-70px 0px 0px" },
+  { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.42], rootMargin: "-70px 0px 0px" },
 ).observe(stage);
 restartStory();
 
