@@ -15,12 +15,12 @@ vec3 surface(vec2 v){
  vec3 axis=normalize(cross(tangent,vec3(0,0,1)));
  vec3 up=cross(axis,tangent);
  float a=v.y+2.*t+.3*cos(3.*t+pose.z);
- float r=.80+.16*sin(3.*t+pose.z)+.065*cos(3.*v.y+2.*t);
+ float r=.80+.10*sin(3.*t+pose.z)+.065*cos(3.*v.y+2.*t);
  vec2 xy=rot(a)*vec2(1.,0.);
  return center+r*(axis*xy.x+up*xy.y);
 }
 vec3 turn(vec3 p){
- p.xy=rot(.43+.23*sin(pose.z*.69))*p.xy;
+ p.xy=rot(.43)*p.xy;
  p.yz=rot(pose.x)*p.yz;
  p.xz=rot(pose.y)*p.xz;
  return p;
@@ -73,7 +73,7 @@ function sculpture(canvas) {
   // Reduce fill rate on software renderers and devices with limited memory.
   const debug = gl.getExtension("WEBGL_debug_renderer_info");
   const compact =
-    navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4 ||
+    navigator.deviceMemory <= 4 ||
     (debug &&
       /swiftshader|llvmpipe/i.test(
         gl.getParameter(debug.UNMASKED_RENDERER_WEBGL),
@@ -95,8 +95,8 @@ function sculpture(canvas) {
   gl.enable(gl.DEPTH_TEST);
   const points = [],
     indices = [],
-    rows = compact ? 144 : 256,
-    cols = compact ? 48 : 80;
+    rows = compact ? 170 : 300,
+    cols = compact ? 56 : 96;
   for (let i = 0; i <= rows; i++)
     for (let j = 0; j <= cols; j++) {
       points.push((i / rows) * 2 * Math.PI, (j / cols) * 2 * Math.PI);
@@ -124,21 +124,22 @@ function sculpture(canvas) {
     visible = false,
     raf;
   const paused = () =>
-    reduced.matches || document.querySelector("dialog[open]");
+    document.body.classList.contains("still") ||
+    document.querySelector("dialog[open]");
   function draw() {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(
       pose,
-      0.21 + x + 0.32 * Math.sin(time * 0.57),
-      -0.29 + y + 0.52 * Math.sin(time * 0.46),
-      time * 1.1,
+      0.21 + x + 0.18 * Math.sin(time * 0.36),
+      -0.29 + y + 0.33 * Math.sin(time * 0.29),
+      time * 0.72,
     );
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
   }
   function animate(now) {
     if (!visible || paused() || document.hidden) return;
     raf = requestAnimationFrame(animate);
-    if (now - prev < (compact ? 65 : 15)) return;
+    if (now - prev < (compact ? 65 : 31)) return;
     time += Math.min(now - prev, 60) * 0.001;
     prev = now;
     x += (dx - x) * 0.115;
@@ -152,7 +153,7 @@ function sculpture(canvas) {
   }
   new ResizeObserver(() => {
     canvas.width = canvas.height = Math.min(
-      compact ? 380 : 1024,
+      compact ? 550 : 1280,
       Math.ceil(canvas.clientWidth * Math.min(devicePixelRatio, 1.6)),
     );
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -163,7 +164,7 @@ function sculpture(canvas) {
     refresh();
   }).observe(canvas);
   document.addEventListener("visibilitychange", refresh);
-  reduced.addEventListener("change", refresh);
+  document.addEventListener("motionchange", refresh);
   for (const dialog of document.querySelectorAll("dialog"))
     new MutationObserver(refresh).observe(dialog, {
       attributes: true,
@@ -204,27 +205,5 @@ function sculpture(canvas) {
     canvas.hidden = true;
   };
   canvas.hidden = false;
-  return true;
 }
-// The canvas starts hidden to keep the poster visible until WebGL is ready.
-// Initialize from the visible hero, never wait on the hidden canvas to intersect.
-const knot = document.querySelector("#knot");
-const knotArt = knot?.closest(".art");
-let knotStarted = false;
-function startKnot() {
-  if (!knot || !knotArt || knotStarted || reduced.matches) return;
-  // Initialization is synchronous and keeps the original poster on failure.
-  try {
-    knotStarted = Boolean(sculpture(knot));
-  } catch (error) {
-    knot.hidden = true;
-    console.warn("Site.on: using the animated sculpture poster.", error);
-  }
-}
-if (knotArt) {
-  // Start eagerly, restoring the original entrance and drag interaction.
-  startKnot();
-  reduced.addEventListener("change", () => {
-    if (!reduced.matches) startKnot();
-  });
-}
+sculpture(document.querySelector("#knot"));

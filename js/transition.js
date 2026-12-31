@@ -51,6 +51,7 @@ function liquidTransition(canvas) {
     cancelAnimationFrame(raf);
     canvas.hidden = true;
   }
+  document.addEventListener("motionchange", stop);
   canvas.onwebglcontextlost = stop;
   return (from, to) => {
     stop();
