@@ -79,7 +79,7 @@ textarea{background:transparent;border:1px solid var(--line);color:inherit;paddi
 #planos .offers p,.offers small {color:var(--sub)}
 [data-theme=light] #planos .offers article{--sub:#47506b}
 @media(max-width:1100px){.offers{grid-template-columns:1fr;max-width:650px;margin-inline:auto}.offers p{min-height:0}}
-@media(max-width:740px){.spotlight-grid,.page-tiles,.duo,.formats-list{grid-template-columns:1fr}.context-cta{flex-direction:column;align-items:flex-start}.site-pages header nav{left:-6%;right:-6%;width:auto}.site-pages .hero .buttons{gap:8px}}
+@media(max-width:740px){.spotlight-grid,.page-tiles,.duo,.formats-list{grid-template-columns:1fr}.context-cta{flex-direction:column;align-items:flex-start}.site-pages header nav{left:0;right:0;width:auto}.site-pages .hero .buttons{gap:8px}}
 html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html[data-motion="reduce"] :is(.spotlight:hover,.page-tiles a:hover,#planos .offers article:hover){transform:none}
 @media(prefers-reduced-motion:reduce){html:not([data-motion]) *,html:not([data-motion]) *::before,html:not([data-motion]) *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -136,3 +136,9 @@ form :user-invalid {outline:2px solid #df5573}
 .sleeping *, .sleeping::before,.sleeping *::after,.sleeping *::before {animation-play-state:paused!important}
 @media(max-width:360px){.site-pages .pricing-title h1{font-size:12vw;overflow-wrap:anywhere}}
 .site-pages .pricing-title h1 {max-width:min(100%,16ch)}
+
+/* Keep the controls clear of the draggable sculpture. */
+@media (min-width:741px) and (max-width:1120px) {
+  .site-pages .hero .buttons {max-width:48vw;gap:10px}
+  .site-pages .hero .buttons .pill {padding-inline:16px}
+}

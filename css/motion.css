@@ -482,12 +482,12 @@ footer {
     transform: translateY(-3px);
   }
 }
-body.suspended > :not(dialog),
-body.suspended > :not(dialog) *,
-body.suspended > :not(dialog)::after,
-body.suspended > :not(dialog)::before,
-body.suspended > :not(dialog) *::after,
-body.suspended > :not(dialog) *::before,
+body.suspended > :not(dialog, header),
+body.suspended > :not(dialog, header) *,
+body.suspended > :not(dialog, header)::after,
+body.suspended > :not(dialog, header)::before,
+body.suspended > :not(dialog, header) *::after,
+body.suspended > :not(dialog, header) *::before,
 .hold #timeline i,
 .hold #stage *,
 .hold #stage *::after,
