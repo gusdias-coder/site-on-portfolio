@@ -5,6 +5,7 @@ const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
 const paused = () => body.classList.contains("still");
 function setMotion(stop) {
   body.classList.toggle("still", stop);
+  body.classList.toggle("moving", !stop);
   if (stop) document.getAnimations().forEach((a) => a.cancel());
   document.dispatchEvent(new Event("motionchange"));
 }
@@ -74,6 +75,7 @@ function filter() {
     ? matches.length + (matches.length === 1 ? " projeto" : " projetos")
     : "Nenhum resultado. Tente outro termo.";
   reset.hidden = !filtered;
+  $("#reels").hidden = filtered || expanded;
   more.hidden = filtered || expanded || matches.length <= 6;
   more.textContent = "Ver todos os " + cards.length + " projetos";
   $("#immersive").disabled = !matches.length;
@@ -176,7 +178,7 @@ highlights.forEach((card, i) => {
   button.onclick = () => feature(i);
   tabs.append(button);
 });
-function feature(index) {
+function feature(index, automatic = false) {
   const last = current;
   current = (index + highlights.length) % highlights.length;
   if (last !== current && !paused() && location.protocol !== "file:") {
@@ -184,6 +186,7 @@ function feature(index) {
     transition?.(covers[last], covers[current]);
   }
   const card = highlights[current];
+  $(".feature").setAttribute("aria-live", automatic ? "off" : "polite");
   stage.dataset.slide = current;
   $("#number").textContent = "0" + (current + 1);
   $("#name").textContent = titleOf(card);
@@ -197,6 +200,7 @@ function feature(index) {
   all("button", tabs).forEach((btn, i) =>
     btn.setAttribute("aria-pressed", String(i === current)),
   );
+  stage.dispatchEvent(new Event("slidechange"));
   const scene = $("#scene");
   scene.replaceChildren();
   for (let i = 0; i < 12; i++) {

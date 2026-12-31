@@ -15,12 +15,12 @@ vec3 surface(vec2 v){
  vec3 axis=normalize(cross(tangent,vec3(0,0,1)));
  vec3 up=cross(axis,tangent);
  float a=v.y+2.*t+.3*cos(3.*t+pose.z);
- float r=.80+.10*sin(3.*t+pose.z)+.065*cos(3.*v.y+2.*t);
+ float r=.80+.16*sin(3.*t+pose.z)+.065*cos(3.*v.y+2.*t);
  vec2 xy=rot(a)*vec2(1.,0.);
  return center+r*(axis*xy.x+up*xy.y);
 }
 vec3 turn(vec3 p){
- p.xy=rot(.43)*p.xy;
+ p.xy=rot(.43+.23*sin(pose.z*.69))*p.xy;
  p.yz=rot(pose.x)*p.yz;
  p.xz=rot(pose.y)*p.xz;
  return p;
@@ -130,9 +130,9 @@ function sculpture(canvas) {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(
       pose,
-      0.21 + x + 0.18 * Math.sin(time * 0.36),
-      -0.29 + y + 0.33 * Math.sin(time * 0.29),
-      time * 0.72,
+      0.21 + x + 0.32 * Math.sin(time * 0.57),
+      -0.29 + y + 0.52 * Math.sin(time * 0.46),
+      time * 1.1,
     );
     gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
   }
