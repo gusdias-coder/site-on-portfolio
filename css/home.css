@@ -271,40 +271,13 @@ nav a.active:after {
   transform: translate(2px, -2px);
 }
 #menu,
-.hint,
 body:not(.open) #menu .close,
 .open #menu .menu {
   display: none;
 }
-.hero {
-  overflow: clip;
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(
-    ellipse 43% 62% at 74% 47%,
-    #14296a61,
-    transparent
-  );
-}
-.intro {
-  min-height: min(52vw, 825px);
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: clamp(54px, 5vw, 94px) 0 40px;
-}
-.copy {
-  position: relative;
-  z-index: 1;
-  pointer-events: none;
-}
-.copy > * {
-  pointer-events: auto;
-  width: fit-content;
-}
 .tag,
 .meta,
 .rail,
-.hint,
 .feature small,
 .pager,
 .results {
@@ -329,118 +302,6 @@ body:not(.open) #menu .close,
     0 0 0 5px #3051ff21,
     0 0 14px #3559ff;
   animation: pulse 3.6s infinite;
-}
-h1 {
-  font-size: min(6.52vw, 104px);
-  line-height: 1;
-  letter-spacing: -0.078em;
-}
-h1 span {
-  display: block;
-  animation: rise 0.86s cubic-bezier(0.21, 0.8, 0.18, 1) both;
-}
-h1 span:nth-child(2) {
-  animation-delay: 0.09s;
-}
-h1 span:last-child {
-  animation-delay: 0.18s;
-  color: #526fff;
-  background: linear-gradient(105deg, #365bff 5%, #658aff 60%, #9ac9ff);
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.copy p {
-  max-width: 445px;
-  font-size: clamp(16px, 1.3vw, 21px);
-  letter-spacing: -0.012em;
-  line-height: 1.62;
-  margin: 26px 0 32px;
-  color: #b9bbc7;
-}
-.art {
-  position: absolute;
-  width: 59%;
-  aspect-ratio: 1;
-  right: -7%;
-  top: 51%;
-  transform: translateY(-50%);
-  isolation: isolate;
-}
-.art img,
-.art canvas {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  touch-action: pan-y;
-  cursor: grab;
-}
-.art canvas:active {
-  cursor: grabbing;
-}
-.art:has(canvas:not([hidden])) img {
-  visibility: hidden;
-}
-.orbit {
-  position: absolute;
-  left: -5%;
-  width: 100%;
-  height: 49%;
-  top: 26%;
-  border-radius: 50%;
-  rotate: -28deg;
-  border: 1px solid #6c90ff52;
-}
-.orbit:after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -3px;
-  background: #bacfff;
-  box-shadow: 0 0 12px 4px #275bff;
-  border-radius: 50%;
-  width: 6px;
-  height: 6px;
-}
-.bead {
-  position: absolute;
-  top: 13%;
-  left: 16%;
-  width: 5.8%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 22%,
-    white,
-    #b5d9ff 7%,
-    #5776fb 18%,
-    #172ce9 32%,
-    #020932 60%,
-    #091eff 76%,
-    #bdfbff 87%
-  );
-  box-shadow:
-    inset 1px 1px 3px #abc9ff,
-    0 0 22px #1944fd40;
-  animation: float 7s ease-in-out infinite alternate;
-}
-.bead:nth-of-type(3) {
-  top: 67%;
-  left: 88%;
-  width: 9%;
-  animation-delay: -4s;
-}
-.art canvas:not([hidden]) + .hint {
-  display: flex;
-  position: absolute;
-  bottom: 4%;
-  left: 45%;
-  transform: translateX(-50%);
-  align-items: center;
-  gap: 9px;
-  color: #a1abc8;
-  font-size: 10px;
-  white-space: nowrap;
 }
 .rail {
   position: relative;
@@ -1113,20 +974,11 @@ form p {
   .wrap {
     width: 90%;
   }
-  .intro {
-    min-height: 60vw;
-  }
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .tools {
     flex-wrap: wrap;
-  }
-  .art {
-    right: -6%;
-  }
-  .copy p {
-    max-width: 40vw;
   }
   .tag {
     font-size: 11px;
@@ -1169,15 +1021,6 @@ form p {
     flex-direction: column;
     align-items: stretch;
   }
-  .intro {
-    min-height: 560px;
-  }
-  .art {
-    right: -7%;
-  }
-  .copy p {
-    max-width: 43vw;
-  }
   .feature h3 {
     font-size: 38px;
   }
@@ -1217,47 +1060,15 @@ form p {
     border: none;
     width: 29px;
   }
-  .hero {
-    background: radial-gradient(
-      ellipse 80% 38% at 50% 70%,
-      #13245a66,
-      transparent
-    );
-  }
-  .intro {
-    display: block;
-    padding: 46px 0 0;
-    min-height: auto;
-  }
-  h1 {
-    font-size: 12.35vw;
-  }
   .tag {
     margin-bottom: 18px;
     font-size: 10px;
-  }
-  .copy p {
-    max-width: 42ch;
-    margin: 20px 0 24px;
-    font-size: 16px;
   }
   .buttons .pill {
     font-size: clamp(12px, 3.3vw, 15px);
     min-height: 50px;
     padding: 0 14px;
     gap: 8px;
-  }
-  .art {
-    position: relative;
-    right: auto;
-    top: auto;
-    transform: none;
-    width: min(105%, 490px);
-    margin: 8px auto 0;
-    left: 2%;
-  }
-  .art canvas:not([hidden]) + .hint {
-    bottom: 0;
   }
   .rail {
     font-size: 9px;

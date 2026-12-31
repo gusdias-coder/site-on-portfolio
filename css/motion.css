@@ -12,43 +12,6 @@ header .wordmark {
     filter: brightness(1);
   }
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-}
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at 65% 50%, #244afa35, transparent 52%);
-  animation: light-drift 8s ease-in-out infinite alternate;
-}
-@keyframes light-drift {
-  from {
-    translate: -10% 8%;
-    opacity: 0.4;
-  }
-  to {
-    translate: 14% -6%;
-    opacity: 1;
-  }
-}
-.hero h1 span:last-child {
-  background-image: linear-gradient(
-    105deg,
-    #4869ff 5%,
-    #87b7ff 32%,
-    #e6fbff 41%,
-    #91caff 46%,
-    #496bff 64%,
-    #7399ff 94%
-  );
-  background-size: 240% 100%;
-  animation:
-    rise 0.86s 0.18s cubic-bezier(0.21, 0.8, 0.18, 1) both,
-    headline-glow 5s 1.05s ease-in-out infinite alternate;
-}
 @keyframes headline-glow {
   0%,
   15% {
@@ -57,30 +20,6 @@ header .wordmark {
   85%,
   100% {
     background-position: 100%;
-  }
-}
-.art .orbit {
-  animation: orbit-tilt 9s ease-in-out infinite alternate;
-}
-@keyframes orbit-tilt {
-  from {
-    rotate: -34deg;
-  }
-  to {
-    rotate: -15deg;
-  }
-}
-.art:not(:has(canvas:not([hidden]))) img {
-  animation: drift-knot 8s ease-in-out infinite alternate;
-}
-@keyframes drift-knot {
-  from {
-    rotate: -6deg;
-    scale: 0.95;
-  }
-  to {
-    rotate: 8deg;
-    scale: 1.02;
   }
 }
 .pill,
@@ -539,10 +478,6 @@ footer:not(.on-screen) .brief::after {
   #scene {
     mask-image: linear-gradient(transparent 20%, #0004 36%, black 54%);
   }
-  .art .bead {
-    transform: translateX(var(--lean, 0px));
-    transition: transform 0.25s;
-  }
   header .wordmark {
     transition: scale 0.35s;
     transform-origin: left;
@@ -583,3 +518,140 @@ footer:not(.on-screen) .brief::after {
 #sobre.on-screen h2:after {
   animation: story-clock 0.85s 0.38s ease-out both;
 }
+
+/* The line groups change at phone widths without duplicating the heading. */
+.hero {
+  overflow: clip;
+  position: relative;
+  isolation: isolate;
+  background: #090c17;
+  border-bottom: 1px solid var(--line);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 80% 120%, #1938a333, transparent 65%);
+  z-index: -1;
+}
+.intro {
+  min-height: min(calc(100svh - 125px), 940px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(42px, 7svh, 104px);
+}
+.intro .tag { margin-bottom: clamp(30px, 4svh, 64px); }
+#statement {
+  font-size: min(8.6vw, 136px);
+  line-height: 1;
+  letter-spacing: -.073em;
+  font-weight: 500;
+  margin-left: -.045em;
+}
+#statement span {
+  display: block;
+  white-space: nowrap;
+  clip-path: inset(-.12em -.1em -.17em);
+}
+#statement b {
+  display: inline-block;
+  font-weight: inherit;
+  animation: typeset .68s cubic-bezier(.18,.78,.2,1) backwards;
+  animation-delay: var(--beat, 0s);
+}
+#statement span:nth-child(2) { --beat: .08s; text-align: right; }
+#statement span:last-child { --beat: .16s; }
+#statement svg {
+  width: 1.52em;
+  margin-right: .33em;
+  fill: none;
+  stroke: #5577ff;
+  stroke-width: 10;
+}
+#statement em { font-style: normal; color: #6585ff; }
+.copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(36px, 6svh, 88px);
+}
+.copy p {
+  font-size: clamp(16px,1.28vw,21px);
+  line-height: 1.5;
+  color: #bec4d7;
+  max-width: 44ch;
+  letter-spacing: -.012em;
+  animation: rise .55s .22s backwards;
+}
+.copy .buttons { animation: rise .55s .29s backwards; }
+.copy .buttons:focus-within { animation: none; }
+.copy .pill { white-space: nowrap; }
+.intro .rail { margin-top: auto; padding-top: clamp(26px,5svh,70px); }
+.rail:after { content: ""; height: 1px; background: var(--line); flex: 1; margin-left: 12px; }
+#progress { transition: scale .12s linear; }
+nav a:focus-visible:after { transform: scaleX(1); }
+.pill:focus-visible, .circle:focus-visible { transform: translateY(-3px); }
+.shot:focus-visible img { transform: scale(1.04); }
+.shot:focus-visible span { background: #3456ed; }
+@keyframes typeset {
+  from { transform: translateY(126%); }
+  to { transform: translateY(0); }
+}
+@media (max-width: 960px) {
+  .copy { align-items: flex-start; flex-direction: column; }
+  .copy p { max-width: 51ch; }
+  .intro { min-height: min(80svh, 760px); }
+}
+@media (max-width: 680px) {
+  .intro { min-height: min(calc(100svh - 102px), 980px); padding-top: 40px; }
+  #statement { font-size: 13.05vw; line-height: 1.01; }
+  #statement span { display: contents; }
+  #statement b {
+    display: block;
+    clip-path: inset(-.08em -.12em -.16em);
+    animation-name: mobile-line;
+    animation-delay: var(--beat,0s);
+  }
+  #statement span:nth-child(2) b:last-child, #statement span:last-child b:first-child {
+    display: inline-block;
+    --beat: .16s;
+  }
+  #statement span:last-child b:last-child { --beat: .22s; text-align: right; }
+  #statement svg { width: .81em; margin-right: .16em; stroke-width: 14; }
+  .copy { margin-top: 30px; }
+  .copy p { font-size: 15px; }
+  .copy .buttons { gap: 8px; }
+  .copy .pill { padding: 0 12px; gap: 6px; }
+  .intro .rail { padding: 22px 0 14px; }
+}
+@media (max-width: 359px) {
+  .copy .pill { padding: 0 9px; gap: 4px; }
+  .copy .icon { width: 14px; }
+}
+@keyframes mobile-line {
+  from { clip-path: inset(0 0 100%); transform: translateY(18px); }
+}
+
+.moving #statement {
+  transform: translateY(calc(var(--exit, 0) * 24px));
+  opacity: calc(1 - var(--exit, 0) * .58);
+}
+.moving .hero::before { opacity: calc(1 - var(--exit, 0)); }
+.moving .intro .tag { translate: 0 calc(var(--exit, 0) * 15px); }
+.tag:not(.on-screen)::before,
+.hero:not(.on-screen) .mouse::after { animation-play-state: paused; }
+.lightweight .wordmark span,
+.lightweight .tag::before,
+.lightweight .brief::after,
+.lightweight .mouse::after,
+.lightweight #scene *,
+.lightweight #demo *,
+.lightweight #reels span,
+.lightweight footer,
+.lightweight #como-funciona li b,
+.lightweight .frames img { animation: none !important; }
+.lightweight .frames img:first-child { opacity: 1; }
+.open header nav { animation: rise .24s backwards; }
+#projetos { padding-top: clamp(28px, 4svh, 54px); }

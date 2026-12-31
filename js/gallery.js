@@ -4,6 +4,9 @@ const body = document.body;
 // Keep the visitor's explicit, site-only preference across releases and reloads.
 // Without a choice, respect the accessibility preference of the device.
 const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
+const lightweight = navigator.connection?.saveData || navigator.deviceMemory <= 2 ||
+  navigator.hardwareConcurrency <= 2;
+body.classList.toggle("lightweight", Boolean(lightweight));
 const motionKey = "siteon-portfolio-motion-v1";
 const motionURL = new URL(location.href);
 let motionPreference = "system";
@@ -117,7 +120,13 @@ const filters = $(".filters"),
 let category = "Todos",
   matches = cards,
   expanded = false;
-function filter() {
+function filter(animate = true) {
+  const positions = new Map();
+  if (animate && !paused()) {
+    for (const card of cards) {
+      if (!card.hidden) positions.set(card, card.getBoundingClientRect());
+    }
+  }
   const terms = normalize(search.value.trim()).split(/\s+/);
   matches = cards.filter(
     (card, i) =>
@@ -129,6 +138,21 @@ function filter() {
     const index = matches.indexOf(card);
     card.hidden = index < 0 || (!filtered && !expanded && index >= 6);
   });
+  if (positions.size) {
+    for (const card of matches) {
+      if (card.hidden) continue;
+      const before = positions.get(card);
+      const after = card.getBoundingClientRect();
+      if (after.top > innerHeight || after.bottom < 0) continue;
+      const dx = before ? before.left - after.left : 0;
+      const dy = before ? before.top - after.top : 14;
+      if (dx || dy) tween(card, [
+        { translate: Math.max(-48, Math.min(48, dx)) + "px " +
+            Math.max(-32, Math.min(32, dy)) + "px", opacity: before ? .8 : .35 },
+        { translate: "0", opacity: 1 },
+      ], 310);
+    }
+  }
   $("#count").textContent = matches.length
     ? matches.length + (matches.length === 1 ? " projeto" : " projetos")
     : "Nenhum resultado. Tente outro termo.";
@@ -150,21 +174,10 @@ for (const name of ["Todos", ...categories]) {
   button.onclick = () => {
     category = name;
     filter();
-    matches.slice(0, 6).forEach((card, i) =>
-      tween(
-        card,
-        [
-          { translate: "0 16px", opacity: 0.2 },
-          { translate: "0", opacity: 1 },
-        ],
-        330,
-        i * 35,
-      ),
-    );
   };
   filters.append(button);
 }
-search.oninput = filter;
+search.oninput = () => filter();
 more.onclick = () => {
   expanded = true;
   filter();
@@ -176,7 +189,7 @@ reset.onclick = () => {
   filter();
   search.focus();
 };
-filter();
+filter(false);
 
 // The same navigation supports mouse, touch and keyboard in both galleries.
 function navigate(root, move) {
@@ -223,11 +236,18 @@ const stage = $("#stage"),
   tabs = $("#tabs");
 let current = 0,
   transition;
-const covers = highlights.map((card) => {
-  const img = new Image();
-  img.src = imageOf(card);
-  return img;
-});
+// Reuse gallery images, preparing transitions only near the stage.
+const covers = highlights.map((card) => $("img", card));
+function prepareTransition() {
+  if (lightweight || paused() || location.protocol === "file:" || document.hidden) return;
+  for (const img of covers) img.loading = "eager";
+  transition ??= liquidTransition($("canvas", demo)) || false;
+}
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  if (window.requestIdleCallback) window.requestIdleCallback(prepareTransition);
+  else setTimeout(prepareTransition, 0);
+}).observe(stage);
 highlights.forEach((card, i) => {
   const button = document.createElement("button");
   const n = document.createElement("small");
@@ -239,9 +259,8 @@ highlights.forEach((card, i) => {
 function feature(index, automatic = false) {
   const last = current;
   current = (index + highlights.length) % highlights.length;
-  if (last !== current && !paused() && location.protocol !== "file:") {
-    transition ??= liquidTransition($("canvas", demo));
-    transition?.(covers[last], covers[current]);
+  if (last !== current && !paused() && transition) {
+    transition(covers[last], covers[current]);
   }
   const card = highlights[current];
   $(".feature").setAttribute("aria-live", automatic ? "off" : "polite");
@@ -443,12 +462,18 @@ form.onsubmit = (e) => {
   );
 };
 
+const opening = $(".hero");
 const steps = $("ol"),
   portrait = $("#sobre img"),
   progress = $("#progress");
 const navLinks = all("#nav a");
 function onScroll() {
   const height = document.documentElement.scrollHeight - innerHeight;
+  const top = opening.getBoundingClientRect();
+  if (top.bottom >= -innerHeight || paused()) {
+    const amount = paused() || lightweight ? 0 : Math.min(1, scrollY / top.height);
+    opening.style.setProperty("--exit", amount);
+  }
   progress.style.scale = (height > 0 ? scrollY / height : 0) + " 1";
   const bounds = steps.getBoundingClientRect();
   const fraction = Math.min(
@@ -458,7 +483,7 @@ function onScroll() {
   steps.style.setProperty("--pct", fraction * 100 + "%");
   const offset =
     portrait.parentElement.getBoundingClientRect().top / innerHeight;
-  portrait.style.translate = paused()
+  portrait.style.translate = paused() || lightweight
     ? "0"
     : "0 " + Math.max(-4, Math.min(4, (offset - 0.3) * 8)) + "%";
   const active =
@@ -472,28 +497,37 @@ function onScroll() {
           .pop();
   navLinks.forEach((a) => a.classList.toggle("active", a === active));
 }
-window.addEventListener("scroll", onScroll, { passive: true });
+let scrollFrame;
+window.addEventListener("scroll", () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = null;
+    onScroll();
+  });
+}, { passive: true });
 window.addEventListener("resize", onScroll);
 new ResizeObserver(onScroll).observe(body);
 document.addEventListener("motionchange", onScroll);
 onScroll();
-const reveal = new IntersectionObserver((entries) =>
-  entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return;
+const reveal = new IntersectionObserver((entries) => {
+  let order = 0;
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
     reveal.unobserve(target);
-    tween(
-      target,
-      [
-        { opacity: 0, translate: "0 24px" },
-        { opacity: 1, translate: "0" },
-      ],
-      680,
-    );
-  }),
-);
-all(".block h2,.project-card,li,details,footer .wordmark").forEach((el) =>
-  reveal.observe(el),
-);
+    if (paused() || target.matches(":focus-within")) continue;
+    const heading = target.matches("h2");
+    const card = target.matches(".project-card");
+    const delay = card ? Math.min(order++, 4) * 55 : target.matches("footer .buttons") ? 110 : 0;
+    const start = { opacity: .25, translate: "0 18px" };
+    if (!lightweight && (heading || card)) {
+      start.clipPath = heading ? "inset(0 0 90%)" : "inset(5% 3% 0 round 14px)";
+    }
+    tween(target, [start, { opacity: 1, translate: "0", clipPath: "inset(-20px)" }],
+      lightweight ? 240 : heading ? 550 : 420, delay);
+  }
+});
+all(".block h2,.project-card,li,details,#sobre p,footer h2,footer .buttons,footer .wordmark")
+  .forEach((el) => reveal.observe(el));
 
 const pointer = matchMedia("(hover:hover) and (pointer:fine)");
 for (const item of all(".shot,.primary")) {
