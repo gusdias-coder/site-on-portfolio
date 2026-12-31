@@ -16,7 +16,10 @@ function toggleMenu(open) {
   if (open === body.classList.contains("open")) return;
   body.classList.toggle("open", open);
   for (const el of all("main,footer,header .bar > :not(#nav):not(#menu),.motion-notice")) el.inert = open;
-  if (open) navLinks[0].focus({preventScroll:true});
+  if (open) {
+    navLinks[0].focus({preventScroll:true});
+    navLinks.forEach((link,i) => tween(link,[{opacity:.4,translate:"0 -6px"},{opacity:1,translate:"0"}],190,i*26));
+  }
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
 }
