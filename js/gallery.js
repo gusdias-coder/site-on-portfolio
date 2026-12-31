@@ -3,19 +3,13 @@ const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const body = document.body;
 const prefersStill = matchMedia("(prefers-reduced-motion: reduce)");
 const paused = () => body.classList.contains("still");
-const motion = $("#motion");
 function setMotion(stop) {
   body.classList.toggle("still", stop);
-  motion.setAttribute("aria-pressed", String(stop));
-  $("span", motion).textContent = stop
-    ? "Ativar animações"
-    : "Pausar animações";
   if (stop) document.getAnimations().forEach((a) => a.cancel());
   document.dispatchEvent(new Event("motionchange"));
 }
 setMotion(prefersStill.matches);
 prefersStill.onchange = (e) => setMotion(e.matches);
-motion.onclick = () => setMotion(!paused());
 function tween(el, frames, duration = 550, delay = 0) {
   if (!paused() && el.animate)
     el.animate(frames, {
