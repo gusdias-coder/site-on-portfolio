@@ -163,6 +163,7 @@
   }
   picker.onchange = () => {
     seen = true;
+    tween($(".breakdown"),[{opacity:.65,translate:"0 5px"},{opacity:1,translate:"0"}],220);
     calculate();
   };
   const observer = new IntersectionObserver(

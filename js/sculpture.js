@@ -73,7 +73,7 @@ function sculpture(canvas) {
   // Reduce fill rate on software renderers and devices with limited memory.
   const debug = gl.getExtension("WEBGL_debug_renderer_info");
   const compact =
-    navigator.deviceMemory <= 4 ||
+    navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4 ||
     (debug &&
       /swiftshader|llvmpipe/i.test(
         gl.getParameter(debug.UNMASKED_RENDERER_WEBGL),
@@ -95,8 +95,8 @@ function sculpture(canvas) {
   gl.enable(gl.DEPTH_TEST);
   const points = [],
     indices = [],
-    rows = compact ? 170 : 300,
-    cols = compact ? 56 : 96;
+    rows = compact ? 144 : 256,
+    cols = compact ? 48 : 80;
   for (let i = 0; i <= rows; i++)
     for (let j = 0; j <= cols; j++) {
       points.push((i / rows) * 2 * Math.PI, (j / cols) * 2 * Math.PI);
@@ -138,7 +138,7 @@ function sculpture(canvas) {
   function animate(now) {
     if (!visible || paused() || document.hidden) return;
     raf = requestAnimationFrame(animate);
-    if (now - prev < (compact ? 65 : 31)) return;
+    if (now - prev < (compact ? 65 : 15)) return;
     time += Math.min(now - prev, 60) * 0.001;
     prev = now;
     x += (dx - x) * 0.115;
@@ -152,7 +152,7 @@ function sculpture(canvas) {
   }
   new ResizeObserver(() => {
     canvas.width = canvas.height = Math.min(
-      compact ? 550 : 1280,
+      compact ? 380 : 1024,
       Math.ceil(canvas.clientWidth * Math.min(devicePixelRatio, 1.6)),
     );
     gl.viewport(0, 0, canvas.width, canvas.height);

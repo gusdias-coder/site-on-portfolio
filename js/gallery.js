@@ -13,7 +13,10 @@ function tween(el, frames, duration = 550, delay = 0) {
 }
 const menu = $("#menu");
 function toggleMenu(open) {
+  if (open === body.classList.contains("open")) return;
   body.classList.toggle("open", open);
+  for (const el of all("main,footer,header .bar > :not(#nav):not(#menu),.motion-notice")) el.inert = open;
+  if (open) navLinks[0].focus({preventScroll:true});
   menu.setAttribute("aria-expanded", String(open));
   menu.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
 }
@@ -22,6 +25,12 @@ document.addEventListener("click", (e) => {
   if (!menu.contains(e.target)) toggleMenu(false);
 });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Tab" && body.classList.contains("open")) {
+    const cycle = [menu, ...navLinks];
+    const index = cycle.indexOf(document.activeElement);
+    e.preventDefault();
+    cycle[(index + (e.shiftKey ? -1 : 1) + cycle.length) % cycle.length].focus();
+  }
   if (e.key === "Escape" && body.classList.contains("open")) {
     toggleMenu(false);
     menu.focus();
@@ -52,6 +61,7 @@ let category = "Todos",
   matches = cards,
   expanded = false;
 function filter() {
+  const previous = new Map(cards.filter(c=>!c.hidden).map(c=>[c,c.getBoundingClientRect()]));
   const terms = normalize(search.value.trim()).split(/\s+/);
   matches = cards.filter(
     (card, i) =>
@@ -64,6 +74,12 @@ function filter() {
     const index = matches.indexOf(card);
     card.hidden = index < 0 || (!filtered && !expanded && index >= 6);
   });
+  for (const card of matches) {
+    if (card.hidden || reduced.matches) continue;
+    const old = previous.get(card), rect = card.getBoundingClientRect();
+    const start = old ? {translate:(old.left-rect.left)+"px "+(old.top-rect.top)+"px"} : {opacity:.4};
+    tween(card,[start,{translate:"0",opacity:1}],260);
+  }
   $("#count").textContent = matches.length
     ? matches.length + (matches.length === 1 ? " projeto" : " projetos")
     : "Não encontramos esse projeto. Experimente outro nome, segmento ou recurso.";
@@ -469,6 +485,7 @@ const steps = $("#como-funciona ol"),
 const navLinks = all("#nav a");
 const mobilePortrait = matchMedia("(max-width: 740px)");
 function onScroll() {
+  document.querySelector("header").classList.toggle("compact",scrollY > 48);
   const height = document.documentElement.scrollHeight - innerHeight;
   progress.style.scale = (height > 0 ? scrollY / height : 0) + " 1";
   if (steps) {
@@ -487,7 +504,7 @@ window.addEventListener("resize", onScroll);
 new ResizeObserver(onScroll).observe(body);
 onScroll();
 const reveal = new IntersectionObserver((entries) =>
-  entries.forEach(({ target, isIntersecting }) => {
+  entries.forEach(({ target, isIntersecting }, index) => {
     if (!isIntersecting) return;
     reveal.unobserve(target);
     tween(
@@ -496,11 +513,11 @@ const reveal = new IntersectionObserver((entries) =>
         { opacity: 0, translate: "0 24px" },
         { opacity: 1, translate: "0" },
       ],
-      680,
+      440, Math.min(index, 3) * 55,
     );
   }),
 );
-all(".page-intro h1,.block h2,.project-card,.spotlight,.page-tiles a,.offers article,li,details,footer .wordmark").forEach((el) =>
+all(".page-intro h1,.block h2,.context-cta,.formats-list article,.project-card,.spotlight,.page-tiles a,.offers article,li,details,footer .wordmark").forEach((el) =>
   reveal.observe(el),
 );
 
@@ -517,3 +534,46 @@ for (const item of all(".shot,.primary")) {
     item.style.removeProperty("--y");
   };
 }
+
+const desktop = matchMedia("(min-width:1121px)");
+const activePage = navLinks.find(a => a.pathname.split("/").pop() === (location.pathname.split("/").pop() || "index.html"));
+const rail = $("#nav");
+function highlight(link = activePage) {
+  if (!desktop.matches || !link) return;
+  rail.style.setProperty("--left", link.offsetLeft + "px");
+  rail.style.setProperty("--length", link.offsetWidth + "px");
+}
+for (const link of navLinks) {
+  link.toggleAttribute("data-current",link === activePage);
+  if (link === activePage) link.setAttribute("aria-current","page");
+  else link.removeAttribute("aria-current");
+  link.onpointerenter = link.onfocus = () => highlight(link);
+}
+rail.onpointerleave = rail.onfocusout = () => highlight();
+desktop.onchange = () => toggleMenu(false);
+new ResizeObserver(() => highlight()).observe(rail);
+document.fonts.ready.then(() => highlight());
+
+for (const card of all(".spotlight,.offers article,.project-card")) {
+  card.addEventListener("pointermove", event => {
+    if (!pointer.matches || reduced.matches || event.pointerType !== "mouse") return;
+    const box = card.getBoundingClientRect();
+    const x = (event.clientX-box.left)/box.width;
+    const y = (event.clientY-box.top)/box.height;
+    card.style.setProperty("--light", x*100+"% "+y*100+"%");
+    card.style.rotate = (0.5-y)+" "+(x-0.5)+" 0 "+Math.min(2,4*Math.hypot(x-.5,y-.5))+"deg";
+  });
+  card.onpointerleave = () => card.style.rotate = "";
+}
+const strip = $(".spotlight-grid");
+strip?.addEventListener("wheel", event => {
+  if (!pointer.matches || event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+  const old = strip.scrollLeft;
+  strip.scrollLeft += event.deltaY * (event.deltaMode ? 30 : 1);
+  if (old !== strip.scrollLeft) event.preventDefault();
+}, {passive:false});
+const ambient = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle("sleeping", !entry.isIntersecting);
+});
+all(".hero,.latest,.page-tiles,.context-cta").forEach(el=>ambient.observe(el));
+document.addEventListener("visibilitychange",()=>body.classList.toggle("sleeping",document.hidden));

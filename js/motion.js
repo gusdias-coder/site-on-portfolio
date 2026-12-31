@@ -3,6 +3,14 @@ const projects = $("#projetos");
 if (stage) {
 const timeline = $("#timeline");
 let inView = false;
+const playback = $("#playback");
+let manualPause = false;
+playback.onclick = () => {
+  manualPause = !manualPause;
+  playback.textContent = manualPause ? "Retomar destaques" : "Pausar destaques";
+  focusHeld = false;
+  syncPlayback();
+};
 let touching = false;
 let hovering = false;
 let focusHeld = false;
@@ -42,7 +50,8 @@ function syncPlayback() {
     budget.open ||
     body.classList.contains("open");
   body.classList.toggle("suspended", blocked);
-  const hold = blocked || !inView || touching || hovering || focusHeld;
+  playback.hidden = reduced.matches;
+  const hold = manualPause || blocked || !inView || touching || hovering || focusHeld;
   projects.classList.toggle("hold", hold);
   if (!hold && !loaded) insertScrolls();
 }
@@ -57,7 +66,7 @@ function restartStory() {
     if (i === current) {
       const clock = document.createElement("i");
       clock.addEventListener("animationend", () => {
-        if (clock.isConnected) feature(current + 1, true);
+        if (clock.isConnected && !manualPause && !reduced.matches) feature(current + 1, true);
       });
       segment.append(clock);
     }
@@ -153,19 +162,12 @@ if (steps) all("li", steps).forEach((li, i) => li.style.setProperty("--index", i
 
 // Tilt is optional. Never ask visitors to grant motion sensor access.
 const hero = $(".hero");
-const header = $("header");
-if (!hero) {
- const compactHeader = () => header.classList.toggle("compact", window.scrollY > 64);
- window.addEventListener("scroll", compactHeader, {passive:true});
- compactHeader();
-}
 function lean(event) {
   if (event.gamma == null) return;
   const angle = Math.max(-25, Math.min(25, event.gamma));
   hero.style.setProperty("--lean", angle * 0.5 + "px");
 }
 if (hero && !reduced.matches) new IntersectionObserver(([entry]) => {
-  header.classList.toggle("compact", !entry.isIntersecting);
   if (
     !matchMedia("(pointer: coarse)").matches ||
     typeof window.DeviceOrientationEvent?.requestPermission === "function"

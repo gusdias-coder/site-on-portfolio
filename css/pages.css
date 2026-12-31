@@ -96,3 +96,43 @@ html[data-motion="reduce"] :is(.spotlight:hover,.page-tiles a:hover,#planos .off
 .motion-notice .motion-enable:hover{background:#2444d7}
 .motion-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-top:24px;font-size:13px;color:inherit}
 .motion-settings a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+
+:root { --ease-out:cubic-bezier(.2,.78,.22,1); --quick:180ms; --flow:320ms; scroll-padding-top:96px }
+@view-transition {navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--quick)}
+[data-motion=reduce]::view-transition-group(*),[data-motion=reduce]::view-transition-old(*),[data-motion=reduce]::view-transition-new(*){animation:none}
+body.open {overflow:hidden}
+.site-pages header nav {max-height:calc(100dvh - 90px);overflow-y:auto}
+@media(min-width:1121px){
+ .site-pages header #nav {position:relative;left:auto;overflow:visible}
+ #nav a::after {display:none}
+ #nav::after {content:"";position:absolute;bottom:-7px;left:0;width:var(--length);height:2px;background:var(--accent);transform:translateX(var(--left));transition:transform var(--flow) var(--ease-out),width var(--quick)}
+ .site-pages header {transition:translate var(--flow) var(--ease-out)}
+ .site-pages header.compact {translate:0 -10px;box-shadow:0 10px 36px #03103514}
+}
+.hero h1 b {display:inline-block;font-weight:inherit;animation:word-rise 540ms calc(90ms + var(--order)*65ms) var(--ease-out) backwards}
+@keyframes word-rise {from{transform:translateY(.28em);opacity:.45}}
+@supports (animation-timeline:view()){
+ [data-motion=full] .hero .art {animation:depth linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+ @keyframes depth {to{translate:0 6%}}
+}
+#playback {display:block;margin:12px 0 8px auto;min-height:44px;color:var(--accent);font:inherit;text-decoration:underline;text-underline-offset:5px}
+#playback[hidden]{display:none}
+.spotlight-grid {display:flex;overflow-x:auto;gap:20px;padding:14px 0 22px;scrollbar-color:var(--accent) var(--wash);scrollbar-width:thin}
+.spotlight-grid .spotlight {flex:0 0 min(85%,max(37%,340px))}
+:is(.spotlight,.project-card,.offers article) {transition:rotate var(--quick),box-shadow var(--flow),transform var(--flow),border-color var(--flow)}
+@media(hover:hover) and (pointer:fine){
+ [data-motion=full] :is(.spotlight,.offers article,.project-card):hover {background-image:radial-gradient(circle at var(--light,50% 50%),#537dff20,transparent 65%);box-shadow:0 15px 38px #163db61a}
+}
+:where(button,.pill):active {scale:.97}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+form :is(input,select,textarea){transition:border-color var(--quick),box-shadow var(--quick)}
+form :is(input,select,textarea):focus {box-shadow:0 0 0 4px #577bff30}
+form :user-invalid {outline:2px solid #df5573}
+@supports (interpolate-size:allow-keywords){
+ [data-motion=full] details::details-content {interpolate-size:allow-keywords;height:0;overflow:clip;opacity:0;transition:height var(--flow) var(--ease-out),opacity var(--quick),content-visibility var(--flow) allow-discrete}
+ [data-motion=full] details[open]::details-content {height:auto;opacity:1}
+}
+.sleeping *, .sleeping::before,.sleeping *::after,.sleeping *::before {animation-play-state:paused!important}
+@media(max-width:360px){.site-pages .pricing-title h1{font-size:12vw;overflow-wrap:anywhere}}
+.site-pages .pricing-title h1 {max-width:min(100%,16ch)}
