@@ -1,3 +1,37 @@
+// Keep a single accessible phrase and leave the arrow SVG intact.
+function composeHeadline() {
+  if (paused() || lightweight) return;
+  const title = $("#statement");
+  title.setAttribute("aria-label", title.textContent.trim().replace(/\s+/g, " "));
+  const lines = all(":scope > span", title);
+  lines.forEach((line, row) => {
+    let index = 0;
+    const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+    const runs = [];
+    while (walker.nextNode()) {
+      if (walker.currentNode.data.trim()) runs.push(walker.currentNode);
+    }
+    for (const run of runs) {
+      const letters = document.createDocumentFragment();
+      for (const char of run.data) {
+        if (char === " ") {
+          letters.append(" ");
+          continue;
+        }
+        const glyph = document.createElement("i");
+        glyph.textContent = char;
+        glyph.style.setProperty("--cue", (row * 235 + index++ * 19) + "ms");
+        if (char === ".") glyph.className = "stop";
+        letters.append(glyph);
+      }
+      run.replaceWith(letters);
+    }
+    line.setAttribute("aria-hidden", "true");
+  });
+  title.classList.add("composed");
+}
+composeHeadline();
+
 // The progress bar is the clock. Pausing CSS pauses the previews and the timer together.
 const projects = $("#projetos");
 const timeline = $("#timeline");
